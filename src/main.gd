@@ -17,9 +17,9 @@
 class_name Main
 extends Node
 
-#var __population: PackedByteArray
-#var __day: int
-#var __heat: int
+var __population: PackedByteArray
+var __day: int
+var __heat: int
 
 var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
@@ -54,6 +54,22 @@ func can_reproduce(type: int) -> bool:
 			return not (randi() & 1111)
 		_:
 			return not (randi() & 11)
+
+func init_game(set_seed: int = 0) -> int:
+	if not (set_seed):
+		randomize()
+		set_seed = RandomNumberGenerator.new().get_seed()
+		
+	seed(set_seed)
+
+	__day = 0
+	__heat = Consts.INIT_HEAT
+	__population = Consts.INIT_POPULATION
+
+	# TODO: gain initial deck of 10 cards
+	draw(Consts.INIT_HAND_SIZE)
+
+	return set_seed
 
 func _process(_delta: float) -> void:
 	pass
