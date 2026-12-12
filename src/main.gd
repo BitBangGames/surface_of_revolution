@@ -33,7 +33,7 @@ func draw(amount: int) -> void:
 		if (__draw_pile.is_empty()):
 			if (__discard_pile.is_empty()):
 				return
-				
+
 			__draw_pile = __discard_pile
 			__discard_pile.clear()
 			__draw_pile.shuffle()
@@ -41,16 +41,21 @@ func draw(amount: int) -> void:
 		__hand.push_back(__draw_pile[0])
 		__draw_pile.remove_at(0)
 
-func discard(idx: int) -> void:
+func discard(idx: int) -> Error:
+	if (idx >= __hand.size()):
+		return Error.ERR_PARAMETER_RANGE_ERROR
+
 	__discard_pile.push_back(__hand[idx])
 	__hand.remove_at(idx)
 
-func discard_hand() -> void:
-	while not (__hand.is_empty()):
-		discard(0)
+	return Error.OK
 
-func trash(pile: Array[CardData], idx: int) -> void:
+func trash(pile: Array[CardData], idx: int) -> Error:
+	if (idx >= pile.size()):
+		return Error.ERR_PARAMETER_RANGE_ERROR
 	pile.remove_at(idx)
+
+	return Error.OK
 
 func can_reproduce(type: int) -> bool:
 	match type:
@@ -78,6 +83,7 @@ func init_game(set_seed: int = 0) -> int:
 	return set_seed
 
 func end_turn() -> void:
-	for card: CardData in __hand:
-		__heat = __heat + card.get_cost()
-	discard_hand()
+	while not (__hand.is_empty()):
+		__heat = __heat + __hand[0].get_cost()
+		if (discard(0)):
+			return
