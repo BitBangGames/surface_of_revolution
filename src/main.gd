@@ -31,6 +31,9 @@ func _process(_delta: float) -> void:
 func draw(amount: int) -> void:
 	for i: int in amount:
 		if (__draw_pile.is_empty()):
+			if (__discard_pile.is_empty()):
+				return
+				
 			__draw_pile = __discard_pile
 			__discard_pile.clear()
 			__draw_pile.shuffle()
