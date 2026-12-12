@@ -41,27 +41,29 @@ const INIT_POPULATION: PackedByteArray = [
 const BASIC_POOL: Array[Dictionary] = [
 	{
 		"name": "Revolve",
+		"cost": 1,
 		"description": "+1 Day",
 	},
 
 	{
-		"name": "Castle",
-		"description": "+1 Emperor",
-	},
-
-	{
 		"name": "Village",
+		"cost": 1,
 		"description": "+1 Citizen",
-	},
-
-	{
-		"name": "Dregs",
-		"description": "+1 Slave",
 	},
 ]
 
 const COMMON_POOL: Array[Dictionary] = [
+	{
+		"name": "Castle",
+		"cost": 1,
+		"description": "+1 Emperor",
+	},
 
+	{
+		"name": "Dregs",
+		"cost": 2,
+		"description": "+1 Slave",
+	},
 ]
 
 const UNCOMMON_POOL: Array[Dictionary] = [
