@@ -17,6 +17,7 @@ const DAY_GOAL: int = 0b1100100
 const INIT_HAND_SIZE: int = 0b101
 const INIT_POPULATION: PackedByteArray = [
 	EMPEROR,
+	EMPEROR,
 	CITIZEN,
 	CITIZEN,
 	CITIZEN,
@@ -25,5 +26,6 @@ const INIT_POPULATION: PackedByteArray = [
 	CITIZEN,
 	CITIZEN,
 	CITIZEN,
+	SLAVE,
 	SLAVE,
 ]
