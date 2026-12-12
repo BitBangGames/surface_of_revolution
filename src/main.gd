@@ -17,6 +17,10 @@
 class_name Main
 extends Node
 
+static var __singleton: Main = null
+
+var __fullscreen: bool = false
+
 var __population: PackedByteArray
 var __day: int
 var __heat: int
@@ -25,8 +29,37 @@ var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
 var __discard_pile: Array[CardData]
 
+static func get_singleton() -> Main:
+	if (__singleton == null):
+		__singleton = Main.new()
+
+	return __singleton
+
 func _process(_delta: float) -> void:
-	pass
+	if (Input.is_action_just_pressed("fullscreen")):
+		set_fullscreen(not __fullscreen)
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_PREDELETE:
+			__singleton = null
+			print_orphan_nodes()
+
+		NOTIFICATION_WM_CLOSE_REQUEST:
+			exit()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if (event is InputEventMouseMotion or event is InputEventMouseButton):
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif (event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion):
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
+func set_fullscreen(val: bool) -> void:
+	__fullscreen = val
+	DisplayServer.window_set_mode(
+		DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN if (__fullscreen)
+		else DisplayServer.WINDOW_MODE_WINDOWED
+	)
 
 func draw(amount: int) -> void:
 	for i: int in amount:
@@ -87,3 +120,7 @@ func end_turn() -> void:
 		__heat = __heat + __hand[0].get_cost()
 		if (discard(0)):
 			return
+
+func exit(err: Error = Error.OK) -> void:
+	queue_free()
+	get_tree().quit(err)
