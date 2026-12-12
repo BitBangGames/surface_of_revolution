@@ -25,6 +25,9 @@ var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
 var __discard_pile: Array[CardData]
 
+func _process(_delta: float) -> void:
+	pass
+
 func draw(amount: int) -> void:
 	for i: int in amount:
 		if (__draw_pile.is_empty()):
@@ -43,7 +46,7 @@ func discard_hand() -> void:
 	while not (__hand.is_empty()):
 		discard(0)
 
-func destroy(pile: Array[CardData], idx: int) -> void:
+func trash(pile: Array[CardData], idx: int) -> void:
 	pile.remove_at(idx)
 
 func can_reproduce(type: int) -> bool:
@@ -71,5 +74,7 @@ func init_game(set_seed: int = 0) -> int:
 
 	return set_seed
 
-func _process(_delta: float) -> void:
-	pass
+func end_turn() -> void:
+	for card: CardData in __hand:
+		__heat = __heat + card.get_cost()
+	discard_hand()

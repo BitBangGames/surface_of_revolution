@@ -33,18 +33,22 @@ const INIT_POPULATION: PackedByteArray = [
 
 const BASIC_POOL: Array[Dictionary] = [
 	{
+		"name": "Revolve",
 		"description": "+1 Day",
 	},
 
 	{
+		"name": "Castle",
 		"description": "+1 Emperor",
 	},
 
 	{
+		"name": "Village",
 		"description": "+1 Citizen",
 	},
 
 	{
+		"name": "Dregs",
 		"description": "+1 Slave",
 	},
 ]
