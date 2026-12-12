@@ -1,6 +1,14 @@
 extends Node
 
 enum {
+	TITLE_STATE,
+	GAME_STATE,
+	WIN_STATE,
+	LOSE_STATE,
+	RULEBOOK_STATE,
+}
+
+enum {
 	EMPEROR,
 	CITIZEN,
 	SLAVE,
@@ -15,7 +23,6 @@ enum {
 
 const DAY_GOAL: int = 0b1100100
 const INIT_HAND_SIZE: int = 0b101
-const INIT_HEAT: int = 0b11
 const INIT_POPULATION: PackedByteArray = [
 	EMPEROR,
 	EMPEROR,

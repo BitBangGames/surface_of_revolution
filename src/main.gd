@@ -20,6 +20,7 @@ extends Node
 static var __singleton: Main = null
 
 var __fullscreen: bool = false
+var __state: int
 
 var __population: PackedByteArray
 var __day: int
@@ -34,6 +35,22 @@ static func get_singleton() -> Main:
 		__singleton = Main.new()
 
 	return __singleton
+
+func _init() -> void:
+	if (__singleton != null and __singleton != self):
+		queue_free()
+
+	__singleton = self
+
+	#add_child(__sound_player)
+	#add_child(__music_player)
+
+	print("Surface of Revolution by Bit Bang Games")
+	print("Source code: https://github.com/BitBangGames/surface_of_revolution")
+	print("https://godotengine.org/license")
+
+func _ready() -> void:
+	set_state(Consts.GAME_STATE)
 
 func _process(_delta: float) -> void:
 	if (Input.is_action_just_pressed("fullscreen")):
@@ -60,6 +77,13 @@ func set_fullscreen(val: bool) -> void:
 		DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN if (__fullscreen)
 		else DisplayServer.WINDOW_MODE_WINDOWED
 	)
+
+func set_state(val: int) -> void:
+	__state = val
+
+	match val:
+		Consts.GAME_STATE:
+			print(init_game())
 
 func draw(amount: int) -> void:
 	for i: int in amount:
@@ -107,7 +131,7 @@ func init_game(set_seed: int = 0) -> int:
 	seed(set_seed)
 
 	__day = 0
-	__heat = Consts.INIT_HEAT
+	__heat = Consts.INIT_HAND_SIZE
 	__population = Consts.INIT_POPULATION
 
 	# TODO: gain initial deck of 10 cards
