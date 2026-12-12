@@ -1,0 +1,29 @@
+extends Node
+
+enum {
+	EMPEROR,
+	CITIZEN,
+	SLAVE,
+}
+
+enum {
+	BASIC,
+	COMMON,
+	UNCOMMON,
+	RARE,
+}
+
+const DAY_GOAL: int = 0b1100100
+const INIT_HAND_SIZE: int = 0b101
+const INIT_POPULATION: PackedByteArray = [
+	EMPEROR,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	SLAVE,
+]

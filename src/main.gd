@@ -1,0 +1,43 @@
+class_name Main
+extends Node
+
+#var __population: PackedByteArray
+#var __day: int
+#var __heat: int
+
+var __draw_pile: Array[CardData]
+var __hand: Array[CardData]
+var __discard_pile: Array[CardData]
+
+func draw(amount: int) -> void:
+	for i: int in amount:
+		if (__draw_pile.is_empty()):
+			__draw_pile = __discard_pile
+			__discard_pile.clear()
+			__draw_pile.shuffle()
+
+		__hand.push_back(__draw_pile[0])
+		__draw_pile.remove_at(0)
+
+func discard(idx: int) -> void:
+	__discard_pile.push_back(__hand[idx])
+	__hand.remove_at(idx)
+
+func discard_hand() -> void:
+	while not (__hand.is_empty()):
+		discard(0)
+
+func destroy(pile: Array[CardData], idx: int) -> void:
+	pile.remove_at(idx)
+
+func can_reproduce(type: int) -> bool:
+	match type:
+		Consts.EMPEROR:
+			return (randi() & 1)
+		Consts.SLAVE:
+			return not (randi() & 1111)
+		_:
+			return not (randi() & 11)
+
+func _process(_delta: float) -> void:
+	pass
