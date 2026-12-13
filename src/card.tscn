@@ -1,9 +1,75 @@
 [gd_scene format=3 uid="uid://bcrii471hngpp"]
 
-[node name="Card" type="Control" unique_id=1015754839]
+[ext_resource type="Texture2D" uid="uid://rqhgoigxuoea" path="res://spr/spr_outline.png" id="1_oj312"]
+[ext_resource type="PackedScene" uid="uid://dbtdk87dr07s0" path="res://src/text_box.tscn" id="2_oj312"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oj312"]
+texture = ExtResource("1_oj312")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[node name="Card" type="Control" unique_id=891027150]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
 grow_horizontal = 2
-grow_vertical = 2
+
+[node name="DescriptionBox" parent="." unique_id=804448961 instance=ExtResource("2_oj312")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 80.0
+offset_bottom = 128.0
+grow_horizontal = 1
+grow_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_oj312")
+text = "+1 Card
+
+Trash this"
+
+[node name="NameBox" parent="." unique_id=409349725 instance=ExtResource("2_oj312")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_top = 8.0
+offset_right = 80.0
+offset_bottom = 136.0
+grow_horizontal = 1
+grow_vertical = 1
+text = "???"
+vertical_alignment = 0
+
+[node name="RarityBox" parent="." unique_id=815535288 instance=ExtResource("2_oj312")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 8.0
+offset_top = -8.0
+offset_right = 88.0
+offset_bottom = 120.0
+grow_horizontal = 1
+grow_vertical = 1
+text = "***"
+horizontal_alignment = 0
+vertical_alignment = 2
+
+[node name="CostBox" parent="." unique_id=367761996 instance=ExtResource("2_oj312")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 72.0
+offset_bottom = 120.0
+grow_horizontal = 1
+grow_vertical = 1
+text = "0"
+horizontal_alignment = 2
+vertical_alignment = 2

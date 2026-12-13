@@ -17,8 +17,9 @@ func set_data(
 	name: String = "???",
 	cost: int = 0,
 	description: String = 
-		"Draw 1 card;
-		trash this",
+		"Draw 1 card
+
+		Trash this",
 ) -> CardData:
 	__id = id
 	__rarity = rarity

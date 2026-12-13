@@ -32,7 +32,7 @@ enum {
 	CITY,
 	CASTLE,
 	ABUNDANCE,
-	SLEEPLESS_NIGHTS,
+	INSOMNIA,
 }
 
 enum {
@@ -89,7 +89,7 @@ const COMMON_POOL: Array[Array] = [
 	[
 		"Pocket Change",
 		-1,
-		"Whenever you draw a Passive, draw 1 card",
+		"When you draw a Passive, draw 1 card",
 	],
 
 	[
@@ -113,14 +113,15 @@ const COMMON_POOL: Array[Array] = [
 	[
 		"Abundance",
 		1,
-		"Draw 3 cards",
+		"+3 Cards",
 	],
 
 	[
-		"Sleepless Nights",
+		"Insomnia",
 		1,
-		"+2 Days;
-		draw 1 card",
+		"+2 Days
+
+		+1 Card",
 	],
 ]
 
@@ -134,14 +135,15 @@ const UNCOMMON_POOL: Array[Array] = [
 	[
 		"Inbreeding",
 		0,
-		"+1 Emperor;
-		increase this gain by 1",
+		"+1 Emperor
+
+		Increase this gain by 1",
 	],
 	
 	[
 		"Rummage",
 		0,
-		"Put a card from your discard pile on top of your draw pile",
+		"Put a discard on top of your draw pile",
 	],
 
 	[
@@ -155,22 +157,25 @@ const RARE_POOL: Array[Array] = [
 	[
 		"Manifesto",
 		-1,
-		"Whenever you trash a card, +1 Slave",
+		"When you trash a card, +1 Slave",
 	],
 
 	[
 		"Population Bomb",
 		3,
-		"+4 Emperors;
-		+4 Citizens;
+		"+4 Emperors
+
+		+4 Citizens
+		
 		+4 Slaves",
 	],
 
 	[
 		"Supernova",
-		5,
-		"Trash your hand;
-		take an extra turn",
+		9,
+		"Trash your hand
+		+20 Days
+		+5 Cards",
 	],
 ]
 

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dopikmm7ve64d"]
+
+[ext_resource type="LabelSettings" uid="uid://b54d7j2ps1qf2" path="res://label_settings_black.tres" id="1_kmi7o"]
+
+[node name="TextBox" type="Label" unique_id=409349725]
+custom_minimum_size = Vector2(8, 8)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Free Palestine"
+label_settings = ExtResource("1_kmi7o")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

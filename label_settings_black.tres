@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://b54d7j2ps1qf2"]
+
+[ext_resource type="FontFile" uid="uid://britlxk32xcg2" path="res://font.png" id="1_cv4a7"]
+
+[resource]
+font = ExtResource("1_cv4a7")
+font_size = 8
+font_color = Color(0, 0, 0, 1)
