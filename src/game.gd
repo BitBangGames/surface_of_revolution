@@ -108,13 +108,30 @@ func play_card(idx: int) -> Error:
 func can_reproduce(type: int) -> bool:
 	match type:
 		Consts.EMPEROR:
-			return (randi() & 1)
+			return (
+				true if have_card("Fertility")
+				else (randi() & 1 == 1)
+			)
 		Consts.SLAVE:
-			return not (randi() & 1111)
+			return (
+				not (randi() & 111) if have_card("Fertility")
+				else not (randi() & 1111)
+			)
 		_:
-			return not (randi() & 11)
+			return (
+				not (randi() & 1) if have_card("Fertility")
+				else not (randi() & 11)
+			)
+
+func have_card(card_name: String) -> bool:
+	return (__hand + __draw_pile + __discard_pile).any(
+		func(x: CardData) -> bool: return x.get_name() == card_name
+	)
 
 func end_turn() -> void:
+	__day = __day + 1
+	__night_phase = true
+
 	while not (__hand.is_empty()):
 		__heat = __heat + __hand[0].get_cost()
 		if (discard(0)):
