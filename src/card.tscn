@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bcrii471hngpp"]
 
+[ext_resource type="Script" uid="uid://cf735edda00q5" path="res://src/card.gd" id="1_d8ann"]
 [ext_resource type="Texture2D" uid="uid://rqhgoigxuoea" path="res://spr/spr_outline.png" id="1_oj312"]
 [ext_resource type="PackedScene" uid="uid://dbtdk87dr07s0" path="res://src/text_box.tscn" id="2_oj312"]
 
@@ -16,6 +17,7 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 grow_horizontal = 2
+script = ExtResource("1_d8ann")
 
 [node name="DescriptionBox" parent="." unique_id=804448961 instance=ExtResource("2_oj312")]
 layout_mode = 0
