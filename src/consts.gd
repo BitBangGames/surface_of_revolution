@@ -78,6 +78,17 @@ const INIT_POPULATION: PackedByteArray = [
 	EMPEROR,
 ]
 
+const RARITY_DIST: PackedByteArray = [
+	COMMON,
+	COMMON,
+	COMMON,
+	COMMON,
+	UNCOMMON,
+	UNCOMMON,
+	UNCOMMON,
+	RARE,
+]
+
 const BASIC_POOL: Array[Array] = [
 	[
 		"Village",

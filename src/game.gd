@@ -63,12 +63,19 @@ func get_card(rarity: int, id: int) -> CardData:
 		_:
 			pool = Consts.BASIC_POOL
 
+	if (id >= pool.size()):
+		id = id % pool.size()
+
 	var data: Array = pool[id]
 
 	return CardData.new().callv("set_data", [rarity] + [id] + data)
 
 func gain_card(rarity: int, id: int) -> void:
 	__discard_pile.push_back(get_card(rarity, id))
+
+func get_random_card() -> CardData:
+	var rarity: int = (Consts.RARITY_DIST as Array).pick_random()
+	return get_card(rarity, randi_range(0, UINT8_MAX))
 
 func draw(amount: int) -> void:
 	for i: int in amount:
