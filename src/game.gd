@@ -49,8 +49,6 @@ func init_game(set_seed: int = 0) -> int:
 		gain_card(Consts.BASIC, Consts.REVOLVE)
 	draw(Consts.INIT_HAND_SIZE)
 
-	print(__hand)
-
 	return set_seed
 
 func get_card(rarity: int, id: int) -> CardData:
@@ -82,11 +80,15 @@ func draw(amount: int) -> void:
 			__draw_pile.shuffle()
 			__discard_pile = []
 
-		var card: CardData = __draw_pile[0]
-		__hand.push_back(card)
+		var card_data: CardData = __draw_pile[0]
+		__hand.push_back(card_data)
 		__draw_pile.remove_at(0)
 
-		if (card.is_passive() and have_card(Consts.COMMON, Consts.POCKET_CHANGE)):
+		var card: Card = preload("res://src/card.tscn").instantiate()
+		card.get_data(card_data)
+		get_node("HandDisplay").add_child(card)
+
+		if (card_data.is_passive() and have_card(Consts.COMMON, Consts.POCKET_CHANGE)):
 			draw(1)
 
 func discard(idx: int) -> void:
