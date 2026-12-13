@@ -25,6 +25,7 @@ var __state: int
 var __population: PackedByteArray
 var __day: int
 var __heat: int
+var __night_phase: bool
 
 var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
@@ -86,6 +87,30 @@ func set_state(val: int) -> void:
 			add_child(preload("res://src/planet.tscn").instantiate())
 			print(init_game())
 
+func get_card(rarity: int, card_name: String) -> CardData:
+	var pool: Array[Array]
+	match rarity:
+		Consts.COMMON:
+			pool = Consts.COMMON_POOL
+		Consts.UNCOMMON:
+			pool = Consts.UNCOMMON_POOL
+		Consts.RARE:
+			pool = Consts.RARE_POOL
+		_:
+			pool = Consts.BASIC_POOL
+
+	var data: Array
+	for card: Array in pool:
+		if (card_name in card):
+			data = Array(card)
+			break
+
+	data.push_back(rarity)
+	return CardData.new().callv("set_data", data)
+
+func gain_card(rarity: int, card_name: String) -> void:
+	__discard_pile.push_back(get_card(rarity, card_name))
+
 func draw(amount: int) -> void:
 	for i: int in amount:
 		if (__draw_pile.is_empty()):
@@ -93,8 +118,8 @@ func draw(amount: int) -> void:
 				return
 
 			__draw_pile = __discard_pile
-			__discard_pile.clear()
 			__draw_pile.shuffle()
+			__discard_pile = []
 
 		__hand.push_back(__draw_pile[0])
 		__draw_pile.remove_at(0)
@@ -132,10 +157,14 @@ func init_game(set_seed: int = 0) -> int:
 	seed(set_seed)
 
 	__day = 0
-	__heat = Consts.INIT_HAND_SIZE
+	__heat = Consts.INIT_HEAT
 	__population = Consts.INIT_POPULATION
+	__night_phase = false
 
-	# TODO: gain initial deck of 10 cards
+	for i: int in Consts.INIT_CARD_COUNTS[0]:
+		gain_card(Consts.BASIC, "Village")
+	for i: int in Consts.INIT_CARD_COUNTS[1]:
+		gain_card(Consts.BASIC, "Revolve")
 	draw(Consts.INIT_HAND_SIZE)
 
 	return set_seed

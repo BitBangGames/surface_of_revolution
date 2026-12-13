@@ -21,8 +21,10 @@ enum {
 	RARE,
 }
 
+const INIT_CARD_COUNTS: Vector2i = Vector2i(0b111, 0b11)
 const DAY_GOAL: int = 0b1100100
 const INIT_HAND_SIZE: int = 0b101
+const INIT_HEAT: int = 0b101
 const INIT_POPULATION: PackedByteArray = [
 	EMPEROR,
 	EMPEROR,
@@ -38,109 +40,99 @@ const INIT_POPULATION: PackedByteArray = [
 	SLAVE,
 ]
 
-const BASIC_POOL: Array[Dictionary] = [
-	{
-		"name": "Village",
-		"cost": 1,
-		"description": "+1 Citizen",
-	},
+const BASIC_POOL: Array[Array] = [
+	[
+		"Village",
+		1,
+		"+1 Citizen",
+	],
 
-	{
-		"name": "Revolve",
-		"cost": 1,
-		"description": "+1 Day",
-	},
+	[
+		"Revolve",
+		1,
+		"+1 Day",
+	],
 ]
 
-const COMMON_POOL: Array[Dictionary] = [
-	{
-		"name": "Pocket Change",
-		"cost": -1,
-		"description": "Whenever you draw a Passive, draw 1"
-	},
+const COMMON_POOL: Array[Array] = [
+	[
+		"Pocket Change",
+		-1,
+		"Whenever you draw a Passive, draw 1",
+	],
 
-	{
-		"name": "Negotiations",
-		"cost": 0,
-		"description": "+1 Day for each Emperor"
-	},
+	[
+		"Negotiations",
+		0,
+		"+1 Day for each Emperor",
+	],
 
-	{
-		"name": "City",
-		"cost": 0,
-		"description": "+2 Citizens"
-	},
+	[
+		"City",
+		0,
+		"+2 Citizens",
+	],
 
-	{
-		"name": "Castle",
-		"cost": 1,
-		"description": "+1 Emperor",
-	},
+	[
+		"Castle",
+		1,
+		"+1 Emperor",
+	],
 
-	{
-		"name": "Abundance",
-		"cost": 1,
-		"description": "Draw 3",
-	},
+	[
+		"Abundance",
+		1,
+		"Draw 3",
+	],
 
-	{
-		"name": "Restless Nights",
-		"cost": 1,
-		"description": 
-			"+2 Days;
-			draw 1",
-	},
-
-	{
-		"name": "Dregs",
-		"cost": 2,
-		"description": "+1 Slave",
-	},
+	[
+		"Sleepless Nights",
+		1,
+		"+2 Days;
+		draw 1",
+	],
 ]
 
-const UNCOMMON_POOL: Array[Dictionary] = [
-	{
-		"name": "Fertility",
-		"cost": -1,
-		"description": "All reproduction rates are doubled"
-	},
+const UNCOMMON_POOL: Array[Array] = [
+	[
+		"Fertility",
+		-1,
+		"All reproduction rates are doubled",
+	],
 
-	{
-		"name": "Climate Change",
-		"cost": 0,
-		"description": "Double your Heat",
-	},
+	[
+		"Climate Change",
+		0,
+		"Double your Heat",
+	],
 
-	{
-		"name": "Inbreeding",
-		"cost": 0,
-		"description": 
-			"+1 Emperor;
-			increase this gain by 1"
-	},
+	[
+		"Inbreeding",
+		0,
+		"+1 Emperor;
+		increase this gain by 1",
+	],
 ]
 
-const RARE_POOL: Array[Dictionary] = [
-	{
-		"name": "Manifesto",
-		"cost": -1,
-		"description": "Whenever you trash a card, +1 Slave",
-	},
+const RARE_POOL: Array[Array] = [
+	[
+		"Manifesto",
+		-1,
+		"Whenever you trash a card, +1 Slave",
+	],
 
-	{
-		"name": "Population Bomb",
-		"cost": 3,
-		"description":
-			"+4 Emperors;
-			+4 Citizens;
-			+4 Slaves"
-	},
+	[
+		"Population Bomb",
+		3,
+		"+4 Emperors;
+		+4 Citizens;
+		+4 Slaves",
+	],
 
-	{
-		"name": "Supernova",
-		"cost": 5,
-		"description":
-			"Trash your hand;
-			take an extra turn",
-	},
+	[
+		"Supernova",
+		5,
+		"Trash your hand;
+		take an extra turn",
+	],
 ]
