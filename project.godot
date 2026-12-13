@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Surface of Revolution"
-run/main_scene="uid://dq3bsguudhj8y"
+run/main_scene="uid://cvd3rj5c6ovvl"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="surface_of_revolution"
 config/features=PackedStringArray("4.8", "GL Compatibility")
@@ -28,6 +28,7 @@ general/default_playback_type.web=0
 [autoload]
 
 Consts="*uid://jcoqkdmsf6lj"
+Main="*uid://c1udq5nmpjebq"
 
 [debug]
 

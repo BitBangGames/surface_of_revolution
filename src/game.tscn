@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ba62c6lsil1u2" path="res://src/planet.tscn" id="1_cxk63"]
 [ext_resource type="PackedScene" uid="uid://cqdmvju0t2uk1" path="res://src/hand_display.tscn" id="2_46fd5"]
 
-[node name="HUD" type="Node" unique_id=1895450249]
+[node name="Game" type="Node" unique_id=1895450249]
 
 [node name="Planet" parent="." unique_id=770435834 instance=ExtResource("1_cxk63")]
 

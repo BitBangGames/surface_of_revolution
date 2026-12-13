@@ -14,10 +14,7 @@
 # You should have received a copy of the GNU General Public License
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
-class_name Main
 extends Node
-
-static var __singleton: Main = null
 
 var __fullscreen: bool = false
 var __state: int
@@ -31,27 +28,13 @@ var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
 var __discard_pile: Array[CardData]
 
-static func get_singleton() -> Main:
-	if (__singleton == null):
-		__singleton = Main.new()
-
-	return __singleton
-
 func _init() -> void:
-	if (__singleton != null and __singleton != self):
-		queue_free()
-
-	__singleton = self
-
 	#add_child(__sound_player)
 	#add_child(__music_player)
 
 	print("Surface of Revolution by Bit Bang Games")
 	print("Source code: https://github.com/BitBangGames/surface_of_revolution")
 	print("https://godotengine.org/license")
-
-func _ready() -> void:
-	set_state(Consts.GAME_STATE)
 
 func _process(_delta: float) -> void:
 	if (Input.is_action_just_pressed("fullscreen")):
@@ -60,7 +43,6 @@ func _process(_delta: float) -> void:
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_PREDELETE:
-			__singleton = null
 			print_orphan_nodes()
 
 		NOTIFICATION_WM_CLOSE_REQUEST:
@@ -84,7 +66,9 @@ func set_state(val: int) -> void:
 
 	match val:
 		Consts.GAME_STATE:
-			add_child(preload("res://src/hud.tscn").instantiate())
+			var err: Error = get_tree().change_scene_to_file("res://src/game.tscn")
+			if (err):
+				exit(err)
 			print(init_game())
 
 func get_card(rarity: int, card_name: String) -> CardData:
