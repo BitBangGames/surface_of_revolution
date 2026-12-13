@@ -175,6 +175,26 @@ func end_turn() -> void:
 		if (discard(0)):
 			return
 
+func play_card(idx: int) -> Error:
+	if not (__hand[idx].is_passive()):
+		if (__heat < __hand[idx].get_cost()):
+			return Error.OK
+		__heat = __heat - __hand[idx].get_cost()
+
+	match __hand[idx].get_card_name():
+		"Village":
+			if (__population.push_back(Consts.CITIZEN)):
+				return Error.FAILED
+
+		"Revolve":
+			__day = __day + 1
+			
+		_:
+			draw(1)
+			return trash(__hand, idx)
+
+	return discard(idx)
+
 func exit(err: Error = Error.OK) -> void:
 	queue_free()
 	get_tree().quit(err)
