@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ba62c6lsil1u2"]
+
+[ext_resource type="Script" uid="uid://b1nxdcpoifvcf" path="res://src/planet.gd" id="1_klrcr"]
+[ext_resource type="Texture2D" uid="uid://c7oen0op0j78q" path="res://spr/spr_planet.png" id="1_qm4g4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_eewff"]
+radius = 64.0
+
+[node name="Planet" type="Control" unique_id=770435834]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_klrcr")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=250087791]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=670862567]
+shape = SubResource("CircleShape2D_eewff")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=226614453]
+texture = ExtResource("1_qm4g4")

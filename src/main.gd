@@ -83,6 +83,7 @@ func set_state(val: int) -> void:
 
 	match val:
 		Consts.GAME_STATE:
+			add_child(preload("res://src/planet.tscn").instantiate())
 			print(init_game())
 
 func draw(amount: int) -> void:
