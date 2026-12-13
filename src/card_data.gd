@@ -9,7 +9,9 @@ var __rarity: int
 func _init(
 	name: String = "???",
 	cost: int = 0,
-	description: String = "Draw 1, then trash this",
+	description: String = 
+		"Draw 1;
+		trash this",
 	rarity: int = Consts.BASIC
 ) -> void:
 	__name = name
