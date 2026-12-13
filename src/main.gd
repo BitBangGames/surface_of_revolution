@@ -179,5 +179,6 @@ func play_card(idx: int) -> Error:
 	return discard(idx)
 
 func exit(err: Error = OK) -> void:
-	queue_free()
+	for node: Node in get_tree().root.get_children():
+		node.queue_free()
 	get_tree().quit(err)
