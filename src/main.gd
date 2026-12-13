@@ -19,8 +19,11 @@ extends Node
 var __fullscreen: bool = false
 var __state: int
 
+var __sound_player: AudioStreamPlayer = AudioStreamPlayer.new()
+#var __music_player: AudioStreamPlayer = AudioStreamPlayer.new()
+
 func _init() -> void:
-	#add_child(__sound_player)
+	add_child(__sound_player)
 	#add_child(__music_player)
 
 	print("Surface of Revolution by Bit Bang Games")
@@ -60,6 +63,18 @@ func set_state(val: int) -> void:
 			var err: Error = get_tree().change_scene_to_file("res://src/game.tscn")
 			if (err):
 				exit(err)
+
+func eval(_code: String) -> Error:
+	return OK
+
+func play_sound(idx: int, speed: float = 1.0) -> void:
+	var stream: AudioStreamWAV = load(Consts.SFX_PATHS[idx])
+	__sound_player.set_stream(stream)
+	__sound_player.set_pitch_scale(speed)
+	__sound_player.play()
+
+#func stop_music() -> void:
+#	__music_player.set_stream_paused(true)
 
 func exit(err: Error = OK) -> void:
 	for node: Node in get_tree().root.get_children():

@@ -21,6 +21,36 @@ enum {
 	RARE,
 }
 
+enum {
+	VILLAGE,
+	REVOLVE,
+}
+
+enum {
+	POCKET_CHANGE,
+	NEGOTIATIONS,
+	CITY,
+	CASTLE,
+	ABUNDANCE,
+	SLEEPLESS_NIGHTS,
+}
+
+enum {
+	FERTILITY,
+	CLIMATE_CHANGE,
+	INBREEDING,
+}
+
+enum {
+	MANIFESTO,
+	POPULATION_BOMB,
+	SUPERNOVA,
+}
+
+enum {
+	SFX_BONK,
+}
+
 const INIT_CARD_COUNTS: Vector2i = Vector2i(0b111, 0b11)
 const DAY_GOAL: int = 0b1100100
 const INIT_HAND_SIZE: int = 0b101
@@ -135,4 +165,8 @@ const RARE_POOL: Array[Array] = [
 		"Trash your hand;
 		take an extra turn",
 	],
+]
+
+const SFX_PATHS: PackedStringArray = [
+	"res://sfx/sfx_bonk.wav",
 ]
