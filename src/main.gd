@@ -84,7 +84,7 @@ func set_state(val: int) -> void:
 
 	match val:
 		Consts.GAME_STATE:
-			add_child(preload("res://src/planet.tscn").instantiate())
+			add_child(preload("res://src/hud.tscn").instantiate())
 			print(init_game())
 
 func get_card(rarity: int, card_name: String) -> CardData:
