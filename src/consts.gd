@@ -9,9 +9,9 @@ enum {
 }
 
 enum {
-	EMPEROR,
+	SLAVE = -1,
 	CITIZEN,
-	SLAVE,
+	EMPEROR,
 }
 
 enum {
@@ -37,8 +37,9 @@ enum {
 
 enum {
 	FERTILITY,
-	CLIMATE_CHANGE,
 	INBREEDING,
+	RUMMAGE,
+	CLIMATE_CHANGE,
 }
 
 enum {
@@ -56,18 +57,18 @@ const DAY_GOAL: int = 0b1100100
 const INIT_HAND_SIZE: int = 0b101
 const INIT_HEAT: int = 0b101
 const INIT_POPULATION: PackedByteArray = [
-	EMPEROR,
-	EMPEROR,
-	CITIZEN,
-	CITIZEN,
-	CITIZEN,
-	CITIZEN,
-	CITIZEN,
-	CITIZEN,
-	CITIZEN,
-	CITIZEN,
 	SLAVE,
 	SLAVE,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	EMPEROR,
+	EMPEROR,
 ]
 
 const BASIC_POOL: Array[Array] = [
@@ -131,16 +132,22 @@ const UNCOMMON_POOL: Array[Array] = [
 	],
 
 	[
-		"Climate Change",
-		0,
-		"Double your Heat",
-	],
-
-	[
 		"Inbreeding",
 		0,
 		"+1 Emperor;
 		increase this gain by 1",
+	],
+	
+	[
+		"Rummage",
+		0,
+		"Put a card from your discard pile on top of your draw pile",
+	],
+
+	[
+		"Climate Change",
+		3,
+		"+7 Heat",
 	],
 ]
 

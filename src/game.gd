@@ -1,16 +1,16 @@
 class_name Game
 extends Node
 
-var __population: PackedByteArray
-var __day: int
-var __heat: int
-var __night_phase: bool
+static var __singleton: Game = null
+
+var __population: PackedByteArray = Consts.INIT_POPULATION
+var __day: int = 0
+var __heat: int = Consts.INIT_HEAT
+var __night_phase: bool = false
 
 var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
 var __discard_pile: Array[CardData]
-
-static var __singleton: Game = null
 
 static func get_singleton() -> Game:
 	if (__singleton == null):
@@ -42,11 +42,6 @@ func init_game(set_seed: int = 0) -> int:
 		set_seed = RandomNumberGenerator.new().get_seed()
 		
 	seed(set_seed)
-
-	__day = 0
-	__heat = Consts.INIT_HEAT
-	__population = Consts.INIT_POPULATION
-	__night_phase = false
 
 	for i: int in Consts.INIT_CARD_COUNTS[0]:
 		gain_card(Consts.BASIC, Consts.VILLAGE)
@@ -94,27 +89,24 @@ func draw(amount: int) -> void:
 		if (card.is_passive() and have_card(Consts.COMMON, Consts.POCKET_CHANGE)):
 			draw(1)
 
-func discard(idx: int) -> Error:
-	if (idx >= __hand.size()):
-		return ERR_PARAMETER_RANGE_ERROR
+func discard(idx: int) -> void:
+	if (idx < __hand.size()):
+		__discard_pile.push_back(__hand[idx])
+		__hand.remove_at(idx)
 
-	__discard_pile.push_back(__hand[idx])
-	__hand.remove_at(idx)
+func trash(pile: Array[CardData], idx: int) -> void:
+	if (idx < pile.size()):
+		pile.remove_at(idx)
 
-	return OK
-
-func trash(pile: Array[CardData], idx: int) -> Error:
-	if (idx >= pile.size()):
-		return ERR_PARAMETER_RANGE_ERROR
-	pile.remove_at(idx)
-
-	return OK
-
-func play_card(idx: int) -> Error:
-	if (__hand[idx].is_passive() or __heat < __hand[idx].get_cost()):
+func play_card(idx: int) -> void:
+	if (
+		idx >= __hand.size()
+		or __hand[idx].is_passive()
+		or __heat < __hand[idx].get_cost()
+	):
 		Main.play_sound(Consts.SFX_BONK)
-		return OK
-		
+		return
+
 	__heat = __heat - __hand[idx].get_cost()
 
 	#match (__hand[idx].get_card_name()):
@@ -129,7 +121,7 @@ func play_card(idx: int) -> Error:
 	#		draw(1)
 	#		return trash(__hand, idx)
 
-	return discard(idx)
+	discard(idx)
 
 func can_reproduce(type: int) -> bool:
 	match type:
@@ -157,11 +149,35 @@ func have_card(rarity: int, id: int) -> bool:
 func add_days(amount: int) -> void:
 	__day = __day + amount
 
+func add_population(type: int, amount: int) -> void:
+	for i: int in amount:
+		if not (__population.push_back(type)):
+			Main.play_sound(Consts.SFX_BONK)
+
+func encounter() -> void:
+	var idx_a: int = randi_range(0, __population.size() - 1)
+	var idx_b: int = randi_range(0, __population.size() - 1)
+	while (idx_b == idx_a):
+		idx_b = randi_range(0, __population.size() - 1)
+
+	var result: int = (__population[idx_a] - __population[idx_b])
+	while (abs(result) > 1):
+		result = result - 0b11*(sign(result))
+
+	if (result > 0):
+		__population.remove_at(idx_b)
+	elif (result < 0):
+		__population.remove_at(idx_a)
+
 func end_turn() -> void:
+	while not (__hand.is_empty()):
+		__heat = __heat + __hand[0].get_cost()
+		discard(0)
+
+	for i: int in __heat:
+		encounter()
+
 	add_days(1)
 	__night_phase = true
 
-	while not (__hand.is_empty()):
-		__heat = __heat + __hand[0].get_cost()
-		if (discard(0)):
-			return
+	

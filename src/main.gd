@@ -64,8 +64,8 @@ func set_state(val: int) -> void:
 			if (err):
 				exit(err)
 
-func eval(_code: String) -> Error:
-	return OK
+func eval(_code: String) -> void:
+	pass
 
 func play_sound(idx: int, speed: float = 1.0) -> void:
 	var stream: AudioStreamWAV = load(Consts.SFX_PATHS[idx])
