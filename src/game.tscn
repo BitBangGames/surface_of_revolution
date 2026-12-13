@@ -7,11 +7,19 @@
 [ext_resource type="Texture2D" uid="uid://bffnkrthjp836" path="res://spr/spr_heat.png" id="4_kc8ui"]
 [ext_resource type="PackedScene" uid="uid://dopikmm7ve64d" path="res://src/text_box_black.tscn" id="5_bs6l1"]
 [ext_resource type="Texture2D" uid="uid://rqhgoigxuoea" path="res://spr/spr_outline.png" id="5_wqvko"]
+[ext_resource type="PackedScene" uid="uid://bcrii471hngpp" path="res://src/card.tscn" id="8_cdx1q"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_7uq6d"]
 radius = 64.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pk08u"]
+texture = ExtResource("5_wqvko")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4bcji"]
 texture = ExtResource("5_wqvko")
 texture_margin_left = 8.0
 texture_margin_top = 8.0
@@ -65,13 +73,24 @@ grow_vertical = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_right = 72.0
+offset_right = 86.0
 offset_bottom = 35.0
 grow_horizontal = 1
 grow_vertical = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
-text = "Day
-0/100"
+text = "Day 0/100"
+
+[node name="TypesBox" parent="." unique_id=722369546 instance=ExtResource("3_xq6wo")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_top = 31.0
+offset_right = 86.0
+offset_bottom = 66.0
+grow_horizontal = 1
+grow_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
+text = "2S 8C 2E"
 
 [node name="HeatBox" type="Control" parent="." unique_id=1627248612]
 layout_mode = 3
@@ -92,3 +111,40 @@ offset_top = -7.0
 offset_right = -7.0
 offset_bottom = -7.0
 text = "0"
+
+[node name="CardReward" type="Control" parent="." unique_id=844719699]
+visible = false
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 43.0
+offset_right = 43.0
+grow_horizontal = 2
+
+[node name="Card" parent="CardReward" unique_id=891027150 instance=ExtResource("8_cdx1q")]
+layout_mode = 1
+offset_left = -77.0
+offset_right = -77.0
+
+[node name="Card2" parent="CardReward" unique_id=1417940392 instance=ExtResource("8_cdx1q")]
+layout_mode = 1
+
+[node name="Card3" parent="CardReward" unique_id=270336086 instance=ExtResource("8_cdx1q")]
+layout_mode = 1
+offset_left = 77.0
+offset_right = 77.0
+
+[node name="SkipReward" parent="CardReward" unique_id=254851625 instance=ExtResource("3_xq6wo")]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.13100001
+anchor_right = 0.85700005
+anchor_bottom = 0.0
+offset_left = -0.0799942
+offset_top = 104.0
+offset_right = -233.24002
+offset_bottom = 128.0
+grow_horizontal = 1
+grow_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_4bcji")
+text = "I'm good"

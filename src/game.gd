@@ -28,6 +28,9 @@ func _ready() -> void:
 	print(init_game())
 
 func _process(_delta: float) -> void:
+	if (get_type(Consts.SLAVE) <= 0):
+		Main.set_state(Consts.LOSE_STATE)
+
 	if (__day >= Consts.DAY_GOAL):
 		Main.set_state(Consts.WIN_STATE)
 
@@ -42,6 +45,9 @@ func init_game(set_seed: int = 0) -> int:
 		set_seed = RandomNumberGenerator.new().get_seed()
 		
 	seed(set_seed)
+
+	add_days(0)
+	set_heat(Consts.INIT_HEAT)
 
 	for i: int in Consts.INIT_CARD_COUNTS[0]:
 		gain_card(Consts.BASIC, Consts.VILLAGE)
@@ -158,6 +164,39 @@ func have_card(rarity: int, id: int) -> bool:
 func add_days(amount: int) -> void:
 	__day = __day + amount
 
+	if (__night_phase):
+		(get_node("DaysBox") as Label).set_text(
+			"Night
+			%d/%d" % [__day, Consts.DAY_GOAL]
+		)
+	else:
+		(get_node("DaysBox") as Label).set_text(
+			"Day
+			%d/%d" % [__day, Consts.DAY_GOAL]
+		)
+
+func get_type(type: int) -> int:
+	return __population.count(type)
+
+func update_population(type: int, amount: int) -> void:
+	if (amount >= 0):
+		for i: int in amount:
+			if not (__population.push_back(type)):
+				Main.play_sound(Consts.SFX_BONK)
+
+	else:
+		__population.remove_at(__population.find(type))
+
+	(get_node("TypesBox") as Label).set_text(
+		"%dS %dC %dE" % [get_type(Consts.SLAVE), get_type(Consts.CITIZEN), get_type(Consts.EMPEROR)]
+		)
+
+func set_heat(amount: int) -> void:
+	__heat = amount
+
+	(get_node("HeatBox/Sprite2D/TextBox") as Label).set_text("%d" % __heat)
+
+
 func add_population(type: int, amount: int) -> void:
 	for i: int in amount:
 		if not (__population.push_back(type)):
@@ -174,19 +213,19 @@ func encounter() -> void:
 		result = result - 0b11*(sign(result))
 
 	if (result > 0):
-		__population.remove_at(idx_b)
+		update_population(__population[idx_b], -1)
 	elif (result < 0):
-		__population.remove_at(idx_a)
+		update_population(__population[idx_a], -1)
 
 func end_turn() -> void:
 	while not (__hand.is_empty()):
-		__heat = __heat + __hand[0].get_cost()
+		set_heat(__heat + __hand[0].get_cost())
 		discard(0)
 
 	for i: int in __heat:
 		encounter()
 
-	add_days(1)
 	__night_phase = true
+	add_days(1)
 
 	

@@ -197,7 +197,9 @@ const UNCOMMON_POOL: Array[Array] = [
 	[
 		"Climate Change",
 		3,
-		"+7 Heat",
+		"+7 Heat
+		
+		Trash this",
 	],
 ]
 
