@@ -13,7 +13,7 @@ func set_data(
 	name: String = "???",
 	cost: int = 0,
 	description: String = 
-		"Draw 1;
+		"Draw 1 card;
 		trash this",
 	rarity: int = Consts.BASIC
 ) -> CardData:

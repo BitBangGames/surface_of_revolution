@@ -58,7 +58,7 @@ const COMMON_POOL: Array[Array] = [
 	[
 		"Pocket Change",
 		-1,
-		"Whenever you draw a Passive, draw 1",
+		"Whenever you draw a Passive, draw 1 card",
 	],
 
 	[
@@ -82,14 +82,14 @@ const COMMON_POOL: Array[Array] = [
 	[
 		"Abundance",
 		1,
-		"Draw 3",
+		"Draw 3 cards",
 	],
 
 	[
 		"Sleepless Nights",
 		1,
 		"+2 Days;
-		draw 1",
+		draw 1 card",
 	],
 ]
 
