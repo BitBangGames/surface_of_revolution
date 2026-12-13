@@ -126,19 +126,19 @@ func draw(amount: int) -> void:
 
 func discard(idx: int) -> Error:
 	if (idx >= __hand.size()):
-		return Error.ERR_PARAMETER_RANGE_ERROR
+		return ERR_PARAMETER_RANGE_ERROR
 
 	__discard_pile.push_back(__hand[idx])
 	__hand.remove_at(idx)
 
-	return Error.OK
+	return OK
 
 func trash(pile: Array[CardData], idx: int) -> Error:
 	if (idx >= pile.size()):
-		return Error.ERR_PARAMETER_RANGE_ERROR
+		return ERR_PARAMETER_RANGE_ERROR
 	pile.remove_at(idx)
 
-	return Error.OK
+	return OK
 
 func can_reproduce(type: int) -> bool:
 	match type:
@@ -176,25 +176,24 @@ func end_turn() -> void:
 			return
 
 func play_card(idx: int) -> Error:
-	if not (__hand[idx].is_passive()):
-		if (__heat < __hand[idx].get_cost()):
-			return Error.OK
-		__heat = __heat - __hand[idx].get_cost()
+	if (__hand[idx].is_passive() or __heat < __hand[idx].get_cost()):
+		return OK
+	__heat = __heat - __hand[idx].get_cost()
 
 	match __hand[idx].get_card_name():
 		"Village":
 			if (__population.push_back(Consts.CITIZEN)):
-				return Error.FAILED
+				return FAILED
 
 		"Revolve":
 			__day = __day + 1
-			
+
 		_:
 			draw(1)
 			return trash(__hand, idx)
 
 	return discard(idx)
 
-func exit(err: Error = Error.OK) -> void:
+func exit(err: Error = OK) -> void:
 	queue_free()
 	get_tree().quit(err)
