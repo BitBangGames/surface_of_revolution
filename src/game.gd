@@ -152,14 +152,44 @@ func play_card(idx: int) -> bool:
 
 	match __hand[idx].get_rarity():
 		Consts.COMMON:
-			pass
+			match __hand[idx].get_id():
+				Consts.NEGOTIATIONS:
+					for i: int in get_type(Consts.EMPEROR):
+						add_days(1)
+
+				Consts.CITY:
+					update_population(Consts.CITIZEN, 0b10)
+
+				Consts.SHRED:
+					set_trash_prompt(true)
+
+				Consts.CASTLE:
+					update_population(Consts.EMPEROR, 1)
+				
+				Consts.ABUNDANCE:
+					draw(0b11)
+
+				Consts.INSOMNIA:
+					add_days(0b10)
+					draw(1)
+
+				Consts.TIT_FOR_TAT:
+					set_trash_prompt(true)
+					while (__trash_prompt):
+						continue
+					draw(0b10)
+
+				Consts.DREGS:
+					update_population(Consts.SLAVE, 1)
 
 		_:
 			match __hand[idx].get_id():
 				Consts.VILLAGE:
 					update_population(Consts.CITIZEN, 1)
+
 				Consts.REVOLVE:
 					add_days(1)
+
 				_:
 					draw(1)
 					trash(idx)
@@ -263,6 +293,8 @@ func reproduce() -> void:
 	__night_phase = false
 	add_days(0)
 	draw(Consts.INIT_HAND_SIZE)
+	if have_card(Consts.UNCOMMON, Consts.FINESSE):
+		draw(1)
 
 func get_trash_prompt() -> bool:
 	return __trash_prompt

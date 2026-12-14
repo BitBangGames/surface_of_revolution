@@ -41,6 +41,7 @@ enum {
 
 enum {
 	FERTILITY,
+	FINESSE,
 	INBREEDING,
 	RUMMAGE,
 	GAMBLE,
@@ -148,7 +149,7 @@ const COMMON_POOL: Array[Array] = [
 	[
 		"Abundance",
 		1,
-		"+3 Cards",
+		"Draw 3 cards",
 	],
 
 	[
@@ -156,7 +157,7 @@ const COMMON_POOL: Array[Array] = [
 		1,
 		"+2 Days
 
-		+1 Card",
+		Draw a card",
 	],
 
 	[
@@ -164,7 +165,7 @@ const COMMON_POOL: Array[Array] = [
 		1,
 		"Trash a card
 		
-		+2 Cards",
+		Draw 2 cards",
 	],
 
 	[
@@ -182,9 +183,15 @@ const UNCOMMON_POOL: Array[Array] = [
 	],
 
 	[
+		"Finesse",
+		-1,
+		"Draw an additional card each turn",
+	],
+
+	[
 		"Inbreeding",
 		0,
-		"+1 Card
+		"Draw a card
 		
 		+1 Emperor for each card in hand",
 	],
@@ -240,7 +247,7 @@ const RARE_POOL: Array[Array] = [
 	[
 		"5-Star Meal",
 		0,
-		"+4 Cards
+		"Draw 4 cards
 		
 		When trashed, +5 Slaves",
 	],
@@ -266,7 +273,7 @@ const RARE_POOL: Array[Array] = [
 
 		+20 Days
 
-		+5 Cards",
+		Draw 5 cards",
 	],
 ]
 
