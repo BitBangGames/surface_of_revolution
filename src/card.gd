@@ -2,7 +2,6 @@ class_name Card
 extends Control
 
 @onready var __card_data: CardData
-@onready var __idx: int = get_index()
 
 @export var __in_hand: bool = true
 
@@ -19,13 +18,10 @@ func get_data(card_data: CardData) -> void:
 
 func _on_mouse_entered() -> void:
 	if (__in_hand):
-		get_parent().move_child(self, -1)
+		set_z_index(1)
 		set_position(get_position() + Vector2(0, -80))
 
 func _on_mouse_exited() -> void:
 	if (__in_hand):
-		get_parent().move_child(self, __idx)
+		set_z_index(0)
 		set_position(get_position() + Vector2(0, 80))
-
-func set_in_hand(opt: bool) -> void:
-	__in_hand = opt

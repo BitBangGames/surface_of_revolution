@@ -12,6 +12,8 @@ var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
 var __discard_pile: Array[CardData]
 
+@onready var __hand_display: Control = get_node("HandDisplay")
+
 var __trash_prompt: bool = false
 
 static func get_singleton() -> Game:
@@ -36,6 +38,9 @@ func _process(_delta: float) -> void:
 	if (__day >= Consts.DAY_GOAL):
 		Main.set_state(Consts.WIN_STATE)
 
+	if (Input.is_action_just_pressed("cancel")):
+		end_turn()
+
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_PREDELETE:
@@ -48,6 +53,7 @@ func init_game(set_seed: int = 0) -> int:
 		
 	seed(set_seed)
 
+	update_population(Consts.CITIZEN, 0)
 	add_days(0)
 	set_heat(Consts.INIT_HEAT)
 
@@ -102,9 +108,9 @@ func draw(amount: int) -> void:
 		var card: Card = preload("res://src/card.tscn").instantiate()
 		card.get_data(card_data)
 
-		for node: Control in (get_node("HandDisplay").get_children()):
+		for node: Card in (__hand_display.get_children()):
 			node.set_position(node.get_position() + Vector2(-15, 0))
-		get_node("HandDisplay").add_child(card)
+		__hand_display.add_child(card)
 		card.set_position(card.get_position() + Vector2(15*(__hand.size() - 1), 0))
 
 		if (card_data.is_passive() and have_card(Consts.COMMON, Consts.POCKET_CHANGE)):
@@ -113,11 +119,21 @@ func draw(amount: int) -> void:
 func discard(idx: int) -> void:
 	if (idx < __hand.size()):
 		__discard_pile.push_back(__hand[idx])
+		print(__hand[idx])
 		__hand.remove_at(idx)
+		__hand_display.print_tree_pretty()
+
+		var card: Card = __hand_display.get_child(idx)
+		__hand_display.remove_child(card)
+		card.queue_free()
 
 func trash(idx: int) -> void:
 	if (idx < __hand.size()):
 		__hand.remove_at(idx)
+
+		var card: Card = __hand_display.get_child(idx)
+		__hand_display.remove_child(card)
+		card.queue_free()
 
 		if (have_card(Consts.RARE, Consts.MANIFESTO)):
 			update_population(Consts.SLAVE, 1)
@@ -128,7 +144,6 @@ func play_card(idx: int) -> bool:
 		or __hand[idx].is_passive()
 		or __heat < __hand[idx].get_cost()
 	):
-		Main.play_sound(Consts.SFX_BONK)
 		return false
 
 	set_heat(__heat - __hand[idx].get_cost())
@@ -158,18 +173,18 @@ func can_reproduce(type: int) -> bool:
 	match type:
 		Consts.EMPEROR:
 			return (
-				true if have_card(Consts.UNCOMMON, Consts.FERTILITY)
-				else (randi() & 1 == 1)
+				not (randi() & 1) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
+				else not (randi() & 11)
 			)
 		Consts.SLAVE:
 			return (
-				not (randi() & 111) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
-				else not (randi() & 1111)
+				not (randi() & 111 > 0) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
+				else not (randi() & 1111 > 0)
 			)
 		_:
 			return (
-				not (randi() & 1) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
-				else not (randi() & 11)
+				not (randi() & 11) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
+				else not (randi() & 111 > 0)
 			)
 
 func have_card(rarity: int, id: int) -> bool:
@@ -212,12 +227,6 @@ func set_heat(amount: int) -> void:
 
 	(get_node("HeatBox/Sprite2D/TextBox") as Label).set_text("%d" % __heat)
 
-
-func add_population(type: int, amount: int) -> void:
-	for i: int in amount:
-		if not (__population.push_back(type)):
-			Main.play_sound(Consts.SFX_BONK)
-
 func encounter() -> void:
 	var idx_a: int = randi_range(0, __population.size() - 1)
 	var idx_b: int = randi_range(0, __population.size() - 1)
@@ -234,16 +243,37 @@ func encounter() -> void:
 		update_population(__population[idx_a], -1)
 
 func end_turn() -> void:
-	while not (__hand.is_empty()):
-		set_heat(__heat + __hand[0].get_cost())
-		discard(0)
+	if (__night_phase or get_trash_prompt()):
+		Main.play_sound(Consts.SFX_BONK)
+	else:
+		while not (__hand.is_empty()):
+			set_heat(__heat + __hand[0].get_cost())
+			discard(0)
 
-	for i: int in __heat:
-		encounter()
+		#if (randi_range(1, 0b1010) >= __heat):
+		#	encounter()
+		for i: int in __heat:
+			encounter()
 
-	__night_phase = true
-	add_days(1)
+		__night_phase = true
+		add_days(1)
+
+		#TEMP
+		reproduce()
+
+func reproduce() -> void:
+	for person: int in __population:
+		if (can_reproduce(person)):
+			update_population(person, 1)
+
+	__night_phase = false
+	add_days(0)
+	draw(Consts.INIT_HAND_SIZE)
 
 func get_trash_prompt() -> bool:
 	return __trash_prompt
+
+func set_trash_prompt(opt: bool) -> void:
+	__trash_prompt = opt
+
 	

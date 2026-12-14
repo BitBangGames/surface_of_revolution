@@ -67,6 +67,8 @@ const INIT_HEAT: int = 0b101
 const INIT_POPULATION: PackedByteArray = [
 	SLAVE,
 	SLAVE,
+	SLAVE,
+	SLAVE,
 	CITIZEN,
 	CITIZEN,
 	CITIZEN,
@@ -75,6 +77,8 @@ const INIT_POPULATION: PackedByteArray = [
 	CITIZEN,
 	CITIZEN,
 	CITIZEN,
+	EMPEROR,
+	EMPEROR,
 	EMPEROR,
 	EMPEROR,
 ]
