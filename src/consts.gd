@@ -42,10 +42,10 @@ enum {
 enum {
 	FERTILITY,
 	FINESSE,
-	INBREEDING,
 	RUMMAGE,
-	GAMBLE,
 	CLIMATE_CHANGE,
+	GAMBLE,
+	INBREEDING,
 	POPULATION_BOMB,
 }
 
@@ -187,14 +187,6 @@ const UNCOMMON_POOL: Array[Array] = [
 		-1,
 		"Draw an additional card each turn",
 	],
-
-	[
-		"Inbreeding",
-		0,
-		"Draw a card
-		
-		+1 Emperor for each card in hand",
-	],
 	
 	[
 		"Rummage",
@@ -203,19 +195,27 @@ const UNCOMMON_POOL: Array[Array] = [
 	],
 
 	[
+		"Climate Change",
+		0,
+		"+7 Heat
+		
+		Trash this",
+	],
+
+	[
 		"Gamble",
 		1,
 		"Trash a card
 		
-		Gain a random card",
+		Gain a random card of equal or higher rarity",
 	],
 
 	[
-		"Climate Change",
-		3,
-		"+7 Heat
+		"Inbreeding",
+		2,
+		"Draw a card
 		
-		Trash this",
+		+1 Emperor for each card in hand",
 	],
 
 	[
