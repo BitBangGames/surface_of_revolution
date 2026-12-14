@@ -250,16 +250,11 @@ func end_turn() -> void:
 			set_heat(__heat + __hand[0].get_cost())
 			discard(0)
 
-		#if (randi_range(1, 0b1010) >= __heat):
-		#	encounter()
 		for i: int in __heat:
 			encounter()
 
 		__night_phase = true
 		add_days(1)
-
-		#TEMP
-		reproduce()
 
 func reproduce() -> void:
 	for person: int in __population:
