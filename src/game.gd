@@ -119,7 +119,6 @@ func draw(amount: int) -> void:
 func discard(idx: int) -> void:
 	if (idx < __hand.size()):
 		__discard_pile.push_back(__hand[idx])
-		print(__hand[idx])
 		__hand.remove_at(idx)
 
 		var card: Card = __hand_display.get_child(idx)

@@ -16,7 +16,7 @@ func set_data(
 	name: String = "???",
 	cost: int = 0,
 	description: String = 
-		"Draw 1 card
+		"Draw a card
 
 		Trash this",
 ) -> CardData:
