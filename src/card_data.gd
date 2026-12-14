@@ -6,7 +6,6 @@ var __rarity: int
 var __name: String
 var __cost: int
 var __description: String
-#var __effect: String
 
 func _to_string() -> String:
 	return __name
@@ -39,6 +38,5 @@ func get_cost() -> int:
 	return __cost
 func get_description() -> String:
 	return __description
-
 func is_passive() -> bool:
 	return (__cost < 0)

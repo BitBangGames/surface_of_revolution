@@ -31,6 +31,7 @@ enum {
 	THIEF,
 	NEGOTIATIONS,
 	CITY,
+	SHRED,
 	CASTLE,
 	ABUNDANCE,
 	INSOMNIA,
@@ -44,6 +45,7 @@ enum {
 	RUMMAGE,
 	GAMBLE,
 	CLIMATE_CHANGE,
+	POPULATION_BOMB,
 }
 
 enum {
@@ -51,7 +53,6 @@ enum {
 	ALL_IN,
 	FIVE_STAR_MEAL,
 	THIRD_EYE,
-	POPULATION_BOMB,
 	SUPERNOVA,
 }
 
@@ -113,7 +114,7 @@ const COMMON_POOL: Array[Array] = [
 	[
 		"Thief",
 		-1,
-		"When you play a 0 cost card, +1 Day"
+		"When you play a 0 cost card, +1 Day",
 	],
 
 	[
@@ -126,6 +127,12 @@ const COMMON_POOL: Array[Array] = [
 		"City",
 		0,
 		"+2 Citizens",
+	],
+
+	[
+		"Shred",
+		0,
+		"Trash a card",
 	],
 
 	[
@@ -153,13 +160,13 @@ const COMMON_POOL: Array[Array] = [
 		1,
 		"Trash a card
 		
-		+2 Cards"
+		+2 Cards",
 	],
 
 	[
 		"Dregs",
 		2,
-		"+1 Slave"
+		"+1 Slave",
 	],
 ]
 
@@ -170,14 +177,12 @@ const UNCOMMON_POOL: Array[Array] = [
 		"All reproduction rates are doubled",
 	],
 
-
-
 	[
 		"Inbreeding",
 		0,
-		"+1 Emperor
-
-		Increase this gain by 1",
+		"+1 Card
+		
+		+1 Emperor for each card in hand",
 	],
 	
 	[
@@ -191,7 +196,7 @@ const UNCOMMON_POOL: Array[Array] = [
 		1,
 		"Trash a card
 		
-		Gain a random card"
+		Gain a random card",
 	],
 
 	[
@@ -200,6 +205,16 @@ const UNCOMMON_POOL: Array[Array] = [
 		"+7 Heat
 		
 		Trash this",
+	],
+
+	[
+		"Population Bomb",
+		3,
+		"+2 Emperors
+
+		+3 Citizens
+
+		+2 Slaves",
 	],
 ]
 
@@ -212,8 +227,10 @@ const RARE_POOL: Array[Array] = [
 
 	[
 		"All In",
-		-1,
-		"If this is the only card in your deck, YOU WIN!",
+		0,
+		"Trash this
+		
+		If this was your only card, YOU WIN!",
 	],
 
 	[
@@ -226,18 +243,16 @@ const RARE_POOL: Array[Array] = [
 
 	[
 		"Third Eye",
-		2,
-		"Look at your top 2 draw pile cards and trash any",
+		1,
+		"Play and trash your top 2 draw pile cards",
 	],
 
 	[
-		"Population Bomb",
-		3,
-		"+4 Emperors
-
-		+4 Citizens
-
-		+4 Slaves",
+		"Revolt",
+		4,
+		"+2 Slaves for each Emperor
+		
+		Trash this",
 	],
 
 	[

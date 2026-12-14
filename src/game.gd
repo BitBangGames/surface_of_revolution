@@ -113,30 +113,40 @@ func trash(pile: Array[CardData], idx: int) -> void:
 	if (idx < pile.size()):
 		pile.remove_at(idx)
 
-func play_card(idx: int) -> void:
+		if (have_card(Consts.RARE, Consts.MANIFESTO)):
+			update_population(Consts.SLAVE, 1)
+
+func play_card(idx: int) -> bool:
 	if (
 		idx >= __hand.size()
 		or __hand[idx].is_passive()
 		or __heat < __hand[idx].get_cost()
 	):
 		Main.play_sound(Consts.SFX_BONK)
-		return
+		return false
 
-	__heat = __heat - __hand[idx].get_cost()
+	set_heat(__heat - __hand[idx].get_cost())
 
-	#match (__hand[idx].get_card_name()):
-	#	"Village":
-	#		if (__population.push_back(Consts.CITIZEN)):
-	#			return FAILED
+	if (__hand[idx].get_cost() == 0 and have_card(Consts.COMMON, Consts.THIEF)):
+		add_days(1)
 
-	#	"Revolve":
-	#		__day = __day + 1
+	match __hand[idx].get_rarity():
+		Consts.COMMON:
+			pass
 
-	#	_:
-	#		draw(1)
-	#		return trash(__hand, idx)
+		_:
+			match __hand[idx].get_id():
+				Consts.VILLAGE:
+					update_population(Consts.CITIZEN, 1)
+				Consts.REVOLVE:
+					add_days(1)
+				_:
+					draw(1)
+					trash(__hand, idx)
+					return true
 
 	discard(idx)
+	return true
 
 func can_reproduce(type: int) -> bool:
 	match type:

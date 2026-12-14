@@ -92,6 +92,17 @@ grow_vertical = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
 text = "2S 8C 2E"
 
+[node name="EndTurnButton" parent="." unique_id=48343451 instance=ExtResource("3_xq6wo")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+offset_left = -86.0
+offset_bottom = 35.0
+grow_horizontal = 0
+grow_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
+text = "END TURN"
+
 [node name="HeatBox" type="Control" parent="." unique_id=1627248612]
 layout_mode = 3
 anchors_preset = 2
