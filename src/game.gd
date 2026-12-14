@@ -250,8 +250,13 @@ func update_population(type: int, amount: int) -> void:
 		__population.remove_at(__population.find(type))
 
 	(get_node("TypesBox") as Label).set_text(
-		"%dS %dC %dE" % [get_type(Consts.SLAVE), get_type(Consts.CITIZEN), get_type(Consts.EMPEROR)]
-		)
+		"Slaves
+		%d
+		Citizens
+		%d
+		Emperors
+		%d" % [get_type(Consts.SLAVE), get_type(Consts.CITIZEN), get_type(Consts.EMPEROR)]
+	)
 
 func set_heat(amount: int) -> void:
 	__heat = amount

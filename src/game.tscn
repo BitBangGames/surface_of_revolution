@@ -75,31 +75,37 @@ grow_vertical = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_right = 86.0
+offset_right = 92.0
 offset_bottom = 35.0
 grow_horizontal = 1
 grow_vertical = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
-text = "Day 0/100"
+text = "Day
+0/100"
 
 [node name="TypesBox" parent="." unique_id=722369546 instance=ExtResource("3_xq6wo")]
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_top = 31.0
-offset_right = 86.0
-offset_bottom = 66.0
+offset_right = 92.0
+offset_bottom = 111.0
 grow_horizontal = 1
 grow_vertical = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
-text = "2S 8C 2E"
+text = "Slaves
+4
+Citizens
+8
+Emperors
+4"
 
 [node name="EndTurnButton" parent="." unique_id=48343451 instance=ExtResource("3_xq6wo")]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_bottom = 0.0
-offset_left = -86.0
-offset_bottom = 35.0
+offset_left = -80.0
+offset_bottom = 24.0
 grow_horizontal = 0
 grow_vertical = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
