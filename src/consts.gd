@@ -247,7 +247,7 @@ const RARE_POOL: Array[Array] = [
 	[
 		"5-Star Meal",
 		0,
-		"Draw 4 cards
+		"Draw 2 cards
 		
 		When trashed, +5 Slaves",
 	],
