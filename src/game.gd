@@ -73,8 +73,7 @@ func init_game(set_seed: int = 0) -> int:
 
 func init_draw() -> void:
 	draw(Consts.INIT_HAND_SIZE)
-	if have_card(Consts.UNCOMMON, Consts.FINESSE):
-		draw(1)
+	draw(count_card(Consts.UNCOMMON, Consts.FINESSE))
 
 func get_card(rarity: int, id: int) -> CardData:
 	var pool: Array[Array]
@@ -96,7 +95,7 @@ func get_card(rarity: int, id: int) -> CardData:
 	return CardData.new().callv("set_data", [rarity] + [id] + data)
 
 func gain_card(rarity: int, id: int) -> void:
-	if (have_card(Consts.UNCOMMON, Consts.IMPATIENCE)):
+	if (count_card(Consts.UNCOMMON, Consts.IMPATIENCE)):
 		__draw_pile.push_front(get_card(rarity, id))
 	else:
 		__discard_pile.push_back(get_card(rarity, id))
@@ -127,8 +126,8 @@ func draw(amount: int) -> void:
 		__hand_display.add_child(card)
 		card.set_position(card.get_position() + Vector2(15*(__hand.size() - 1), 0))
 
-		if (card_data.is_passive() and have_card(Consts.COMMON, Consts.POCKET_CHANGE)):
-			draw(1)
+		if (card_data.is_passive()):
+			draw(count_card(Consts.COMMON, Consts.POCKET_CHANGE))
 
 func discard(idx: int) -> void:
 	if (idx < __hand.size()):
@@ -153,7 +152,7 @@ func trash(idx: int) -> void:
 		__hand_display.remove_child(card)
 		card.queue_free()
 
-		if (have_card(Consts.RARE, Consts.MANIFESTO)):
+		if (count_card(Consts.RARE, Consts.MANIFESTO)):
 			update_population(Consts.SLAVE, 1)
 
 func play_card(idx: int) -> bool:
@@ -166,7 +165,7 @@ func play_card(idx: int) -> bool:
 
 	set_heat(__heat - __hand[idx].get_cost())
 
-	if (__hand[idx].get_cost() == 0 and have_card(Consts.COMMON, Consts.THIEF)):
+	if (__hand[idx].get_cost() == 0 and count_card(Consts.COMMON, Consts.THIEF)):
 		add_days(1)
 
 	match __hand[idx].get_rarity():
@@ -218,27 +217,22 @@ func play_card(idx: int) -> bool:
 	return true
 
 func can_reproduce(type: int) -> bool:
+	var base_rate: int
+	
 	match type:
 		Consts.EMPEROR:
-			return (
-				not (randi() & 11) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
-				else not (randi() & 111)
-			)
+			base_rate = 0b111
 		Consts.SLAVE:
-			return (
-				not (randi() & 1111 > 0) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
-				else not (randi() & 11111 > 0)
-			)
+			base_rate = 0b11111
 		_:
-			return (
-				not (randi() & 1) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
-				else not (randi() & 11 > 0)
-			)
+			base_rate = 0b11
 
-func have_card(rarity: int, id: int) -> bool:
-	return (__hand + __draw_pile + __discard_pile).any(
+	return (randi() & (base_rate >> count_card(Consts.UNCOMMON, Consts.FERTILITY)) == 0)
+
+func count_card(rarity: int, id: int) -> int:
+	return (__hand + __draw_pile + __discard_pile).filter(
 		func(x: CardData) -> bool: return (x.get_rarity() == rarity and x.get_id() == id)
-	)
+	).size()
 
 func add_days(amount: int) -> void:
 	__day = __day + amount
