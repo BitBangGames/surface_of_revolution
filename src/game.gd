@@ -209,8 +209,8 @@ func can_reproduce(type: int) -> bool:
 			)
 		Consts.SLAVE:
 			return (
-				not (randi() & 111 > 0) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
-				else not (randi() & 1111 > 0)
+				not (randi() & 1111 > 0) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
+				else not (randi() & 11111 > 0)
 			)
 		_:
 			return (
