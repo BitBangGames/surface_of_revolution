@@ -12,6 +12,7 @@ var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
 var __discard_pile: Array[CardData]
 
+#@onready var __planet: Control = get_node("Planet")
 @onready var __hand_display: Control = get_node("HandDisplay")
 
 var __trash_prompt: bool = false
@@ -38,6 +39,11 @@ func _process(_delta: float) -> void:
 	if (__day >= Consts.DAY_GOAL):
 		Main.set_state(Consts.WIN_STATE)
 
+	if ((__population as Array).all(
+		func(x: int) -> bool: return (x == Consts.SLAVE)
+	)):
+		Main.set_state(Consts.WIN_STATE)
+
 	if (Input.is_action_just_pressed("cancel")):
 		end_turn()
 
@@ -61,9 +67,14 @@ func init_game(set_seed: int = 0) -> int:
 		gain_card(Consts.BASIC, Consts.VILLAGE)
 	for i: int in Consts.INIT_CARD_COUNTS[1]:
 		gain_card(Consts.BASIC, Consts.REVOLVE)
-	draw(Consts.INIT_HAND_SIZE)
+	init_draw()
 
 	return set_seed
+
+func init_draw() -> void:
+	draw(Consts.INIT_HAND_SIZE)
+	if have_card(Consts.UNCOMMON, Consts.FINESSE):
+		draw(1)
 
 func get_card(rarity: int, id: int) -> CardData:
 	var pool: Array[Array]
@@ -299,9 +310,7 @@ func reproduce() -> void:
 
 	__night_phase = false
 	add_days(0)
-	draw(Consts.INIT_HAND_SIZE)
-	if have_card(Consts.UNCOMMON, Consts.FINESSE):
-		draw(1)
+	init_draw()
 
 func get_trash_prompt() -> bool:
 	return __trash_prompt

@@ -5,7 +5,7 @@ enum {
 	GAME_STATE,
 	WIN_STATE,
 	LOSE_STATE,
-	RULEBOOK_STATE,
+	HOW_TO_PLAY_STATE,
 }
 
 enum {
@@ -223,7 +223,7 @@ const UNCOMMON_POOL: Array[Array] = [
 		3,
 		"+2 Emperors
 
-		+3 Citizens
+		+4 Citizens
 
 		+2 Slaves",
 	],
