@@ -273,7 +273,7 @@ const RARE_POOL: Array[Array] = [
 
 		+20 Days
 
-		Draw 5 cards",
+		Draw 7 cards",
 	],
 ]
 
