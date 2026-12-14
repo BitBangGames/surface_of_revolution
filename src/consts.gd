@@ -207,7 +207,7 @@ const UNCOMMON_POOL: Array[Array] = [
 		1,
 		"Trash a card
 		
-		Gain a random card of equal or higher rarity",
+		Gain a random card at least as rare",
 	],
 
 	[
