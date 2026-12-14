@@ -65,7 +65,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_top = -40.0
+offset_left = -160.0
+offset_top = -48.0
+offset_right = 160.0
 grow_horizontal = 2
 grow_vertical = 0
 
@@ -136,14 +138,17 @@ grow_horizontal = 2
 layout_mode = 1
 offset_left = -77.0
 offset_right = -77.0
+__in_hand = false
 
 [node name="Card2" parent="CardReward" unique_id=1417940392 instance=ExtResource("8_cdx1q")]
 layout_mode = 1
+__in_hand = false
 
 [node name="Card3" parent="CardReward" unique_id=270336086 instance=ExtResource("8_cdx1q")]
 layout_mode = 1
 offset_left = 77.0
 offset_right = 77.0
+__in_hand = false
 
 [node name="SkipReward" parent="CardReward" unique_id=254851625 instance=ExtResource("3_xq6wo")]
 layout_mode = 1

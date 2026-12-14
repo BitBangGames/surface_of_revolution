@@ -12,6 +12,8 @@ var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
 var __discard_pile: Array[CardData]
 
+var __trash_prompt: bool = false
+
 static func get_singleton() -> Game:
 	if (__singleton == null):
 		__singleton = Game.new()
@@ -99,7 +101,11 @@ func draw(amount: int) -> void:
 
 		var card: Card = preload("res://src/card.tscn").instantiate()
 		card.get_data(card_data)
+
+		for node: Control in (get_node("HandDisplay").get_children()):
+			node.set_position(node.get_position() + Vector2(-15, 0))
 		get_node("HandDisplay").add_child(card)
+		card.set_position(card.get_position() + Vector2(15*(__hand.size() - 1), 0))
 
 		if (card_data.is_passive() and have_card(Consts.COMMON, Consts.POCKET_CHANGE)):
 			draw(1)
@@ -109,9 +115,9 @@ func discard(idx: int) -> void:
 		__discard_pile.push_back(__hand[idx])
 		__hand.remove_at(idx)
 
-func trash(pile: Array[CardData], idx: int) -> void:
-	if (idx < pile.size()):
-		pile.remove_at(idx)
+func trash(idx: int) -> void:
+	if (idx < __hand.size()):
+		__hand.remove_at(idx)
 
 		if (have_card(Consts.RARE, Consts.MANIFESTO)):
 			update_population(Consts.SLAVE, 1)
@@ -142,7 +148,7 @@ func play_card(idx: int) -> bool:
 					add_days(1)
 				_:
 					draw(1)
-					trash(__hand, idx)
+					trash(idx)
 					return true
 
 	discard(idx)
@@ -238,4 +244,6 @@ func end_turn() -> void:
 	__night_phase = true
 	add_days(1)
 
+func get_trash_prompt() -> bool:
+	return __trash_prompt
 	
