@@ -127,6 +127,9 @@ func discard(idx: int) -> void:
 
 func trash(idx: int) -> void:
 	if (idx < __hand.size()):
+		if (__hand[idx] == get_card(Consts.RARE, Consts.FIVE_STAR_MEAL)):
+			update_population(Consts.SLAVE, 0b101)
+			
 		__hand.remove_at(idx)
 
 		var card: Card = __hand_display.get_child(idx)
