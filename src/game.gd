@@ -121,7 +121,6 @@ func discard(idx: int) -> void:
 		__discard_pile.push_back(__hand[idx])
 		print(__hand[idx])
 		__hand.remove_at(idx)
-		__hand_display.print_tree_pretty()
 
 		var card: Card = __hand_display.get_child(idx)
 		__hand_display.remove_child(card)
