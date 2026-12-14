@@ -42,6 +42,7 @@ enum {
 enum {
 	FERTILITY,
 	FINESSE,
+	IMPATIENCE,
 	RUMMAGE,
 	CLIMATE_CHANGE,
 	GAMBLE,
@@ -186,6 +187,12 @@ const UNCOMMON_POOL: Array[Array] = [
 		"Finesse",
 		-1,
 		"Draw an additional card each turn",
+	],
+
+	[
+		"Impatience",
+		-1,
+		"Gained cards are put on top of your draw pile",
 	],
 	
 	[

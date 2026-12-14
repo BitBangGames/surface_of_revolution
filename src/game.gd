@@ -96,7 +96,10 @@ func get_card(rarity: int, id: int) -> CardData:
 	return CardData.new().callv("set_data", [rarity] + [id] + data)
 
 func gain_card(rarity: int, id: int) -> void:
-	__discard_pile.push_back(get_card(rarity, id))
+	if (have_card(Consts.UNCOMMON, Consts.IMPATIENCE)):
+		__draw_pile.push_front(get_card(rarity, id))
+	else:
+		__discard_pile.push_back(get_card(rarity, id))
 
 func get_random_card() -> CardData:
 	var rarity: int = (Consts.RARITY_DIST as Array).pick_random()
@@ -218,8 +221,8 @@ func can_reproduce(type: int) -> bool:
 	match type:
 		Consts.EMPEROR:
 			return (
-				not (randi() & 1) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
-				else not (randi() & 11)
+				not (randi() & 11) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
+				else not (randi() & 111)
 			)
 		Consts.SLAVE:
 			return (
@@ -228,8 +231,8 @@ func can_reproduce(type: int) -> bool:
 			)
 		_:
 			return (
-				not (randi() & 11) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
-				else not (randi() & 111 > 0)
+				not (randi() & 1) if have_card(Consts.UNCOMMON, Consts.FERTILITY)
+				else not (randi() & 11 > 0)
 			)
 
 func have_card(rarity: int, id: int) -> bool:
