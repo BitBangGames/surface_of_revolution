@@ -29,14 +29,16 @@ enum {
 enum {
 	POCKET_CHANGE,
 	THIEF,
-	NEGOTIATE,
 	CITY,
 	SHRED,
+	PLAGUE,
 	CASTLE,
 	ABUNDANCE,
 	INSOMNIA,
 	TIT_FOR_TAT,
+	NEGOTIATE,
 	DREGS,
+	OPPRESS,
 }
 
 enum {
@@ -139,12 +141,6 @@ const COMMON_POOL: Array[Array] = [
 	],
 
 	[
-		"Negotiate",
-		0,
-		"+1 Emperor for each Passive",
-	],
-
-	[
 		"City",
 		0,
 		"+2 Citizens
@@ -155,6 +151,13 @@ const COMMON_POOL: Array[Array] = [
 		"Shred",
 		0,
 		"Trash a card",
+	],
+
+	[
+		"Plague",
+		0,
+		"-1 Slave
+		+5 Days"
 	],
 
 	[
@@ -184,9 +187,21 @@ const COMMON_POOL: Array[Array] = [
 	],
 
 	[
+		"Negotiate",
+		1,
+		"+1 Emperor for each Passive",
+	],
+
+	[
 		"Dregs",
 		2,
 		"+1 Slave",
+	],
+
+	[
+		"Oppress",
+		3,
+		"+1 Day and +1 Emperor for each Slave",
 	],
 ]
 

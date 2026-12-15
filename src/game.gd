@@ -204,7 +204,6 @@ func trash(idx: int) -> void:
 			and __hand[idx].get_id() == Consts.FIVE_STAR_MEAL
 		):
 			update_population(Consts.SLAVE, 0b101)
-			update_population(Consts.SLAVE, 0b101)
 			
 		card_trashed.emit()
 		if (__recycle):
@@ -249,14 +248,6 @@ func play_card(idx: int) -> void:
 		[Consts.BASIC, Consts.REVOLVE]:
 			add_days(1)
 
-		[Consts.COMMON, Consts.NEGOTIATE]:
-			update_population(
-				Consts.EMPEROR,
-				(__hand + __draw_pile + __discard_pile).filter(
-					func(x: CardData) -> bool: return x.is_passive()
-				).size()
-			)
-
 		[Consts.COMMON, Consts.CITY]:
 			update_population(Consts.CITIZEN, 0b10)
 			add_days(1)
@@ -266,6 +257,10 @@ func play_card(idx: int) -> void:
 			set_trash_prompt(true)
 			await card_trashed
 			return
+
+		[Consts.COMMON, Consts.PLAGUE]:
+			update_population(Consts.SLAVE, -1)
+			add_days(0b101)
 
 		[Consts.COMMON, Consts.CASTLE]:
 			update_population(Consts.EMPEROR, 1)
@@ -285,8 +280,20 @@ func play_card(idx: int) -> void:
 			draw(0b10)
 			return
 
+		[Consts.COMMON, Consts.NEGOTIATE]:
+			update_population(
+				Consts.EMPEROR,
+				(__hand + __draw_pile + __discard_pile).filter(
+					func(x: CardData) -> bool: return x.is_passive()
+				).size()
+			)
+
 		[Consts.COMMON, Consts.DREGS]:
 			update_population(Consts.SLAVE, 1)
+
+		[Consts.COMMON, Consts.OPPRESS]:
+			add_days(get_type(Consts.SLAVE))
+			update_population(Consts.EMPEROR, get_type(Consts.SLAVE))
 
 		[Consts.UNCOMMON, Consts.RUMMAGE]:
 			pass # TODO
