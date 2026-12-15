@@ -13,13 +13,14 @@ var __hand: Array[CardData]
 var __discard_pile: Array[CardData]
 
 var __time_stop: int = 1
+var __recycle: bool = false
 
 #@onready var __planet: Control = get_node("Planet")
 @onready var __hand_display: Control = get_node("HandDisplay")
 
 var __trash_prompt: bool = false
 
-signal card_trashed
+signal card_trashed()
 
 static func get_singleton() -> Game:
 	if (__singleton == null):
@@ -176,6 +177,11 @@ func trash(idx: int) -> void:
 		):
 			update_population(Consts.SLAVE, 0b101)
 			
+		card_trashed.emit()
+		if (__recycle):
+			add_days(__hand[idx].get_cost() + 1)
+			__recycle = false
+
 		__hand.remove_at(idx)
 
 		var card: Card = __hand_display.get_child(idx)
@@ -184,7 +190,7 @@ func trash(idx: int) -> void:
 
 		update_population(Consts.SLAVE, count_card(Consts.RARE, Consts.MANIFESTO))
 
-		card_trashed.emit()
+		Main.play_sound(Consts.SFX_TRASH)
 
 func play_card(idx: int) -> bool:
 	if (
@@ -216,6 +222,7 @@ func play_card(idx: int) -> bool:
 
 		[Consts.COMMON, Consts.CITY]:
 			update_population(Consts.CITIZEN, 0b10)
+			add_days(1)
 
 		[Consts.COMMON, Consts.SHRED]:
 			set_trash_prompt(true)
@@ -234,7 +241,7 @@ func play_card(idx: int) -> bool:
 			discard(idx)
 			set_trash_prompt(true)
 			await card_trashed
-			
+
 			draw(0b10)
 			return true
 
@@ -249,13 +256,19 @@ func play_card(idx: int) -> bool:
 			trash(idx)
 			return true
 
+		[Consts.UNCOMMON, Consts.RECYCLE]:
+			__recycle = true
+			set_trash_prompt(true)
+
 		[Consts.UNCOMMON, Consts.GAMBLE]:
+			var rarity: int = __hand[idx].get_rarity()
+
 			discard(idx)
 			set_trash_prompt(true)
 			await card_trashed
 
 			var card: CardData = get_random_card()
-			while (card.get_rarity() < __hand[idx].get_rarity()):
+			while (card.get_rarity() < rarity):
 				card = get_random_card()
 			gain_card(card.get_rarity(), card.get_id())
 
@@ -322,11 +335,12 @@ func can_reproduce(type: int) -> bool:
 		Consts.EMPEROR:
 			base_rate = 0b1111
 		Consts.SLAVE:
-			base_rate = 0b111111
+			base_rate = 0b11111111
 		_:
-			base_rate = 0b111
+			base_rate = 0b11
 
-	return (randi() & (base_rate >> count_card(Consts.UNCOMMON, Consts.FERTILITY)) == 0)
+	var modified_rate: int = base_rate >> count_card(Consts.UNCOMMON, Consts.FERTILITY)
+	return (randi() & modified_rate) == modified_rate
 
 func count_card(rarity: int, id: int) -> int:
 	return (__hand + __draw_pile + __discard_pile).filter(
@@ -375,6 +389,11 @@ func set_heat(amount: int) -> void:
 
 func encounter() -> void:
 	var idx_a: int = randi_range(0, __population.size() - 1)
+	if ((__population as Array).all(
+		func(x: int) -> bool: return x == __population[idx_a]
+	)):
+		return
+
 	var idx_b: int = randi_range(0, __population.size() - 1)
 	while (__population[idx_a] == __population[idx_b]):
 		idx_b = randi_range(0, __population.size() - 1)

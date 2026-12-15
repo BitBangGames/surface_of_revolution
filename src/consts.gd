@@ -9,9 +9,9 @@ enum {
 }
 
 enum {
-	SLAVE = -1,
 	CITIZEN,
 	EMPEROR,
+	SLAVE,
 }
 
 enum {
@@ -45,6 +45,7 @@ enum {
 	IMPATIENT,
 	RUMMAGE,
 	CLIMATE_CHANGE,
+	RECYCLE,
 	GAMBLE,
 	INBREED,
 	TIME_STOP,
@@ -62,13 +63,14 @@ enum {
 
 enum {
 	SFX_BONK,
+	SFX_TRASH,
 }
 
 const INIT_CARD_COUNTS: Vector2i = Vector2i(0b111, 0b11)
 const DAY_GOAL: int = 0b1100100
 const INIT_HAND_SIZE: int = 0b101
 const INIT_HEAT: int = 0b101
-const INIT_POPULATION: PackedByteArray = [
+const INIT_POPULATION: Array[int] = [
 	SLAVE,
 	SLAVE,
 	SLAVE,
@@ -124,7 +126,7 @@ const COMMON_POOL: Array[Array] = [
 	[
 		"Pocket Change",
 		-1,
-		"When you draw a Passive, draw 1 card",
+		"When you draw a Passive, draw a card",
 	],
 
 	[
@@ -142,7 +144,8 @@ const COMMON_POOL: Array[Array] = [
 	[
 		"City",
 		0,
-		"+2 Citizens",
+		"+2 Citizens
+		+1 Day",
 	],
 
 	[
@@ -217,8 +220,15 @@ const UNCOMMON_POOL: Array[Array] = [
 	],
 
 	[
-		"Gamble",
+		"Recycle",
 		1,
+		"Trash a card
+		+Days equal to its cost + 1",
+	],
+
+	[
+		"Gamble",
+		2,
 		"Trash a card
 		Gain a random card at least as rare",
 	],
@@ -291,4 +301,5 @@ const RARE_POOL: Array[Array] = [
 
 const SFX_PATHS: PackedStringArray = [
 	"res://sfx/sfx_bonk.wav",
+	"res://sfx/sfx_trash.wav",
 ]
