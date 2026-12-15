@@ -5,7 +5,7 @@ extends Control
 
 @export var __in_hand: bool = true
 
-func get_data(card_data: CardData) -> void:
+func set_data(card_data: CardData) -> void:
 	__card_data = card_data
 
 	(get_node("DescriptionBox") as Label).set_text(__card_data.get_description())
@@ -31,6 +31,7 @@ func _gui_input(event: InputEvent) -> void:
 		if (__in_hand):
 			if (Game.get_singleton().get_trash_prompt()):
 				Game.get_singleton().trash(get_index())
+				Game.get_singleton().set_trash_prompt(false)
 			elif not (Game.get_singleton().play_card(get_index())):
 				Main.play_sound(Consts.SFX_BONK)
 

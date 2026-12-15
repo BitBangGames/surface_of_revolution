@@ -75,7 +75,7 @@ grow_vertical = 0
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_right = 92.0
+offset_right = 90.0
 offset_bottom = 35.0
 grow_horizontal = 1
 grow_vertical = 1
@@ -83,12 +83,38 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
 text = "Day
 0/100"
 
+[node name="DiscardPileBox" parent="." unique_id=575981591 instance=ExtResource("3_xq6wo")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+offset_left = -88.0
+offset_top = 20.0
+offset_bottom = 55.0
+grow_horizontal = 0
+grow_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
+text = "Discards
+0"
+
+[node name="DrawPileBox" parent="." unique_id=974795091 instance=ExtResource("3_xq6wo")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+offset_left = -88.0
+offset_top = 51.0
+offset_bottom = 86.0
+grow_horizontal = 0
+grow_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
+text = "Draw Pile
+0"
+
 [node name="TypesBox" parent="." unique_id=722369546 instance=ExtResource("3_xq6wo")]
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 offset_top = 31.0
-offset_right = 92.0
+offset_right = 90.0
 offset_bottom = 111.0
 grow_horizontal = 1
 grow_vertical = 1

@@ -29,7 +29,7 @@ enum {
 enum {
 	POCKET_CHANGE,
 	THIEF,
-	NEGOTIATIONS,
+	NEGOTIATE,
 	CITY,
 	SHRED,
 	CASTLE,
@@ -46,8 +46,8 @@ enum {
 	RUMMAGE,
 	CLIMATE_CHANGE,
 	GAMBLE,
+	INBREED,
 	TIME_STOP,
-	INBREEDING,
 	POPULATION_BOMB,
 }
 
@@ -56,6 +56,7 @@ enum {
 	ALL_IN,
 	FIVE_STAR_MEAL,
 	THIRD_EYE,
+	REVOLT,
 	SUPERNOVA,
 }
 
@@ -125,9 +126,9 @@ const COMMON_POOL: Array[Array] = [
 	],
 
 	[
-		"Negotiations",
+		"Negotiate",
 		0,
-		"+1 Day for each Emperor",
+		"+1 Emperor for each Passive",
 	],
 
 	[
@@ -187,7 +188,7 @@ const UNCOMMON_POOL: Array[Array] = [
 	[
 		"Finesse",
 		-1,
-		"Draw an additional card each turn",
+		"Draw an extra card each turn",
 	],
 
 	[
@@ -219,19 +220,19 @@ const UNCOMMON_POOL: Array[Array] = [
 	],
 
 	[
-		"Time Stop",
-		1,
-		"+1 Day
-		
-		Increase this by 1",
-	],
-
-	[
-		"Inbreeding",
+		"Inbreed",
 		2,
 		"Draw a card
 		
 		+1 Emperor for each card in hand",
+	],
+
+	[
+		"Time Stop",
+		3,
+		"+1 Day
+		
+		Increase this by 1",
 	],
 
 	[

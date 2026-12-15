@@ -35,7 +35,6 @@ grow_vertical = 1
 mouse_filter = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_oj312")
 text = "Draw a card
-
 Trash this"
 vertical_alignment = 2
 

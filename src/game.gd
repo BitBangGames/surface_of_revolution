@@ -100,9 +100,31 @@ func gain_card(rarity: int, id: int) -> void:
 	else:
 		__discard_pile.push_back(get_card(rarity, id))
 
+	update_piles()
+
 func get_random_card() -> CardData:
 	var rarity: int = (Consts.RARITY_DIST as Array).pick_random()
 	return get_card(rarity, randi_range(0, UINT8_MAX))
+
+func identical_cards(card_a: CardData, card_b: CardData) -> bool:
+	return (
+		card_a.get_rarity() == card_b.get_rarity()
+		and card_a.get_id() == card_b.get_id()
+	)
+
+func get_card_rewards() -> void:
+	var arr: Array[CardData] = []
+
+	for i: int in 0b11:
+		arr.push_back(get_random_card())
+	while (identical_cards(arr[0], arr[1])):
+		arr[1] = get_random_card()
+	while (identical_cards(arr[0], arr[0b10]) or identical_cards(arr[1], arr[0b10])):
+		arr[0b10] = get_random_card()
+
+	var card_rewards: Control = get_node("CardReward")
+	for i: int in 0b11:
+		(card_rewards.get_child(i) as Card).set_data(arr[i])
 
 func draw(amount: int) -> void:
 	for i: int in amount:
@@ -119,12 +141,14 @@ func draw(amount: int) -> void:
 		__draw_pile.remove_at(0)
 
 		var card: Card = preload("res://src/card.tscn").instantiate()
-		card.get_data(card_data)
+		card.set_data(card_data)
 
 		for node: Card in (__hand_display.get_children()):
 			node.set_position(node.get_position() + Vector2(-15, 0))
 		__hand_display.add_child(card)
 		card.set_position(card.get_position() + Vector2(15*(__hand.size() - 1), 0))
+
+		update_piles()
 
 		if (card_data.is_passive()):
 			draw(count_card(Consts.COMMON, Consts.POCKET_CHANGE))
@@ -137,6 +161,8 @@ func discard(idx: int) -> void:
 		var card: Card = __hand_display.get_child(idx)
 		__hand_display.remove_child(card)
 		card.queue_free()
+
+		update_piles()
 
 func trash(idx: int) -> void:
 	if (idx < __hand.size()):
@@ -171,9 +197,13 @@ func play_card(idx: int) -> bool:
 	match __hand[idx].get_rarity():
 		Consts.COMMON:
 			match __hand[idx].get_id():
-				Consts.NEGOTIATIONS:
-					for i: int in get_type(Consts.EMPEROR):
-						add_days(1)
+				Consts.NEGOTIATE:
+					update_population(
+						Consts.EMPEROR,
+						(__hand + __draw_pile + __discard_pile).filter(
+							func(x: CardData) -> bool: return x.is_passive()
+						).size()
+					)
 
 				Consts.CITY:
 					update_population(Consts.CITIZEN, 0b10)
@@ -221,11 +251,11 @@ func can_reproduce(type: int) -> bool:
 	
 	match type:
 		Consts.EMPEROR:
-			base_rate = 0b111
+			base_rate = 0b1111
 		Consts.SLAVE:
-			base_rate = 0b11111
+			base_rate = 0b111111
 		_:
-			base_rate = 0b11
+			base_rate = 0b111
 
 	return (randi() & (base_rate >> count_card(Consts.UNCOMMON, Consts.FERTILITY)) == 0)
 
@@ -294,7 +324,8 @@ func end_turn() -> void:
 		Main.play_sound(Consts.SFX_BONK)
 	else:
 		while not (__hand.is_empty()):
-			set_heat(__heat + __hand[0].get_cost())
+			if not (__hand[0].is_passive()):
+				set_heat(__heat + __hand[0].get_cost())
 			discard(0)
 
 		for i: int in __heat:
@@ -303,6 +334,7 @@ func end_turn() -> void:
 		__night_phase = true
 		add_days(1)
 
+		get_card_rewards()
 		(get_node("CardReward") as Control).set_visible(true)
 
 func reproduce() -> void:
@@ -321,6 +353,16 @@ func get_trash_prompt() -> bool:
 
 func set_trash_prompt(val: bool) -> void:
 	__trash_prompt = val
+
+func update_piles() -> void:
+	(get_node("DiscardPileBox") as Label).set_text(
+		"Discards
+		%d" % __discard_pile.size()
+	)
+	(get_node("DrawPileBox") as Label).set_text(
+		"Draw Pile
+		%d" % __draw_pile.size()
+	)
 
 func _on_end_turn_button_gui_input(event: InputEvent) -> void:
 	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):
