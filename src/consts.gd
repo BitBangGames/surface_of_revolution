@@ -54,6 +54,7 @@ enum {
 
 enum {
 	MANIFESTO,
+	LARCENY,
 	ALL_IN,
 	FIVE_STAR_MEAL,
 	THIRD_EYE,
@@ -264,10 +265,16 @@ const RARE_POOL: Array[Array] = [
 	],
 
 	[
+		"Larceny",
+		-1,
+		"All cards cost 1 less (min. 0)"
+	],
+
+	[
 		"All In",
 		0,
 		"Trash this
-		If this was your only card, YOU WIN!",
+		If you have no cards, YOU WIN!",
 	],
 
 	[
@@ -280,7 +287,7 @@ const RARE_POOL: Array[Array] = [
 	[
 		"Third Eye",
 		1,
-		"Look at your top 2 draw pile cards and trash any",
+		"Trash any of your top 2 draw pile cards",
 	],
 
 	[

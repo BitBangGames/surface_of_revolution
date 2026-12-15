@@ -40,5 +40,7 @@ func get_description() -> String:
 func is_passive() -> bool:
 	return (__cost < 0)
 
+func set_cost(val: int) -> void:
+	__cost = val
 func set_description(val: String) -> void:
 	__description = val

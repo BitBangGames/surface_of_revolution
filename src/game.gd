@@ -95,9 +95,16 @@ func get_card(rarity: int, id: int) -> CardData:
 	if (id >= pool.size()):
 		id = id % pool.size()
 
-	var data: Array = pool[id]
+	var data_arr: Array = pool[id]
+	var data: CardData = CardData.new().callv("set_data", [rarity] + [id] + data_arr)
 
-	return CardData.new().callv("set_data", [rarity] + [id] + data)
+	if not (data.is_passive()):
+		var cost: int = max(
+			0, data.get_cost() - count_card(Consts.RARE, Consts.LARCENY)
+		)
+		data.set_cost(cost)
+
+	return data
 
 func gain_card(rarity: int, id: int) -> void:
 	if (count_card(Consts.UNCOMMON, Consts.IMPATIENT)):
@@ -105,6 +112,9 @@ func gain_card(rarity: int, id: int) -> void:
 	else:
 		__discard_pile.push_back(get_card(rarity, id))
 
+	if (rarity == Consts.RARE and id == Consts.LARCENY):
+		refresh_deck()
+	
 	update_piles()
 
 func get_random_card() -> CardData:
@@ -333,11 +343,11 @@ func can_reproduce(type: int) -> bool:
 	
 	match type:
 		Consts.EMPEROR:
-			base_rate = 0b1111
-		Consts.SLAVE:
-			base_rate = 0b11111111
-		_:
 			base_rate = 0b11
+		Consts.SLAVE:
+			base_rate = 0b1111
+		_:
+			base_rate = 0b1
 
 	var modified_rate: int = base_rate >> count_card(Consts.UNCOMMON, Consts.FERTILITY)
 	return (randi() & modified_rate) == modified_rate
@@ -428,7 +438,7 @@ func end_turn() -> void:
 func reproduce() -> void:
 	(get_node("CardReward") as Control).set_visible(false)
 
-	for person: int in __population:
+	for person: int in 0b11:
 		if (can_reproduce(person)):
 			update_population(person, 1)
 
@@ -451,6 +461,23 @@ func update_piles() -> void:
 		"Draw Pile
 		%d" % __draw_pile.size()
 	)
+
+func refresh_deck() -> void:
+	for i: int in __hand.size():
+		__hand[i] = get_card(
+			__hand[i].get_rarity(), __hand[i].get_id()
+		)
+	for i: int in __discard_pile.size():
+		__discard_pile[i] = get_card(
+			__discard_pile[i].get_rarity(), __discard_pile[i].get_id()
+		)
+	for i: int in __draw_pile.size():
+		__draw_pile[i] = get_card(
+			__draw_pile[i].get_rarity(), __draw_pile[i].get_id()
+		)
+
+	for card: Card in __hand_display.get_children():
+		card.set_data(__hand[card.get_index()])
 
 func _on_end_turn_button_gui_input(event: InputEvent) -> void:
 	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):

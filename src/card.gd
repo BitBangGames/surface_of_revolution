@@ -16,6 +16,9 @@ func set_data(card_data: CardData) -> void:
 		else "%d" % __card_data.get_cost()
 	)
 
+func get_data() -> CardData:
+	return __card_data
+
 func _on_mouse_entered() -> void:
 	if (__in_hand):
 		set_z_index(1)
