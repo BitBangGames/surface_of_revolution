@@ -321,6 +321,11 @@ func play_card(idx: int) -> void:
 			__recycle = true
 			set_trash_prompt(true)
 
+		[Consts.UNCOMMON, Consts.FEEDBACK]:
+			add_days(__cards_played << 1)
+			trash(idx)
+			return
+
 		[Consts.UNCOMMON, Consts.GAMBLE]:
 			var rarity: int = __hand[idx].get_rarity()
 
@@ -338,9 +343,6 @@ func play_card(idx: int) -> void:
 		[Consts.UNCOMMON, Consts.INBREED]:
 			draw(1)
 			update_population(Consts.EMPEROR, __hand.size())
-
-		[Consts.UNCOMMON, Consts.FEEDBACK]:
-			add_days(__cards_played << 1)
 
 		[Consts.UNCOMMON, Consts.TOURISM]:
 			update_population(Consts.EMPEROR, 0b10)
@@ -373,6 +375,10 @@ func play_card(idx: int) -> void:
 		[Consts.RARE, Consts.COLLECT]:
 			__collection = true
 			set_trash_prompt(true)
+			await card_trashed
+
+			trash(idx)
+			return
 
 		[Consts.RARE, Consts.REVOLT]:
 			update_population(
@@ -382,6 +388,7 @@ func play_card(idx: int) -> void:
 			return
 
 		[Consts.RARE, Consts.SUPERNOVA]:
+			discard(idx)
 			while not (__hand.is_empty()):
 				trash(0)
 				add_days(0b101)

@@ -48,9 +48,9 @@ enum {
 	RUMMAGE,
 	CLIMATE_CHANGE,
 	RECYCLE,
+	FEEDBACK,
 	GAMBLE,
 	INBREED,
-	FEEDBACK,
 	TOURISM,
 }
 
@@ -263,6 +263,13 @@ const UNCOMMON_POOL: Array[Array] = [
 	],
 
 	[
+		"Feedback",
+		1,
+		"+2 Days per card played this turn
+		Trash this",
+	],
+
+	[
 		"Gamble",
 		2,
 		"Trash a card
@@ -274,12 +281,6 @@ const UNCOMMON_POOL: Array[Array] = [
 		2,
 		"Draw a card
 		+1 Emperor per card in hand",
-	],
-
-	[
-		"Feedback",
-		2,
-		"+2 Days per card played this turn",
 	],
 
 	[
@@ -335,12 +336,13 @@ const RARE_POOL: Array[Array] = [
 		"Collect",
 		3,
 		"Trash a card
-		Gain 3 copies of it"
+		Gain 3 copies of it
+		Trash this"
 	],
 
 	[
 		"Revolt",
-		4,
+		3,
 		"+2 Slaves for each Emperor
 		Trash this",
 	],
@@ -348,7 +350,7 @@ const RARE_POOL: Array[Array] = [
 	[
 		"Supernova",
 		9,
-		"Trash this & your hand
+		"Trash your hand
 		+5 Days per card trashed",
 	],
 ]
