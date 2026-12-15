@@ -213,7 +213,7 @@ func trash(idx: int) -> void:
 			
 		card_trashed.emit()
 		if (__recycle):
-			add_days(__hand[idx].get_cost() + 1)
+			add_days(1 if __hand[idx].is_passive() else __hand[idx].get_cost() + 1)
 			__recycle = false
 		elif (__collection):
 			for i: int in 0b11:
