@@ -15,6 +15,7 @@ var __discard_pile: Array[CardData]
 
 var __time_stop: int = 1
 var __recycle: bool = false
+var __collection: bool = false
 
 #@onready var __planet: Control = get_node("Planet")
 @onready var __hand_display: Control = get_node("HandDisplay")
@@ -205,6 +206,12 @@ func trash(idx: int) -> void:
 		if (__recycle):
 			add_days(__hand[idx].get_cost() + 1)
 			__recycle = false
+		elif (__collection):
+			for i: int in 0b11:
+				gain_card(
+					__hand[idx].get_rarity(), __hand[idx].get_id()
+			)
+			__collection = false
 
 		__hand.remove_at(idx)
 
@@ -353,6 +360,10 @@ func play_card(idx: int) -> void:
 			for i: int in 0b10:
 				draw(1)
 				trash(__hand.size() - 1)
+
+		[Consts.RARE, Consts.COLLECT]:
+			__collection = true
+			set_trash_prompt(true)
 
 		[Consts.RARE, Consts.REVOLT]:
 			update_population(

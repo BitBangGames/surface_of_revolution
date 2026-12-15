@@ -61,6 +61,7 @@ enum {
 	FIVE_STAR_MEAL,
 	TIME_STOP,
 	THIRD_EYE,
+	COLLECT,
 	REVOLT,
 	SUPERNOVA,
 }
@@ -328,6 +329,13 @@ const RARE_POOL: Array[Array] = [
 		"Third Eye",
 		1,
 		"Trash the top 2 cards of your draw pile",
+	],
+
+	[
+		"Collect",
+		3,
+		"Trash a card
+		Gain 3 copies of it"
 	],
 
 	[

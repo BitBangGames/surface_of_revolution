@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://clypsxvtkr2ub"]
+
+[node name="Person" type="Control" unique_id=115298714]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1360363039]
