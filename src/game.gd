@@ -239,8 +239,8 @@ func play_card(idx: int) -> void:
 
 	set_heat(__heat - __hand[idx].get_cost())
 
-	if (__hand[idx].get_cost() == 0 and count_card(Consts.COMMON, Consts.THIEF)):
-		add_days(1)
+	if (__hand[idx].get_cost() == 0):
+		add_days(count_card(Consts.COMMON, Consts.THIEF))
 
 	match [__hand[idx].get_rarity(), __hand[idx].get_id()]:
 		[Consts.BASIC, Consts.VILLAGE]:
