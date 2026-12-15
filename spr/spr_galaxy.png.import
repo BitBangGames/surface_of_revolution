@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://drdl6hbn0sss8"
-path="res://.godot/imported/spr_space.png-13f3fc0eb8b2ae27990eaa1334f2dfda.ctex"
+uid="uid://dm1okyc02ea5o"
+path="res://.godot/imported/spr_galaxy.png-988b23b1b704ce3dca7449e10f9a975f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://spr/spr_space.png"
-dest_files=["res://.godot/imported/spr_space.png-13f3fc0eb8b2ae27990eaa1334f2dfda.ctex"]
+source_file="res://spr/spr_galaxy.png"
+dest_files=["res://.godot/imported/spr_galaxy.png-988b23b1b704ce3dca7449e10f9a975f.ctex"]
 
 [params]
 

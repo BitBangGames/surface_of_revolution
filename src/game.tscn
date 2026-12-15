@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvd3rj5c6ovvl"]
 
 [ext_resource type="Script" uid="uid://btqurbpsnjioo" path="res://src/game.gd" id="1_xq6wo"]
-[ext_resource type="Texture2D" uid="uid://drdl6hbn0sss8" path="res://spr/spr_space.png" id="2_pk08u"]
+[ext_resource type="Texture2D" uid="uid://dm1okyc02ea5o" path="res://spr/spr_galaxy.png" id="2_cdx1q"]
 [ext_resource type="Texture2D" uid="uid://c7oen0op0j78q" path="res://spr/spr_planet.png" id="3_cdx1q"]
 [ext_resource type="PackedScene" uid="uid://dbtdk87dr07s0" path="res://src/text_box.tscn" id="3_xq6wo"]
 [ext_resource type="Texture2D" uid="uid://bffnkrthjp836" path="res://spr/spr_heat.png" id="4_kc8ui"]
@@ -42,8 +42,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1281444109]
-texture = ExtResource("2_pk08u")
-flip_h = true
+texture = ExtResource("2_cdx1q")
 
 [node name="Planet" type="Control" parent="." unique_id=1326386478]
 layout_mode = 3
