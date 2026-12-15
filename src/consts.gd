@@ -318,8 +318,7 @@ const RARE_POOL: Array[Array] = [
 		"Supernova",
 		9,
 		"Trash your hand
-		+20 Days
-		Draw 7 cards",
+		+25 Days",
 	],
 ]
 
