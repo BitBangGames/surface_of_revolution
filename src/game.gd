@@ -191,10 +191,19 @@ func discard(idx: int) -> void:
 
 func trash(idx: int) -> void:
 	if (idx < __hand.size()):
+		var larceny: bool = false
+
 		if (
+			__hand[idx].get_rarity() == Consts.RARE
+			and __hand[idx].get_id() == Consts.LARCENY
+		):
+			larceny = true
+
+		elif (
 			__hand[idx].get_rarity() == Consts.RARE
 			and __hand[idx].get_id() == Consts.FIVE_STAR_MEAL
 		):
+			update_population(Consts.SLAVE, 0b101)
 			update_population(Consts.SLAVE, 0b101)
 			
 		card_trashed.emit()
@@ -210,6 +219,9 @@ func trash(idx: int) -> void:
 		fix_card_positions(idx)
 
 		update_population(Consts.SLAVE, count_card(Consts.RARE, Consts.MANIFESTO))
+
+		if (larceny):
+			refresh_deck()
 
 		Main.play_sound(Consts.SFX_TRASH)
 
