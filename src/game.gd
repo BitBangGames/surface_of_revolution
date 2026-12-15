@@ -90,9 +90,6 @@ func get_card(rarity: int, id: int) -> CardData:
 		_:
 			pool = Consts.BASIC_POOL
 
-	if (id >= pool.size()):
-		id = id % pool.size()
-
 	var data_arr: Array = pool[id]
 	var data: CardData = CardData.new().callv("set_data", [rarity] + [id] + data_arr)
 
@@ -117,7 +114,19 @@ func gain_card(rarity: int, id: int) -> void:
 
 func get_random_card() -> CardData:
 	var rarity: int = (Consts.RARITY_DIST as Array).pick_random()
-	return get_card(rarity, randi_range(0, UINT8_MAX))
+
+	var pool_size: int
+	match rarity:
+		Consts.COMMON:
+			pool_size = Consts.COMMON_POOL.size()
+		Consts.UNCOMMON:
+			pool_size = Consts.UNCOMMON_POOL.size()
+		Consts.RARE:
+			pool_size = Consts.RARE_POOL.size()
+		_:
+			pool_size = Consts.BASIC_POOL.size()
+
+	return get_card(rarity, randi_range(0, pool_size - 1))
 
 func identical_cards(card_a: CardData, card_b: CardData) -> bool:
 	return (
