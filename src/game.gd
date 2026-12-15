@@ -352,7 +352,9 @@ func play_card(idx: int) -> void:
 			draw(0b10)
 
 		[Consts.RARE, Consts.THIRD_EYE]:
-			pass # TODO
+			for i: int in 0b10:
+				draw(1)
+				trash(__hand.size() - 1)
 
 		[Consts.RARE, Consts.REVOLT]:
 			update_population(

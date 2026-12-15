@@ -304,7 +304,7 @@ const RARE_POOL: Array[Array] = [
 	[
 		"Third Eye",
 		1,
-		"Play your top draw pile card twice and trash it",
+		"Trash the top 2 cards of your draw pile",
 	],
 
 	[
