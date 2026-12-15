@@ -36,3 +36,4 @@ func _gui_input(event: InputEvent) -> void:
 
 		else:
 			Game.get_singleton().gain_card(__card_data.get_rarity(), __card_data.get_id())
+			Game.get_singleton().reproduce()

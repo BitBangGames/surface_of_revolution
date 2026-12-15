@@ -303,7 +303,11 @@ func end_turn() -> void:
 		__night_phase = true
 		add_days(1)
 
+		(get_node("CardReward") as Control).set_visible(true)
+
 func reproduce() -> void:
+	(get_node("CardReward") as Control).set_visible(false)
+
 	for person: int in __population:
 		if (can_reproduce(person)):
 			update_population(person, 1)
@@ -321,3 +325,7 @@ func set_trash_prompt(val: bool) -> void:
 func _on_end_turn_button_gui_input(event: InputEvent) -> void:
 	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):
 		end_turn()
+
+func _on_skip_reward_gui_input(event: InputEvent) -> void:
+	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):
+		reproduce()
