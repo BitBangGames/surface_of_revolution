@@ -361,8 +361,8 @@ func play_card(idx: int) -> void:
 			discard(idx)
 			while not (__hand.is_empty()):
 				trash(0)
+				add_days(0b101)
 
-			add_days(0b11001)
 			return
 
 		_:
