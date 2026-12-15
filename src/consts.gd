@@ -109,6 +109,8 @@ const RARITY_DIST: PackedByteArray = [
 	RARE,
 ]
 
+const CARD_HAND_OFFSET: float =  15.0
+
 const BASIC_POOL: Array[Array] = [
 	[
 		"Village",

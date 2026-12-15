@@ -159,9 +159,13 @@ func draw(amount: int) -> void:
 		card.set_data(card_data)
 
 		for node: Card in (__hand_display.get_children()):
-			node.set_position(node.get_position() + Vector2(-15, 0))
+			node.set_position(
+				node.get_position() + Vector2(-Consts.CARD_HAND_OFFSET, 0)
+			)
 		__hand_display.add_child(card)
-		card.set_position(card.get_position() + Vector2(15*(__hand.size() - 1), 0))
+		card.set_position(
+			card.get_position() + Vector2(Consts.CARD_HAND_OFFSET*(__hand.size() - 1), 0)
+		)
 
 		update_piles()
 
@@ -172,6 +176,14 @@ func discard(idx: int) -> void:
 	if (idx < __hand.size()):
 		__discard_pile.push_back(__hand[idx])
 		__hand.remove_at(idx)
+
+		for node: Card in __hand_display.get_children():
+			if (node.get_index() < idx):
+				node.set_position(
+					node.get_position() + Vector2(Consts.CARD_HAND_OFFSET, 0)
+				)
+			elif (node.get_index() > idx):
+				node.set_position(node.get_position() + Vector2(-Consts.CARD_HAND_OFFSET, 0))
 
 		var card: Card = __hand_display.get_child(idx)
 		__hand_display.remove_child(card)
@@ -193,6 +205,14 @@ func trash(idx: int) -> void:
 			__recycle = false
 
 		__hand.remove_at(idx)
+
+		for node: Card in __hand_display.get_children():
+			if (node.get_index() < idx):
+				node.set_position(
+					node.get_position() + Vector2(Consts.CARD_HAND_OFFSET, 0)
+				)
+			elif (node.get_index() > idx):
+				node.set_position(node.get_position() + Vector2(-Consts.CARD_HAND_OFFSET, 0))
 
 		var card: Card = __hand_display.get_child(idx)
 		__hand_display.remove_child(card)
