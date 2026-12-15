@@ -42,7 +42,7 @@ enum {
 enum {
 	FERTILITY,
 	FINESSE,
-	IMPATIENCE,
+	IMPATIENT,
 	RUMMAGE,
 	CLIMATE_CHANGE,
 	GAMBLE,
@@ -92,6 +92,14 @@ const RARITY_DIST: PackedByteArray = [
 	COMMON,
 	COMMON,
 	COMMON,
+	COMMON,
+	COMMON,
+	COMMON,
+	COMMON,
+	COMMON,
+	COMMON,
+	COMMON,
+	UNCOMMON,
 	UNCOMMON,
 	UNCOMMON,
 	UNCOMMON,
@@ -159,7 +167,6 @@ const COMMON_POOL: Array[Array] = [
 		"Insomnia",
 		1,
 		"+2 Days
-
 		Draw a card",
 	],
 
@@ -167,7 +174,6 @@ const COMMON_POOL: Array[Array] = [
 		"Tit For Tat",
 		1,
 		"Trash a card
-		
 		Draw 2 cards",
 	],
 
@@ -192,7 +198,7 @@ const UNCOMMON_POOL: Array[Array] = [
 	],
 
 	[
-		"Impatience",
+		"Impatient",
 		-1,
 		"Gained cards are put on top of your draw pile",
 	],
@@ -207,7 +213,6 @@ const UNCOMMON_POOL: Array[Array] = [
 		"Climate Change",
 		0,
 		"+7 Heat
-		
 		Trash this",
 	],
 
@@ -215,7 +220,6 @@ const UNCOMMON_POOL: Array[Array] = [
 		"Gamble",
 		1,
 		"Trash a card
-		
 		Gain a random card at least as rare",
 	],
 
@@ -223,7 +227,6 @@ const UNCOMMON_POOL: Array[Array] = [
 		"Inbreed",
 		2,
 		"Draw a card
-		
 		+1 Emperor for each card in hand",
 	],
 
@@ -231,7 +234,6 @@ const UNCOMMON_POOL: Array[Array] = [
 		"Time Stop",
 		3,
 		"+1 Day
-		
 		Increase this by 1",
 	],
 
@@ -239,9 +241,7 @@ const UNCOMMON_POOL: Array[Array] = [
 		"Population Bomb",
 		3,
 		"+2 Emperors
-
 		+4 Citizens
-
 		+2 Slaves",
 	],
 ]
@@ -257,7 +257,6 @@ const RARE_POOL: Array[Array] = [
 		"All In",
 		0,
 		"Trash this
-		
 		If this was your only card, YOU WIN!",
 	],
 
@@ -265,21 +264,19 @@ const RARE_POOL: Array[Array] = [
 		"5-Star Meal",
 		0,
 		"Draw 2 cards
-		
 		When trashed, +5 Slaves",
 	],
 
 	[
 		"Third Eye",
 		1,
-		"Play and trash your top 2 draw pile cards",
+		"Look at your top 2 draw pile cards and trash any",
 	],
 
 	[
 		"Revolt",
 		4,
 		"+2 Slaves for each Emperor
-		
 		Trash this",
 	],
 
@@ -287,9 +284,7 @@ const RARE_POOL: Array[Array] = [
 		"Supernova",
 		9,
 		"Trash your hand
-
 		+20 Days
-
 		Draw 7 cards",
 	],
 ]

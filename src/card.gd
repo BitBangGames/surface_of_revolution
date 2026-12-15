@@ -32,7 +32,7 @@ func _gui_input(event: InputEvent) -> void:
 			if (Game.get_singleton().get_trash_prompt()):
 				Game.get_singleton().trash(get_index())
 				Game.get_singleton().set_trash_prompt(false)
-			elif not (Game.get_singleton().play_card(get_index())):
+			elif not await (Game.get_singleton().play_card(get_index())):
 				Main.play_sound(Consts.SFX_BONK)
 
 		else:

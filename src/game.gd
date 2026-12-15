@@ -12,10 +12,14 @@ var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
 var __discard_pile: Array[CardData]
 
+var __time_stop: int = 1
+
 #@onready var __planet: Control = get_node("Planet")
 @onready var __hand_display: Control = get_node("HandDisplay")
 
 var __trash_prompt: bool = false
+
+signal card_trashed
 
 static func get_singleton() -> Game:
 	if (__singleton == null):
@@ -95,7 +99,7 @@ func get_card(rarity: int, id: int) -> CardData:
 	return CardData.new().callv("set_data", [rarity] + [id] + data)
 
 func gain_card(rarity: int, id: int) -> void:
-	if (count_card(Consts.UNCOMMON, Consts.IMPATIENCE)):
+	if (count_card(Consts.UNCOMMON, Consts.IMPATIENT)):
 		__draw_pile.push_front(get_card(rarity, id))
 	else:
 		__discard_pile.push_back(get_card(rarity, id))
@@ -178,8 +182,9 @@ func trash(idx: int) -> void:
 		__hand_display.remove_child(card)
 		card.queue_free()
 
-		if (count_card(Consts.RARE, Consts.MANIFESTO)):
-			update_population(Consts.SLAVE, 1)
+		update_population(Consts.SLAVE, count_card(Consts.RARE, Consts.MANIFESTO))
+
+		card_trashed.emit()
 
 func play_card(idx: int) -> bool:
 	if (
@@ -194,54 +199,118 @@ func play_card(idx: int) -> bool:
 	if (__hand[idx].get_cost() == 0 and count_card(Consts.COMMON, Consts.THIEF)):
 		add_days(1)
 
-	match __hand[idx].get_rarity():
-		Consts.COMMON:
-			match __hand[idx].get_id():
-				Consts.NEGOTIATE:
-					update_population(
-						Consts.EMPEROR,
-						(__hand + __draw_pile + __discard_pile).filter(
-							func(x: CardData) -> bool: return x.is_passive()
-						).size()
-					)
+	match [__hand[idx].get_rarity(), __hand[idx].get_id()]:
+		[Consts.BASIC, Consts.VILLAGE]:
+			update_population(Consts.CITIZEN, 1)
 
-				Consts.CITY:
-					update_population(Consts.CITIZEN, 0b10)
+		[Consts.BASIC, Consts.REVOLVE]:
+			add_days(1)
 
-				Consts.SHRED:
-					set_trash_prompt(true)
+		[Consts.COMMON, Consts.NEGOTIATE]:
+			update_population(
+				Consts.EMPEROR,
+				(__hand + __draw_pile + __discard_pile).filter(
+					func(x: CardData) -> bool: return x.is_passive()
+				).size()
+			)
 
-				Consts.CASTLE:
-					update_population(Consts.EMPEROR, 1)
-				
-				Consts.ABUNDANCE:
-					draw(0b11)
+		[Consts.COMMON, Consts.CITY]:
+			update_population(Consts.CITIZEN, 0b10)
 
-				Consts.INSOMNIA:
-					add_days(0b10)
-					draw(1)
+		[Consts.COMMON, Consts.SHRED]:
+			set_trash_prompt(true)
 
-				Consts.TIT_FOR_TAT:
-					set_trash_prompt(true)
-					while (__trash_prompt):
-						continue
-					draw(0b10)
+		[Consts.COMMON, Consts.CASTLE]:
+			update_population(Consts.EMPEROR, 1)
 
-				Consts.DREGS:
-					update_population(Consts.SLAVE, 1)
+		[Consts.COMMON, Consts.ABUNDANCE]:
+			draw(0b11)
+
+		[Consts.COMMON, Consts.INSOMNIA]:
+			add_days(0b10)
+			draw(1)
+
+		[Consts.COMMON, Consts.TIT_FOR_TAT]:
+			discard(idx)
+			set_trash_prompt(true)
+			await card_trashed
+			
+			draw(0b10)
+			return true
+
+		[Consts.COMMON, Consts.DREGS]:
+			update_population(Consts.SLAVE, 1)
+
+		[Consts.UNCOMMON, Consts.RUMMAGE]:
+			pass # TODO
+
+		[Consts.UNCOMMON, Consts.CLIMATE_CHANGE]:
+			set_heat(__heat + 0b111)
+			trash(idx)
+			return true
+
+		[Consts.UNCOMMON, Consts.GAMBLE]:
+			discard(idx)
+			set_trash_prompt(true)
+			await card_trashed
+
+			var card: CardData = get_random_card()
+			while (card.get_rarity() < __hand[idx].get_rarity()):
+				card = get_random_card()
+			gain_card(card.get_rarity(), card.get_id())
+
+			return true
+
+		[Consts.UNCOMMON, Consts.INBREED]:
+			draw(1)
+			update_population(Consts.EMPEROR, __hand.size())
+
+		[Consts.UNCOMMON, Consts.TIME_STOP]:
+			add_days(__time_stop)
+			__time_stop = __time_stop + 1
+			__hand[idx].set_description(
+				"+%d Days
+				Increase this by 1" % __time_stop
+			)
+
+		[Consts.UNCOMMON, Consts.POPULATION_BOMB]:
+			update_population(Consts.EMPEROR, 0b10)
+			update_population(Consts.CITIZEN, 0b100)
+			update_population(Consts.SLAVE, 0b10)
+
+		[Consts.RARE, Consts.ALL_IN]:
+			trash(idx)
+			if (__hand + __draw_pile + __discard_pile).is_empty():
+				Main.set_state(Consts.WIN_STATE)
+
+			return true
+
+		[Consts.RARE, Consts.FIVE_STAR_MEAL]:
+			draw(0b10)
+
+		[Consts.RARE, Consts.THIRD_EYE]:
+			pass # TODO
+
+		[Consts.RARE, Consts.REVOLT]:
+			update_population(
+				Consts.SLAVE, get_type(Consts.EMPEROR) << 1
+			)
+			trash(idx)
+			return true
+
+		[Consts.RARE, Consts.SUPERNOVA]:
+			discard(idx)
+			while not (__hand.is_empty()):
+				trash(0)
+
+			add_days(0b10100)
+			draw(0b111)
+			return true
 
 		_:
-			match __hand[idx].get_id():
-				Consts.VILLAGE:
-					update_population(Consts.CITIZEN, 1)
-
-				Consts.REVOLVE:
-					add_days(1)
-
-				_:
-					draw(1)
-					trash(idx)
-					return true
+			draw(1)
+			trash(idx)
+			return(true)
 
 	discard(idx)
 	return true
@@ -307,7 +376,7 @@ func set_heat(amount: int) -> void:
 func encounter() -> void:
 	var idx_a: int = randi_range(0, __population.size() - 1)
 	var idx_b: int = randi_range(0, __population.size() - 1)
-	while (idx_b == idx_a):
+	while (__population[idx_a] == __population[idx_b]):
 		idx_b = randi_range(0, __population.size() - 1)
 
 	var result: int = (__population[idx_a] - __population[idx_b])
