@@ -56,6 +56,7 @@ func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_PREDELETE:
 			__singleton = null
+		
 
 func init_game(set_seed: int = 0) -> int:
 	if not (set_seed):
@@ -163,6 +164,7 @@ func draw(amount: int) -> void:
 				node.get_position() + Vector2(-Consts.CARD_HAND_OFFSET, 0)
 			)
 		__hand_display.add_child(card)
+		card.update_idx()
 		card.set_position(
 			card.get_position() + Vector2(Consts.CARD_HAND_OFFSET*(__hand.size() - 1), 0)
 		)
@@ -177,19 +179,15 @@ func discard(idx: int) -> void:
 		__discard_pile.push_back(__hand[idx])
 		__hand.remove_at(idx)
 
-		for node: Card in __hand_display.get_children():
-			if (node.get_index() < idx):
-				node.set_position(
-					node.get_position() + Vector2(Consts.CARD_HAND_OFFSET, 0)
-				)
-			elif (node.get_index() > idx):
-				node.set_position(node.get_position() + Vector2(-Consts.CARD_HAND_OFFSET, 0))
-
 		var card: Card = __hand_display.get_child(idx)
 		__hand_display.remove_child(card)
 		card.queue_free()
+		fix_card_positions(idx)
 
 		update_piles()
+
+	else:
+		Main.play_sound(Consts.SFX_BONK)
 
 func trash(idx: int) -> void:
 	if (idx < __hand.size()):
@@ -206,29 +204,26 @@ func trash(idx: int) -> void:
 
 		__hand.remove_at(idx)
 
-		for node: Card in __hand_display.get_children():
-			if (node.get_index() < idx):
-				node.set_position(
-					node.get_position() + Vector2(Consts.CARD_HAND_OFFSET, 0)
-				)
-			elif (node.get_index() > idx):
-				node.set_position(node.get_position() + Vector2(-Consts.CARD_HAND_OFFSET, 0))
-
 		var card: Card = __hand_display.get_child(idx)
 		__hand_display.remove_child(card)
 		card.queue_free()
+		fix_card_positions(idx)
 
 		update_population(Consts.SLAVE, count_card(Consts.RARE, Consts.MANIFESTO))
 
 		Main.play_sound(Consts.SFX_TRASH)
 
-func play_card(idx: int) -> bool:
+	else:
+		Main.play_sound(Consts.SFX_BONK)
+
+func play_card(idx: int) -> void:
 	if (
 		idx >= __hand.size()
 		or __hand[idx].is_passive()
 		or __heat < __hand[idx].get_cost()
 	):
-		return false
+		Main.play_sound(Consts.SFX_BONK)
+		return
 
 	set_heat(__heat - __hand[idx].get_cost())
 
@@ -273,7 +268,7 @@ func play_card(idx: int) -> bool:
 			await card_trashed
 
 			draw(0b10)
-			return true
+			return
 
 		[Consts.COMMON, Consts.DREGS]:
 			update_population(Consts.SLAVE, 1)
@@ -284,7 +279,7 @@ func play_card(idx: int) -> bool:
 		[Consts.UNCOMMON, Consts.CLIMATE_CHANGE]:
 			set_heat(__heat + 0b111)
 			trash(idx)
-			return true
+			return
 
 		[Consts.UNCOMMON, Consts.RECYCLE]:
 			__recycle = true
@@ -302,7 +297,7 @@ func play_card(idx: int) -> bool:
 				card = get_random_card()
 			gain_card(card.get_rarity(), card.get_id())
 
-			return true
+			return
 
 		[Consts.UNCOMMON, Consts.INBREED]:
 			draw(1)
@@ -326,7 +321,7 @@ func play_card(idx: int) -> bool:
 			if (__hand + __draw_pile + __discard_pile).is_empty():
 				Main.set_state(Consts.WIN_STATE)
 
-			return true
+			return
 
 		[Consts.RARE, Consts.FIVE_STAR_MEAL]:
 			draw(0b10)
@@ -339,7 +334,7 @@ func play_card(idx: int) -> bool:
 				Consts.SLAVE, get_type(Consts.EMPEROR) << 1
 			)
 			trash(idx)
-			return true
+			return
 
 		[Consts.RARE, Consts.SUPERNOVA]:
 			discard(idx)
@@ -348,15 +343,14 @@ func play_card(idx: int) -> bool:
 
 			add_days(0b10100)
 			draw(0b111)
-			return true
+			return
 
 		_:
 			draw(1)
 			trash(idx)
-			return(true)
+			return
 
 	discard(idx)
-	return true
 
 func can_reproduce(type: int) -> bool:
 	var base_rate: int
@@ -498,6 +492,16 @@ func refresh_deck() -> void:
 
 	for card: Card in __hand_display.get_children():
 		card.set_data(__hand[card.get_index()])
+
+func fix_card_positions(idx: int) -> void:
+	for node: Card in __hand_display.get_children():
+		if (node.get_index() < idx):
+			node.set_position(
+				node.get_position() + Vector2(Consts.CARD_HAND_OFFSET, 0)
+			)
+		else:
+			node.set_position(node.get_position() + Vector2(-Consts.CARD_HAND_OFFSET, 0))
+			node.update_idx()
 
 func _on_end_turn_button_gui_input(event: InputEvent) -> void:
 	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):
