@@ -260,7 +260,7 @@ func play_card(idx: int) -> void:
 
 		[Consts.COMMON, Consts.PLAGUE]:
 			update_population(Consts.SLAVE, -1)
-			add_days(0b101)
+			add_days(0b100)
 
 		[Consts.COMMON, Consts.CASTLE]:
 			update_population(Consts.EMPEROR, 1)

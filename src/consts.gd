@@ -157,7 +157,7 @@ const COMMON_POOL: Array[Array] = [
 		"Plague",
 		0,
 		"-1 Slave
-		+5 Days"
+		+4 Days"
 	],
 
 	[
