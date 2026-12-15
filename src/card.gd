@@ -27,12 +27,12 @@ func update_idx() -> void:
 func _on_mouse_entered() -> void:
 	if (__in_hand):
 		set_z_index(1)
-		set_position(get_position() + Vector2(0, -80))
+		set_position(get_position() + Vector2(0, -88))
 
 func _on_mouse_exited() -> void:
 	if (__in_hand):
 		set_z_index(0)
-		set_position(get_position() + Vector2(0, 80))
+		set_position(get_position() + Vector2(0, 88))
 
 func _gui_input(event: InputEvent) -> void:
 	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):

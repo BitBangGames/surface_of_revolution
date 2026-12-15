@@ -358,7 +358,6 @@ func play_card(idx: int) -> void:
 			return
 
 		[Consts.RARE, Consts.SUPERNOVA]:
-			discard(idx)
 			while not (__hand.is_empty()):
 				trash(0)
 				add_days(0b101)
