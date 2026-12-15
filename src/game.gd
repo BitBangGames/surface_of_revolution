@@ -7,6 +7,7 @@ var __population: PackedByteArray = Consts.INIT_POPULATION
 var __day: int = 0
 var __heat: int = Consts.INIT_HEAT
 var __night_phase: bool = false
+var __cards_played: int = 0
 
 var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
@@ -42,11 +43,6 @@ func _process(_delta: float) -> void:
 		Main.set_state(Consts.LOSE_STATE)
 
 	if (__day >= Consts.DAY_GOAL):
-		Main.set_state(Consts.WIN_STATE)
-
-	if ((__population as Array).all(
-		func(x: int) -> bool: return (x == Consts.SLAVE)
-	)):
 		Main.set_state(Consts.WIN_STATE)
 
 	if (Input.is_action_just_pressed("cancel")):
@@ -236,6 +232,8 @@ func play_card(idx: int) -> void:
 		Main.play_sound(Consts.SFX_BONK)
 		return
 
+
+	__cards_played = __cards_played + 1
 	set_heat(__heat - __hand[idx].get_cost())
 
 	if (__hand[idx].get_cost() == 0):
@@ -293,7 +291,10 @@ func play_card(idx: int) -> void:
 			update_population(Consts.EMPEROR, get_type(Consts.SLAVE))
 
 		[Consts.UNCOMMON, Consts.RUMMAGE]:
-			pass # TODO
+			if not (__discard_pile.is_empty()):
+				__draw_pile.push_front(__discard_pile.back())
+				__discard_pile.pop_back()
+				draw(1)
 
 		[Consts.UNCOMMON, Consts.CLIMATE_CHANGE]:
 			set_heat(__heat + 0b111)
@@ -322,13 +323,8 @@ func play_card(idx: int) -> void:
 			draw(1)
 			update_population(Consts.EMPEROR, __hand.size())
 
-		[Consts.UNCOMMON, Consts.TIME_STOP]:
-			add_days(__time_stop)
-			__time_stop = __time_stop + 1
-			__hand[idx].set_description(
-				"+%d Days
-				Increase this by 1" % __time_stop
-			)
+		[Consts.UNCOMMON, Consts.FEEDBACK]:
+			add_days(__cards_played << 1)
 
 		[Consts.UNCOMMON, Consts.POPULATION_BOMB]:
 			update_population(Consts.EMPEROR, 0b10)
@@ -344,6 +340,14 @@ func play_card(idx: int) -> void:
 
 		[Consts.RARE, Consts.FIVE_STAR_MEAL]:
 			draw(0b10)
+
+		[Consts.RARE, Consts.TIME_STOP]:
+			add_days(__time_stop)
+			__time_stop = __time_stop + 1
+			__hand[idx].set_description(
+				"+%d Days
+				Increase this by 1" % __time_stop
+			)
 
 		[Consts.RARE, Consts.THIRD_EYE]:
 			for i: int in 0b10:
@@ -380,7 +384,7 @@ func can_reproduce(type: int) -> bool:
 		Consts.SLAVE:
 			base_rate = 0b1111
 		_:
-			base_rate = 0b1
+			base_rate = 1
 
 	var modified_rate: int = base_rate >> count_card(Consts.UNCOMMON, Consts.FERTILITY)
 	return (randi() & modified_rate) == modified_rate
@@ -454,9 +458,9 @@ func end_turn() -> void:
 	if (__night_phase or get_trash_prompt()):
 		Main.play_sound(Consts.SFX_BONK)
 	else:
+		__cards_played = 0
 		while not (__hand.is_empty()):
-			if not (__hand[0].is_passive()):
-				set_heat(__heat + __hand[0].get_cost())
+			set_heat(__heat + 1)
 			discard(0)
 
 		for i: int in __heat:

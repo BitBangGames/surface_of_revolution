@@ -50,7 +50,7 @@ enum {
 	RECYCLE,
 	GAMBLE,
 	INBREED,
-	TIME_STOP,
+	FEEDBACK,
 	POPULATION_BOMB,
 }
 
@@ -59,6 +59,7 @@ enum {
 	LARCENY,
 	ALL_IN,
 	FIVE_STAR_MEAL,
+	TIME_STOP,
 	THIRD_EYE,
 	REVOLT,
 	SUPERNOVA,
@@ -78,6 +79,10 @@ const INIT_POPULATION: Array[int] = [
 	SLAVE,
 	SLAVE,
 	SLAVE,
+	SLAVE,
+	SLAVE,
+	SLAVE,
+	SLAVE,
 	CITIZEN,
 	CITIZEN,
 	CITIZEN,
@@ -90,6 +95,14 @@ const INIT_POPULATION: Array[int] = [
 	CITIZEN,
 	CITIZEN,
 	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	EMPEROR,
+	EMPEROR,
+	EMPEROR,
+	EMPEROR,
 	EMPEROR,
 	EMPEROR,
 	EMPEROR,
@@ -193,7 +206,7 @@ const COMMON_POOL: Array[Array] = [
 	[
 		"Negotiate",
 		1,
-		"+1 Emperor for each Passive",
+		"+1 Emperor per Passive",
 	],
 
 	[
@@ -205,7 +218,7 @@ const COMMON_POOL: Array[Array] = [
 	[
 		"Oppress",
 		3,
-		"+1 Day and +1 Emperor for each Slave",
+		"+1 Day and +1 Emperor per Slave",
 	],
 ]
 
@@ -231,7 +244,7 @@ const UNCOMMON_POOL: Array[Array] = [
 	[
 		"Rummage",
 		0,
-		"Put a discard on top of your draw pile",
+		"Put your last discard in your hand",
 	],
 
 	[
@@ -259,14 +272,13 @@ const UNCOMMON_POOL: Array[Array] = [
 		"Inbreed",
 		2,
 		"Draw a card
-		+1 Emperor for each card in hand",
+		+1 Emperor per card in hand",
 	],
 
 	[
-		"Time Stop",
-		3,
-		"+1 Day
-		Increase this by 1",
+		"Feedback",
+		2,
+		"+2 Days per card played this turn",
 	],
 
 	[
@@ -303,6 +315,13 @@ const RARE_POOL: Array[Array] = [
 		0,
 		"Draw 2 cards
 		When trashed, +5 Slaves",
+	],
+
+	[
+		"Time Stop",
+		1,
+		"+1 Day
+		Increase this by 1",
 	],
 
 	[
