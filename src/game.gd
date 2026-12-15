@@ -326,7 +326,7 @@ func play_card(idx: int) -> void:
 		[Consts.UNCOMMON, Consts.FEEDBACK]:
 			add_days(__cards_played << 1)
 
-		[Consts.UNCOMMON, Consts.POPULATION_BOMB]:
+		[Consts.UNCOMMON, Consts.TOURISM]:
 			update_population(Consts.EMPEROR, 0b10)
 			update_population(Consts.CITIZEN, 0b100)
 			update_population(Consts.SLAVE, 0b10)

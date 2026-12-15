@@ -51,7 +51,7 @@ enum {
 	GAMBLE,
 	INBREED,
 	FEEDBACK,
-	POPULATION_BOMB,
+	TOURISM,
 }
 
 enum {
@@ -282,7 +282,7 @@ const UNCOMMON_POOL: Array[Array] = [
 	],
 
 	[
-		"Population Bomb",
+		"Tourism",
 		3,
 		"+2 Emperors
 		+4 Citizens
