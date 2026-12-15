@@ -262,7 +262,10 @@ func play_card(idx: int) -> void:
 			add_days(1)
 
 		[Consts.COMMON, Consts.SHRED]:
+			discard(idx)
 			set_trash_prompt(true)
+			await card_trashed
+			return
 
 		[Consts.COMMON, Consts.CASTLE]:
 			update_population(Consts.EMPEROR, 1)
@@ -295,7 +298,10 @@ func play_card(idx: int) -> void:
 
 		[Consts.UNCOMMON, Consts.RECYCLE]:
 			__recycle = true
+			discard(idx)
 			set_trash_prompt(true)
+			await card_trashed
+			return
 
 		[Consts.UNCOMMON, Consts.GAMBLE]:
 			var rarity: int = __hand[idx].get_rarity()
