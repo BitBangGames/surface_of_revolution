@@ -46,6 +46,7 @@ enum {
 	RUMMAGE,
 	CLIMATE_CHANGE,
 	GAMBLE,
+	TIME_STOP,
 	INBREEDING,
 	POPULATION_BOMB,
 }
@@ -215,6 +216,14 @@ const UNCOMMON_POOL: Array[Array] = [
 		"Trash a card
 		
 		Gain a random card at least as rare",
+	],
+
+	[
+		"Time Stop",
+		1,
+		"+1 Day
+		
+		Increase this by 1",
 	],
 
 	[

@@ -254,7 +254,7 @@ func get_type(type: int) -> int:
 func update_population(type: int, amount: int) -> void:
 	if (amount >= 0):
 		for i: int in amount:
-			if not (__population.push_back(type)):
+			if (__population.push_back(type)):
 				Main.play_sound(Consts.SFX_BONK)
 
 	else:
@@ -315,7 +315,9 @@ func reproduce() -> void:
 func get_trash_prompt() -> bool:
 	return __trash_prompt
 
-func set_trash_prompt(opt: bool) -> void:
-	__trash_prompt = opt
+func set_trash_prompt(val: bool) -> void:
+	__trash_prompt = val
 
-	
+func _on_end_turn_button_gui_input(event: InputEvent) -> void:
+	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):
+		end_turn()

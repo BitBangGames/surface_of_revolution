@@ -17,7 +17,7 @@
 extends Node
 
 var __fullscreen: bool = false
-var __state: int
+var __state: int = Consts.GAME_STATE
 
 var __sound_player: AudioStreamPlayer = AudioStreamPlayer.new()
 #var __music_player: AudioStreamPlayer = AudioStreamPlayer.new()
@@ -54,6 +54,9 @@ func set_fullscreen(val: bool) -> void:
 		DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN if (__fullscreen)
 		else DisplayServer.WINDOW_MODE_WINDOWED
 	)
+
+func get_state() -> int:
+	return __state
 
 func set_state(val: int) -> void:
 	__state = val

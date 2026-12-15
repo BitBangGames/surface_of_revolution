@@ -25,3 +25,14 @@ func _on_mouse_exited() -> void:
 	if (__in_hand):
 		set_z_index(0)
 		set_position(get_position() + Vector2(0, 80))
+
+func _gui_input(event: InputEvent) -> void:
+	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):
+		if (__in_hand):
+			if (Game.get_singleton().get_trash_prompt()):
+				Game.get_singleton().trash(get_index())
+			elif not (Game.get_singleton().play_card(get_index())):
+				Main.play_sound(Consts.SFX_BONK)
+
+		else:
+			Game.get_singleton().gain_card(__card_data.get_rarity(), __card_data.get_id())
