@@ -432,11 +432,6 @@ func can_reproduce(type: int) -> bool:
 	var modified_rate: int = base_rate >> __passives[Consts.PASS_FERTILITY]
 	return (randi() & modified_rate) == modified_rate
 
-#func count_card(rarity: int, id: int) -> int:
-#	return (__hand + __draw_pile + __discard_pile).filter(
-#		func(x: CardData) -> bool: return (x.get_rarity() == rarity and x.get_id() == id)
-#	).size()
-
 func add_days(amount: int) -> void:
 	__day = __day + amount
 
