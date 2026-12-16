@@ -1,12 +1,12 @@
 extends Node
 
-enum {
-	TITLE_STATE,
-	GAME_STATE,
-	WIN_STATE,
-	LOSE_STATE,
-	HOW_TO_PLAY_STATE,
-}
+#enum {
+#	TITLE_STATE,
+#	GAME_STATE,
+#	WIN_STATE,
+#	LOSE_STATE,
+#	HOW_TO_PLAY_STATE,
+#}
 
 enum {
 	CITIZEN,

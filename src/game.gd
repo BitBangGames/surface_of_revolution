@@ -41,11 +41,11 @@ func _ready() -> void:
 	print(init_game())
 
 func _process(_delta: float) -> void:
-	if (get_type(Consts.SLAVE) <= 0):
-		Main.set_state(Consts.LOSE_STATE)
+	#if (get_type(Consts.SLAVE) <= 0):
+	#	(switch to "Game Over" scene)
 
-	if (__day >= Consts.DAY_GOAL):
-		Main.set_state(Consts.WIN_STATE)
+	#if (__day >= Consts.DAY_GOAL):
+	#	(switch to "You Win" scene)
 
 	if (Input.is_action_just_pressed("cancel")):
 		end_turn()
@@ -576,9 +576,9 @@ func play_passive(passive: int) -> void:
 	Main.play_sound(Consts.SFX_PASSIVE)
 
 func _on_end_turn_button_gui_input(event: InputEvent) -> void:
-	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):
+	if (event.is_action_pressed("confirm")):
 		end_turn()
 
 func _on_skip_reward_gui_input(event: InputEvent) -> void:
-	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):
+	if (event.is_action_pressed("confirm")):
 		reproduce()

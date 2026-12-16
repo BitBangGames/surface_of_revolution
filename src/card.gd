@@ -34,7 +34,7 @@ func _on_mouse_exited() -> void:
 		set_position(get_position() + Vector2(0, 80))
 
 func _gui_input(event: InputEvent) -> void:
-	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):
+	if (event.is_action_pressed("confirm")):
 		if (__in_hand):
 			if (Game.get_singleton().get_trash_prompt()):
 				Game.get_singleton().trash(get_index())
