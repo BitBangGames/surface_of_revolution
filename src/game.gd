@@ -380,7 +380,7 @@ func play_card(idx: int) -> void:
 				draw(1)
 				trash(__hand.size() - 1)
 
-		[Consts.UNCOMMON, Consts.MANIFESTO]:
+		[Consts.RARE, Consts.MANIFESTO]:
 			play_passive(Consts.PASS_MANIFESTO)
 
 		[Consts.RARE, Consts.COLLECT]:

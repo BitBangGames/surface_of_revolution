@@ -396,7 +396,7 @@ const RARE_POOL: Array[Array] = [
 	[
 		"Supernova",
 		7,
-		"+20 Days
+		"+30 Days
 		Trash this and gain a Collapse",
 		false,
 	],
