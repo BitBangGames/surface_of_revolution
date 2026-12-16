@@ -236,6 +236,8 @@ func play_card(idx: int) -> void:
 		Main.play_sound(Consts.SFX_BONK)
 		return
 
+	Main.play_sound(Consts.SFX_PLAY)
+
 	__cards_played = __cards_played + 1
 	set_heat(__heat - __hand[idx].get_cost())
 
@@ -574,6 +576,8 @@ func play_passive(passive: int) -> void:
 	__passives[passive] = __passives[passive] + 1
 	if (passive == Consts.PASS_LARCENY):
 		refresh_deck()
+
+	Main.play_sound(Consts.SFX_PASSIVE)
 
 func _on_end_turn_button_gui_input(event: InputEvent) -> void:
 	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):
