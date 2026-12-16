@@ -245,14 +245,14 @@ func play_card(idx: int) -> void:
 		add_days(__passives[Consts.PASS_THIEF])
 
 	match [__hand[idx].get_rarity(), __hand[idx].get_id()]:
+		[Consts.BASIC, Consts.COLLAPSE]:
+			pass
+			
 		[Consts.BASIC, Consts.VILLAGE]:
 			update_population(Consts.CITIZEN, 1)
 
 		[Consts.BASIC, Consts.REVOLVE]:
 			add_days(1)
-
-		[Consts.BASIC, Consts.COLLAPSE]:
-			pass
 
 		[Consts.COMMON, Consts.CITY]:
 			update_population(Consts.CITIZEN, 0b10)
@@ -264,12 +264,6 @@ func play_card(idx: int) -> void:
 		[Consts.COMMON, Consts.PLAGUE]:
 			update_population(Consts.SLAVE, -1)
 			add_days(0b100)
-
-		[Consts.COMMON, Consts.POCKET_CHANGE]:
-			play_passive(Consts.PASS_POCKET_CHANGE)
-			
-		[Consts.COMMON, Consts.THIEF]:
-			play_passive(Consts.PASS_THIEF)
 
 		[Consts.COMMON, Consts.CASTLE]:
 			update_population(Consts.EMPEROR, 1)
@@ -289,14 +283,6 @@ func play_card(idx: int) -> void:
 			draw(0b10)
 			return
 
-		[Consts.COMMON, Consts.NEGOTIATE]:
-			update_population(
-				Consts.EMPEROR,
-				(__passives as Array).filter(
-					func(x: int) -> bool: return x > 0
-				).size()
-			)
-
 		[Consts.COMMON, Consts.DREGS]:
 			update_population(Consts.SLAVE, 1)
 
@@ -314,6 +300,17 @@ func play_card(idx: int) -> void:
 			set_heat(__heat + 0b101)
 			trash(idx)
 			return
+
+		[Consts.UNCOMMON, Consts.NEGOTIATE]:
+			update_population(
+				Consts.EMPEROR,
+				(__passives as Array).filter(
+					func(x: int) -> bool: return x > 0
+				).size()
+			)
+
+		[Consts.UNCOMMON, Consts.THIEF]:
+			play_passive(Consts.PASS_THIEF)
 
 		[Consts.UNCOMMON, Consts.FERTILITY]:
 			play_passive(Consts.PASS_FERTILITY)
@@ -417,7 +414,6 @@ func play_card(idx: int) -> void:
 	if (__hand[idx].is_passive()):
 		__hand.remove_at(idx)
 		remove_card_at(idx)
-		draw(__passives[Consts.PASS_POCKET_CHANGE])
 	else:
 		discard(idx)
 
@@ -539,6 +535,10 @@ func update_piles() -> void:
 		"Draw Pile
 		%d" % __draw_pile.size()
 	)
+	(get_node("PassivesBox") as Label).set_text(
+		"Passives
+		%d" % Main.sum(__passives)
+	)
 
 func refresh_deck() -> void:
 	for i: int in __hand.size():
@@ -575,6 +575,7 @@ func play_passive(passive: int) -> void:
 	__passives[passive] = __passives[passive] + 1
 	if (passive == Consts.PASS_LARCENY):
 		refresh_deck()
+	update_piles()
 
 	Main.play_sound(Consts.SFX_PASSIVE)
 

@@ -68,6 +68,12 @@ func init_scene(scene: String) -> void:
 	if (err):
 		exit(err)
 
+func sum(arr: PackedByteArray) -> int:
+	var result: int = 0
+	for i: int in arr.size():
+		result = result + arr[i]
+	return result
+
 func exit(err: Error = OK) -> void:
 	for node: Node in get_tree().root.get_children():
 		node.queue_free()

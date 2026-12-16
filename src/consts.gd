@@ -1,13 +1,5 @@
 extends Node
 
-#enum {
-#	TITLE_STATE,
-#	GAME_STATE,
-#	WIN_STATE,
-#	LOSE_STATE,
-#	HOW_TO_PLAY_STATE,
-#}
-
 enum {
 	CITIZEN,
 	EMPEROR,
@@ -22,22 +14,19 @@ enum {
 }
 
 enum {
+	COLLAPSE,
 	VILLAGE,
 	REVOLVE,
-	COLLAPSE,
 }
 
 enum {
 	CITY,
 	SHRED,
 	PLAGUE,
-	POCKET_CHANGE,
-	THIEF,
 	CASTLE,
 	ABUNDANCE,
 	INSOMNIA,
 	TIT_FOR_TAT,
-	NEGOTIATE,
 	DREGS,
 	OPPRESS,
 }
@@ -46,6 +35,8 @@ enum {
 	
 	RUMMAGE,
 	CLIMATE_CHANGE,
+	NEGOTIATE,
+	THIEF,
 	FERTILITY,
 	RECYCLE,
 	FEEDBACK,
@@ -76,7 +67,6 @@ enum {
 }
 
 enum {
-	PASS_POCKET_CHANGE,
 	PASS_THIEF,
 	PASS_FERTILITY,
 	PASS_FINESSE,
@@ -147,6 +137,13 @@ const CARD_HAND_OFFSET: float =  15.0
 
 const BASIC_POOL: Array[Array] = [
 	[
+		"Collapse",
+		0,
+		"When trashed, return this to your hand",
+		false,
+	],
+
+	[
 		"Village",
 		1,
 		"+1 Citizen",
@@ -157,13 +154,6 @@ const BASIC_POOL: Array[Array] = [
 		"Revolve",
 		1,
 		"+1 Day",
-		false,
-	],
-
-	[
-		"Collapse",
-		99,
-		"When trashed, return this to your hand",
 		false,
 	],
 ]
@@ -190,20 +180,6 @@ const COMMON_POOL: Array[Array] = [
 		"-1 Slave
 		+4 Days",
 		false,
-	],
-
-	[
-		"Pocket Change",
-		1,
-		"When you play a Passive, draw a card",
-		true,
-	],
-
-	[
-		"Thief",
-		1,
-		"When you play a 0 cost card, +1 Day",
-		true,
 	],
 
 	[
@@ -237,13 +213,6 @@ const COMMON_POOL: Array[Array] = [
 	],
 
 	[
-		"Negotiate",
-		1,
-		"+1 Emperor per Passive in play",
-		false,
-	],
-
-	[
 		"Dregs",
 		2,
 		"+1 Slave",
@@ -272,6 +241,20 @@ const UNCOMMON_POOL: Array[Array] = [
 		"+5 Heat
 		Trash this",
 		false,
+	],
+
+	[
+		"Negotiate",
+		0,
+		"+1 Emperor per Passive in play",
+		false,
+	],
+
+	[
+		"Thief",
+		1,
+		"When you play a 0 cost card, +1 Day",
+		true,
 	],
 
 	[

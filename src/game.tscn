@@ -111,6 +111,19 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
 text = "Draw Pile
 0"
 
+[node name="PassivesBox" parent="." unique_id=895150645 instance=ExtResource("3_xq6wo")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+offset_left = -88.0
+offset_top = 82.0
+offset_bottom = 117.0
+grow_horizontal = 0
+grow_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
+text = "Passives
+0"
+
 [node name="TypesBox" parent="." unique_id=722369546 instance=ExtResource("3_xq6wo")]
 anchors_preset = 0
 anchor_right = 0.0
