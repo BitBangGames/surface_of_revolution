@@ -12,8 +12,9 @@ var __cards_played: int = 0
 var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
 var __discard_pile: Array[CardData]
-
 var __passives: PackedByteArray
+#var __passives: Array[CardData]
+
 var __time_stop: int = 1
 var __recycle: bool = false
 var __collect: bool = false
@@ -430,6 +431,11 @@ func can_reproduce(type: int) -> bool:
 
 	var modified_rate: int = base_rate >> __passives[Consts.PASS_FERTILITY]
 	return (randi() & modified_rate) == modified_rate
+
+#func count_passive(rarity: int, id: int) -> int:
+#	return (__passives).filter(
+#		func(x: CardData) -> bool: return (x.get_rarity() == rarity and x.get_id() == id)
+#	).size()
 
 func add_days(amount: int) -> void:
 	__day = __day + amount
