@@ -24,14 +24,15 @@ enum {
 enum {
 	VILLAGE,
 	REVOLVE,
+	COLLAPSE,
 }
 
 enum {
-	POCKET_CHANGE,
-	THIEF,
 	CITY,
 	SHRED,
 	PLAGUE,
+	POCKET_CHANGE,
+	THIEF,
 	CASTLE,
 	ABUNDANCE,
 	INSOMNIA,
@@ -42,33 +43,44 @@ enum {
 }
 
 enum {
-	FERTILITY,
-	FINESSE,
-	IMPATIENT,
+	
 	RUMMAGE,
 	CLIMATE_CHANGE,
+	FERTILITY,
 	RECYCLE,
 	FEEDBACK,
+	FINESSE,
 	GAMBLE,
 	INBREED,
+	IMPATIENT,
 	TOURISM,
 }
 
 enum {
-	MANIFESTO,
-	LARCENY,
 	ALL_IN,
 	FIVE_STAR_MEAL,
 	TIME_STOP,
 	THIRD_EYE,
+	MANIFESTO,
 	COLLECT,
 	REVOLT,
+	LARCENY,
 	SUPERNOVA,
 }
 
 enum {
 	SFX_BONK,
 	SFX_TRASH,
+}
+
+enum {
+	PASS_POCKET_CHANGE,
+	PASS_THIEF,
+	PASS_FERTILITY,
+	PASS_FINESSE,
+	PASS_IMPATIENT,
+	PASS_MANIFESTO,
+	PASS_LARCENY,
 }
 
 const INIT_CARD_COUNTS: Vector2i = Vector2i(0b111, 0b11)
@@ -116,14 +128,6 @@ const RARITY_DIST: PackedByteArray = [
 	COMMON,
 	COMMON,
 	COMMON,
-	COMMON,
-	COMMON,
-	COMMON,
-	COMMON,
-	COMMON,
-	COMMON,
-	UNCOMMON,
-	UNCOMMON,
 	UNCOMMON,
 	UNCOMMON,
 	RARE,
@@ -136,58 +140,74 @@ const BASIC_POOL: Array[Array] = [
 		"Village",
 		1,
 		"+1 Citizen",
+		false,
 	],
 
 	[
 		"Revolve",
 		1,
 		"+1 Day",
+		false,
+	],
+
+	[
+		"Collapse",
+		50,
+		"When trashed, return this to your hand",
+		false,
 	],
 ]
 
 const COMMON_POOL: Array[Array] = [
 	[
-		"Pocket Change",
-		-1,
-		"When you draw a Passive, draw a card",
-	],
-
-	[
-		"Thief",
-		-1,
-		"When you play a 0 cost card, +1 Day",
-	],
-
-	[
 		"City",
 		0,
 		"+2 Citizens
 		+1 Day",
+		false,
 	],
 
 	[
 		"Shred",
 		0,
 		"Trash a card",
+		false,
 	],
 
 	[
 		"Plague",
 		0,
 		"-1 Slave
-		+4 Days"
+		+4 Days",
+		false,
+	],
+
+	[
+		"Pocket Change",
+		1,
+		"When you play a Passive, draw a card",
+		true,
+	],
+
+	[
+		"Thief",
+		1,
+		"When you play a 0 cost card, +1 Day",
+		true,
 	],
 
 	[
 		"Castle",
 		1,
 		"+1 Emperor",
+		false,
 	],
 
 	[
 		"Abundance",
 		1,
 		"Draw 3 cards",
+		false,
 	],
 
 	[
@@ -195,6 +215,7 @@ const COMMON_POOL: Array[Array] = [
 		1,
 		"+2 Days
 		Draw a card",
+		false,
 	],
 
 	[
@@ -202,57 +223,52 @@ const COMMON_POOL: Array[Array] = [
 		1,
 		"Trash a card
 		Draw 2 cards",
+		false,
 	],
 
 	[
 		"Negotiate",
 		1,
-		"+1 Emperor per Passive",
+		"+1 Emperor per Passive in play",
+		false,
 	],
 
 	[
 		"Dregs",
 		2,
 		"+1 Slave",
+		false,
 	],
 
 	[
 		"Oppress",
 		3,
 		"+1 Day and +1 Emperor per Slave",
+		false,
 	],
 ]
 
 const UNCOMMON_POOL: Array[Array] = [
 	[
-		"Fertility",
-		-1,
-		"All reproduction rates are doubled",
-	],
-
-	[
-		"Finesse",
-		-1,
-		"Draw an extra card each turn",
-	],
-
-	[
-		"Impatient",
-		-1,
-		"Gained cards are put on top of your draw pile",
-	],
-	
-	[
 		"Rummage",
 		0,
 		"Put your last discard in your hand",
+		false,
 	],
 
 	[
 		"Climate Change",
 		0,
-		"+7 Heat
+		"+5 Heat
 		Trash this",
+		false,
+	],
+
+	[
+		"Fertility",
+		1,
+		"Double all reproduction rates",
+		true,
 	],
 
 	[
@@ -260,6 +276,7 @@ const UNCOMMON_POOL: Array[Array] = [
 		1,
 		"Trash a card
 		+Days equal to its cost + 1",
+		false,
 	],
 
 	[
@@ -267,6 +284,14 @@ const UNCOMMON_POOL: Array[Array] = [
 		1,
 		"+2 Days per card played this turn
 		Trash this",
+		false,
+	],
+
+	[
+		"Finesse",
+		1,
+		"Draw an extra card each turn",
+		true,
 	],
 
 	[
@@ -274,6 +299,7 @@ const UNCOMMON_POOL: Array[Array] = [
 		2,
 		"Trash a card
 		Gain a random card at least as rare",
+		false,
 	],
 
 	[
@@ -281,6 +307,14 @@ const UNCOMMON_POOL: Array[Array] = [
 		2,
 		"Draw a card
 		+1 Emperor per card in hand",
+		false,
+	],
+
+	[
+		"Impatient",
+		2,
+		"Gained cards are put on top of your draw pile",
+		true,
 	],
 
 	[
@@ -289,27 +323,17 @@ const UNCOMMON_POOL: Array[Array] = [
 		"+2 Emperors
 		+4 Citizens
 		+2 Slaves",
+		false,
 	],
 ]
 
 const RARE_POOL: Array[Array] = [
 	[
-		"Manifesto",
-		-1,
-		"When you trash a card, +1 Slave",
-	],
-
-	[
-		"Larceny",
-		-1,
-		"All cards cost 1 less (min. 0)"
-	],
-
-	[
 		"All In",
 		0,
 		"Trash this
 		If you have no cards, YOU WIN!",
+		false,
 	],
 
 	[
@@ -317,6 +341,7 @@ const RARE_POOL: Array[Array] = [
 		0,
 		"Draw 2 cards
 		When trashed, +5 Slaves",
+		false,
 	],
 
 	[
@@ -324,20 +349,30 @@ const RARE_POOL: Array[Array] = [
 		1,
 		"+1 Day
 		Increase this by 1",
+		false,
 	],
 
 	[
 		"Third Eye",
 		1,
 		"Trash the top 2 cards of your draw pile",
+		false,
+	],
+
+	[
+		"Manifesto",
+		2,
+		"When you trash a card, +1 Slave",
+		true,
 	],
 
 	[
 		"Collect",
 		3,
-		"Trash a card
-		Gain 3 copies of it
-		Trash this"
+		"Trash this
+		Trash a card
+		Gain 3 copies of it",
+		false,
 	],
 
 	[
@@ -345,13 +380,22 @@ const RARE_POOL: Array[Array] = [
 		3,
 		"+2 Slaves for each Emperor
 		Trash this",
+		false,
+	],
+
+	[
+		"Larceny",
+		5,
+		"All cards cost 1 less (min. 0)",
+		true,
 	],
 
 	[
 		"Supernova",
-		9,
-		"Trash your hand
-		+5 Days per card trashed",
+		7,
+		"+20 Days
+		Trash this and gain a Collapse",
+		false,
 	],
 ]
 

@@ -18,6 +18,9 @@ layout_mode = 3
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
+offset_left = -0.5
+offset_right = 0.5
+offset_bottom = 23.0
 grow_horizontal = 2
 mouse_filter = 1
 script = ExtResource("1_d8ann")
@@ -100,6 +103,5 @@ offset_bottom = -4.0
 grow_vertical = 1
 text = ""
 
-[connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

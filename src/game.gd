@@ -13,9 +13,10 @@ var __draw_pile: Array[CardData]
 var __hand: Array[CardData]
 var __discard_pile: Array[CardData]
 
+var __passives: PackedByteArray
 var __time_stop: int = 1
 var __recycle: bool = false
-var __collection: bool = false
+var __collect: bool = false
 
 #@onready var __planet: Control = get_node("Planet")
 @onready var __hand_display: Control = get_node("HandDisplay")
@@ -66,6 +67,10 @@ func init_game(set_seed: int = 0) -> int:
 	add_days(0)
 	set_heat(Consts.INIT_HEAT)
 
+	for i: int in UINT8_MAX:
+		if (__passives.push_back(0)):
+			Main.exit(FAILED)
+
 	for i: int in Consts.INIT_CARD_COUNTS[0]:
 		gain_card(Consts.BASIC, Consts.VILLAGE)
 	for i: int in Consts.INIT_CARD_COUNTS[1]:
@@ -76,7 +81,7 @@ func init_game(set_seed: int = 0) -> int:
 
 func init_draw() -> void:
 	draw(Consts.INIT_HAND_SIZE)
-	draw(count_card(Consts.UNCOMMON, Consts.FINESSE))
+	draw(__passives[Consts.PASS_FINESSE])
 
 func get_card(rarity: int, id: int) -> CardData:
 	var pool: Array[Array]
@@ -93,22 +98,18 @@ func get_card(rarity: int, id: int) -> CardData:
 	var data_arr: Array = pool[id]
 	var data: CardData = CardData.new().callv("set_data", [rarity] + [id] + data_arr)
 
-	if not (data.is_passive()):
-		var cost: int = max(
-			0, data.get_cost() - count_card(Consts.RARE, Consts.LARCENY)
-		)
-		data.set_cost(cost)
+	var cost: int = max(
+		0, data.get_cost() - __passives[Consts.PASS_LARCENY]
+	)
+	data.set_cost(cost)
 
 	return data
 
 func gain_card(rarity: int, id: int) -> void:
-	if (count_card(Consts.UNCOMMON, Consts.IMPATIENT)):
+	if (__passives[Consts.PASS_IMPATIENT] > 0):
 		__draw_pile.push_front(get_card(rarity, id))
 	else:
 		__discard_pile.push_back(get_card(rarity, id))
-
-	if (rarity == Consts.RARE and id == Consts.LARCENY):
-		refresh_deck()
 	
 	update_piles()
 
@@ -177,18 +178,12 @@ func draw(amount: int) -> void:
 
 		update_piles()
 
-		if (card_data.is_passive()):
-			draw(count_card(Consts.COMMON, Consts.POCKET_CHANGE))
-
 func discard(idx: int) -> void:
 	if (idx < __hand.size()):
 		__discard_pile.push_back(__hand[idx])
 		__hand.remove_at(idx)
 
-		var card: Card = __hand_display.get_child(idx)
-		__hand_display.remove_child(card)
-		card.queue_free()
-		fix_card_positions(idx)
+		remove_card_at(idx)
 
 		update_piles()
 
@@ -197,42 +192,36 @@ func discard(idx: int) -> void:
 
 func trash(idx: int) -> void:
 	if (idx < __hand.size()):
-		var larceny: bool = false
-
 		if (
-			__hand[idx].get_rarity() == Consts.RARE
-			and __hand[idx].get_id() == Consts.LARCENY
-		):
-			larceny = true
-
-		elif (
 			__hand[idx].get_rarity() == Consts.RARE
 			and __hand[idx].get_id() == Consts.FIVE_STAR_MEAL
 		):
 			update_population(Consts.SLAVE, 0b101)
+
+		elif (
+			__hand[idx].get_rarity() == Consts.BASIC
+			and __hand[idx].get_id() == Consts.COLLAPSE
+		):
+			__draw_pile.push_front(get_card(Consts.BASIC, Consts.COLLAPSE))
+			draw(1)
 			
 		card_trashed.emit()
+
 		if (__recycle):
-			add_days(1 if __hand[idx].is_passive() else __hand[idx].get_cost() + 1)
+			add_days(__hand[idx].get_cost() + 1)
 			__recycle = false
-		elif (__collection):
+
+		if (__collect):
 			for i: int in 0b11:
 				gain_card(
 					__hand[idx].get_rarity(), __hand[idx].get_id()
 			)
-			__collection = false
+			__collect = false
 
 		__hand.remove_at(idx)
+		remove_card_at(idx)
 
-		var card: Card = __hand_display.get_child(idx)
-		__hand_display.remove_child(card)
-		card.queue_free()
-		fix_card_positions(idx)
-
-		update_population(Consts.SLAVE, count_card(Consts.RARE, Consts.MANIFESTO))
-
-		if (larceny):
-			refresh_deck()
+		update_population(Consts.SLAVE, __passives[Consts.PASS_MANIFESTO])
 
 		Main.play_sound(Consts.SFX_TRASH)
 
@@ -242,18 +231,16 @@ func trash(idx: int) -> void:
 func play_card(idx: int) -> void:
 	if (
 		idx >= __hand.size()
-		or __hand[idx].is_passive()
 		or __heat < __hand[idx].get_cost()
 	):
 		Main.play_sound(Consts.SFX_BONK)
 		return
 
-
 	__cards_played = __cards_played + 1
 	set_heat(__heat - __hand[idx].get_cost())
 
 	if (__hand[idx].get_cost() == 0):
-		add_days(count_card(Consts.COMMON, Consts.THIEF))
+		add_days(__passives[Consts.PASS_THIEF])
 
 	match [__hand[idx].get_rarity(), __hand[idx].get_id()]:
 		[Consts.BASIC, Consts.VILLAGE]:
@@ -272,6 +259,12 @@ func play_card(idx: int) -> void:
 		[Consts.COMMON, Consts.PLAGUE]:
 			update_population(Consts.SLAVE, -1)
 			add_days(0b100)
+
+		[Consts.COMMON, Consts.POCKET_CHANGE]:
+			play_passive(Consts.PASS_POCKET_CHANGE)
+			
+		[Consts.COMMON, Consts.THIEF]:
+			play_passive(Consts.PASS_THIEF)
 
 		[Consts.COMMON, Consts.CASTLE]:
 			update_population(Consts.EMPEROR, 1)
@@ -294,8 +287,8 @@ func play_card(idx: int) -> void:
 		[Consts.COMMON, Consts.NEGOTIATE]:
 			update_population(
 				Consts.EMPEROR,
-				(__hand + __draw_pile + __discard_pile).filter(
-					func(x: CardData) -> bool: return x.is_passive()
+				(__passives as Array).filter(
+					func(x: int) -> bool: return x > 0
 				).size()
 			)
 
@@ -313,9 +306,12 @@ func play_card(idx: int) -> void:
 				draw(1)
 
 		[Consts.UNCOMMON, Consts.CLIMATE_CHANGE]:
-			set_heat(__heat + 0b111)
+			set_heat(__heat + 0b101)
 			trash(idx)
 			return
+
+		[Consts.UNCOMMON, Consts.FERTILITY]:
+			play_passive(Consts.PASS_FERTILITY)
 
 		[Consts.UNCOMMON, Consts.RECYCLE]:
 			__recycle = true
@@ -325,6 +321,9 @@ func play_card(idx: int) -> void:
 			add_days(__cards_played << 1)
 			trash(idx)
 			return
+
+		[Consts.UNCOMMON, Consts.FINESSE]:
+			play_passive(Consts.PASS_FINESSE)
 
 		[Consts.UNCOMMON, Consts.GAMBLE]:
 			var rarity: int = __hand[idx].get_rarity()
@@ -343,6 +342,9 @@ func play_card(idx: int) -> void:
 		[Consts.UNCOMMON, Consts.INBREED]:
 			draw(1)
 			update_population(Consts.EMPEROR, __hand.size())
+
+		[Consts.UNCOMMON, Consts.IMPATIENT]:
+			play_passive(Consts.PASS_IMPATIENT)
 
 		[Consts.UNCOMMON, Consts.TOURISM]:
 			update_population(Consts.EMPEROR, 0b10)
@@ -372,12 +374,16 @@ func play_card(idx: int) -> void:
 				draw(1)
 				trash(__hand.size() - 1)
 
+		[Consts.UNCOMMON, Consts.MANIFESTO]:
+			play_passive(Consts.PASS_MANIFESTO)
+
 		[Consts.RARE, Consts.COLLECT]:
-			__collection = true
+			trash(idx)
+
+			__collect = true
 			set_trash_prompt(true)
 			await card_trashed
 
-			trash(idx)
 			return
 
 		[Consts.RARE, Consts.REVOLT]:
@@ -387,12 +393,14 @@ func play_card(idx: int) -> void:
 			trash(idx)
 			return
 
-		[Consts.RARE, Consts.SUPERNOVA]:
-			discard(idx)
-			while not (__hand.is_empty()):
-				trash(0)
-				add_days(0b101)
+		[Consts.UNCOMMON, Consts.LARCENY]:
+			play_passive(Consts.PASS_LARCENY)
 
+		[Consts.RARE, Consts.SUPERNOVA]:
+			add_days(0b10100)
+
+			trash(idx)
+			gain_card(Consts.BASIC, Consts.COLLAPSE)
 			return
 
 		_:
@@ -400,7 +408,12 @@ func play_card(idx: int) -> void:
 			trash(idx)
 			return
 
-	discard(idx)
+	if (__hand[idx].is_passive()):
+		__hand.remove_at(idx)
+		remove_card_at(idx)
+		draw(__passives[Consts.PASS_POCKET_CHANGE])
+	else:
+		discard(idx)
 
 func can_reproduce(type: int) -> bool:
 	var base_rate: int
@@ -413,13 +426,13 @@ func can_reproduce(type: int) -> bool:
 		_:
 			base_rate = 1
 
-	var modified_rate: int = base_rate >> count_card(Consts.UNCOMMON, Consts.FERTILITY)
+	var modified_rate: int = base_rate >> __passives[Consts.PASS_FERTILITY]
 	return (randi() & modified_rate) == modified_rate
 
-func count_card(rarity: int, id: int) -> int:
-	return (__hand + __draw_pile + __discard_pile).filter(
-		func(x: CardData) -> bool: return (x.get_rarity() == rarity and x.get_id() == id)
-	).size()
+#func count_card(rarity: int, id: int) -> int:
+#	return (__hand + __draw_pile + __discard_pile).filter(
+#		func(x: CardData) -> bool: return (x.get_rarity() == rarity and x.get_id() == id)
+#	).size()
 
 func add_days(amount: int) -> void:
 	__day = __day + amount
@@ -543,7 +556,11 @@ func refresh_deck() -> void:
 	for card: Card in __hand_display.get_children():
 		card.set_data(__hand[card.get_index()])
 
-func fix_card_positions(idx: int) -> void:
+func remove_card_at(idx: int) -> void:
+	var card: Card = __hand_display.get_child(idx)
+	__hand_display.remove_child(card)
+	card.queue_free()
+
 	for node: Card in __hand_display.get_children():
 		if (node.get_index() < idx):
 			node.set_position(
@@ -552,6 +569,11 @@ func fix_card_positions(idx: int) -> void:
 		else:
 			node.set_position(node.get_position() + Vector2(-Consts.CARD_HAND_OFFSET, 0))
 			node.update_idx()
+
+func play_passive(passive: int) -> void:
+	__passives[passive] = __passives[passive] + 1
+	if (passive == Consts.PASS_LARCENY):
+		refresh_deck()
 
 func _on_end_turn_button_gui_input(event: InputEvent) -> void:
 	if (Main.get_state() == Consts.GAME_STATE and event.is_action_pressed("confirm")):

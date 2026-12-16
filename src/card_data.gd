@@ -6,6 +6,7 @@ var __rarity: int
 var __name: String
 var __cost: int
 var __description: String
+var __passive: bool
 
 func _to_string() -> String:
 	return __name
@@ -18,12 +19,14 @@ func set_data(
 	description: String = 
 		"Draw a card
 		Trash this",
+	passive: bool = false,
 ) -> CardData:
 	__id = id
 	__rarity = rarity
 	__name = name
 	__cost = cost
 	__description = description
+	__passive = passive
 
 	return self
 
@@ -38,7 +41,7 @@ func get_cost() -> int:
 func get_description() -> String:
 	return __description
 func is_passive() -> bool:
-	return (__cost < 0)
+	return __passive
 
 func set_cost(val: int) -> void:
 	__cost = val
