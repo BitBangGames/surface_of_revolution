@@ -393,7 +393,7 @@ func play_card(idx: int) -> void:
 			trash(idx)
 			return
 
-		[Consts.UNCOMMON, Consts.LARCENY]:
+		[Consts.RARE, Consts.LARCENY]:
 			play_passive(Consts.PASS_LARCENY)
 
 		[Consts.RARE, Consts.SUPERNOVA]:
