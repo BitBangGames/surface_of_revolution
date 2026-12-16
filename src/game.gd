@@ -355,8 +355,9 @@ func play_card(idx: int) -> void:
 
 		[Consts.RARE, Consts.ALL_IN]:
 			trash(idx)
-			if (__hand + __draw_pile + __discard_pile).is_empty():
-				Main.set_state(Consts.WIN_STATE)
+			while not (__hand.is_empty()):
+				discard(0)
+			draw(0b111)
 
 			return
 

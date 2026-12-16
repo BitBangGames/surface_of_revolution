@@ -154,7 +154,7 @@ const BASIC_POOL: Array[Array] = [
 
 	[
 		"Collapse",
-		50,
+		99,
 		"When trashed, return this to your hand",
 		false,
 	],
@@ -334,7 +334,8 @@ const RARE_POOL: Array[Array] = [
 		"All In",
 		0,
 		"Trash this
-		If you have no cards, YOU WIN!",
+		Discard your hand
+		Draw 7 cards",
 		false,
 	],
 
