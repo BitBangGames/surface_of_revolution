@@ -382,9 +382,12 @@ func play_card(idx: int) -> void:
 			)
 
 		[Consts.RARE, Consts.THIRD_EYE]:
+			var hand_size: int = __hand.size()
+
 			for i: int in 0b10:
 				draw(1)
-				trash(__hand.size() - 1)
+				if (__hand.size() > hand_size):
+					trash(__hand.size() - 1)
 
 		[Consts.RARE, Consts.COLLECT]:
 			trash(idx)
