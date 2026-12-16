@@ -403,7 +403,7 @@ func play_card(idx: int) -> void:
 			play_passive(Consts.PASS_LARCENY)
 
 		[Consts.RARE, Consts.SUPERNOVA]:
-			add_days(0b10100)
+			add_days(0b11110)
 
 			trash(idx)
 			gain_card(Consts.BASIC, Consts.COLLAPSE)
