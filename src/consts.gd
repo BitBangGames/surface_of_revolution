@@ -129,7 +129,7 @@ const CARD_HAND_OFFSET: float =  15.0
 const BASIC_POOL: Array[Array] = [
 	[
 		"Collapse",
-		0,
+		-1,
 		"Can't be played or trashed",
 		false,
 	],

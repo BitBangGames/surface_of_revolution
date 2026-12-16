@@ -49,8 +49,6 @@ func _process(_delta: float) -> void:
 	if (Input.is_action_just_pressed("cancel")):
 		end_turn()
 
-	print(get_trash_prompt())
-
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_PREDELETE:
@@ -67,8 +65,6 @@ func init_game(set_seed: int = 0) -> int:
 	update_population(Consts.CITIZEN, 0)
 	add_days(0)
 	set_heat(Consts.INIT_HEAT)
-
-	gain_card(Consts.BASIC, Consts.COLLAPSE)
 
 	for i: int in Consts.INIT_CARD_COUNTS[0]:
 		gain_card(Consts.BASIC, Consts.VILLAGE)
