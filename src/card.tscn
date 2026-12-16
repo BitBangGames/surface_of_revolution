@@ -37,8 +37,7 @@ grow_horizontal = 1
 grow_vertical = 1
 mouse_filter = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_oj312")
-text = "Draw a card
-Trash this"
+text = "+1 Citizen"
 vertical_alignment = 2
 
 [node name="NameBox" parent="." unique_id=409349725 instance=ExtResource("2_oj312")]
@@ -53,7 +52,7 @@ offset_bottom = 136.0
 grow_horizontal = 1
 grow_vertical = 1
 mouse_filter = 1
-text = "???"
+text = "Village"
 vertical_alignment = 0
 
 [node name="CostBox" type="Control" parent="." unique_id=286584958]
@@ -72,7 +71,7 @@ offset_left = -7.0
 offset_top = -7.0
 offset_right = -7.0
 offset_bottom = -7.0
-text = "0"
+text = "1"
 
 [node name="RarityBox" parent="." unique_id=815535288 instance=ExtResource("2_oj312")]
 layout_mode = 0
@@ -86,7 +85,7 @@ offset_bottom = 136.0
 grow_horizontal = 1
 grow_vertical = 1
 mouse_filter = 1
-text = "***"
+text = ""
 horizontal_alignment = 2
 vertical_alignment = 0
 
