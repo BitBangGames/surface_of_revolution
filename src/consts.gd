@@ -397,7 +397,7 @@ const RARE_POOL: Array[Array] = [
 	[
 		"Larceny",
 		5,
-		"All cards cost 1 less (min. 0)",
+		"All cards cost 1 less",
 		true,
 	],
 
