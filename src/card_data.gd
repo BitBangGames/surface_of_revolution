@@ -8,6 +8,8 @@ var __cost: int
 var __description: String
 var __passive: bool
 
+var __time_stop: int
+
 func _to_string() -> String:
 	return __name
 
@@ -27,6 +29,7 @@ func set_data(
 	__cost = cost
 	__description = description
 	__passive = passive
+	__time_stop = 1
 
 	return self
 
@@ -47,3 +50,8 @@ func set_cost(val: int) -> void:
 	__cost = val
 func set_description(val: String) -> void:
 	__description = val
+
+func get_time_stop() -> int:
+	return __time_stop
+func set_time_stop() -> void:
+	__time_stop = __time_stop + 1

@@ -15,7 +15,6 @@ var __discard_pile: Array[CardData]
 var __passives: PackedByteArray
 #var __passives: Array[CardData]
 
-var __time_stop: int = 1
 var __recycle: bool = false
 var __collect: bool = false
 
@@ -366,11 +365,11 @@ func play_card(idx: int) -> void:
 			draw(0b10)
 
 		[Consts.RARE, Consts.TIME_STOP]:
-			add_days(__time_stop)
-			__time_stop = __time_stop + 1
+			add_days(__hand[idx].get_time_stop())
+			__hand[idx].set_time_stop()
 			__hand[idx].set_description(
 				"+%d Days
-				Increase this by 1" % __time_stop
+				Increase this by 1" % __hand[idx].get_time_stop()
 			)
 
 		[Consts.RARE, Consts.THIRD_EYE]:
