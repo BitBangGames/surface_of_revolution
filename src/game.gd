@@ -49,6 +49,8 @@ func _process(_delta: float) -> void:
 	if (Input.is_action_just_pressed("cancel")):
 		end_turn()
 
+	print(get_trash_prompt())
+
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_PREDELETE:
@@ -65,6 +67,8 @@ func init_game(set_seed: int = 0) -> int:
 	update_population(Consts.CITIZEN, 0)
 	add_days(0)
 	set_heat(Consts.INIT_HEAT)
+
+	gain_card(Consts.BASIC, Consts.COLLAPSE)
 
 	for i: int in Consts.INIT_CARD_COUNTS[0]:
 		gain_card(Consts.BASIC, Consts.VILLAGE)
@@ -188,6 +192,13 @@ func discard(idx: int) -> void:
 func trash(idx: int) -> void:
 	if (idx < __hand.size()):
 		if (
+			__hand[idx].get_rarity() == Consts.BASIC
+			and __hand[idx].get_id() == Consts.COLLAPSE
+		):
+			Main.play_sound(Consts.SFX_BONK)
+			return
+
+		if (
 			__hand[idx].get_rarity() == Consts.RARE
 			and __hand[idx].get_id() == Consts.FIVE_STAR_MEAL
 		):
@@ -218,6 +229,7 @@ func trash(idx: int) -> void:
 
 		update_population(Consts.SLAVE, count_passive(Consts.RARE, Consts.MANIFESTO))
 
+		set_trash_prompt(false)
 		Main.play_sound(Consts.SFX_TRASH)
 
 	else:
@@ -227,6 +239,10 @@ func play_card(idx: int) -> void:
 	if (
 		idx >= __hand.size()
 		or __heat < __hand[idx].get_cost()
+		or (
+			__hand[idx].get_rarity() == Consts.BASIC
+			and __hand[idx].get_id() == Consts.COLLAPSE
+		)
 	):
 		Main.play_sound(Consts.SFX_BONK)
 		return
@@ -521,7 +537,11 @@ func get_trash_prompt() -> bool:
 func set_trash_prompt(val: bool) -> void:
 	__trash_prompt = val
 
-	if (__trash_prompt and __hand.is_empty()):
+	if (__trash_prompt and __hand.all(
+		func(x: CardData) -> bool: return (
+			x.get_rarity() == Consts.BASIC and x.get_id() == Consts.COLLAPSE
+		)
+	)):
 		__trash_prompt = false
 
 func update_piles() -> void:

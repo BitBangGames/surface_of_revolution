@@ -15,6 +15,9 @@ func set_data(card_data: CardData) -> void:
 		"%d" % __card_data.get_cost()
 	)
 
+	if (__card_data.get_rarity() == Consts.BASIC and __card_data.get_id() == Consts.COLLAPSE):
+		(get_node("CostBox") as Control).set_visible(false)
+
 	update_idx()
 
 func get_data() -> CardData:
@@ -38,7 +41,6 @@ func _gui_input(event: InputEvent) -> void:
 		if (__in_hand):
 			if (Game.get_singleton().get_trash_prompt()):
 				Game.get_singleton().trash(get_index())
-				Game.get_singleton().set_trash_prompt(false)
 			else:
 				await Game.get_singleton().play_card(get_index())
 

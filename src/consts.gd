@@ -130,7 +130,7 @@ const BASIC_POOL: Array[Array] = [
 	[
 		"Collapse",
 		0,
-		"When trashed, return this to your hand",
+		"Can't be played or trashed",
 		false,
 	],
 
