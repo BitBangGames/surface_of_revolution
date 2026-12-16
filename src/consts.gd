@@ -342,7 +342,7 @@ const RARE_POOL: Array[Array] = [
 		"Time Stop",
 		1,
 		"+1 Day
-		Increase this by 1",
+		Increase this by 1 on all Time Stops",
 		false,
 	],
 
