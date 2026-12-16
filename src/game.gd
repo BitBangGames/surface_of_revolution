@@ -251,6 +251,9 @@ func play_card(idx: int) -> void:
 		[Consts.BASIC, Consts.REVOLVE]:
 			add_days(1)
 
+		[Consts.BASIC, Consts.COLLAPSE]:
+			pass
+
 		[Consts.COMMON, Consts.CITY]:
 			update_population(Consts.CITIZEN, 0b10)
 			add_days(1)

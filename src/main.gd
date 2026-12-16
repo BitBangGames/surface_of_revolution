@@ -63,6 +63,11 @@ func play_sound(idx: int, speed: float = 1.0) -> void:
 #func stop_music() -> void:
 #	__music_player.set_stream_paused(true)
 
+func init_scene(scene: String) -> void:
+	var err: Error = get_tree().change_scene_to_file(scene)
+	if (err):
+		exit(err)
+
 func exit(err: Error = OK) -> void:
 	for node: Node in get_tree().root.get_children():
 		node.queue_free()
