@@ -66,15 +66,6 @@ enum {
 	SFX_TRASH,
 }
 
-enum {
-	PASS_THIEF,
-	PASS_FERTILITY,
-	PASS_FINESSE,
-	PASS_IMPATIENT,
-	PASS_MANIFESTO,
-	PASS_LARCENY,
-}
-
 const INIT_CARD_COUNTS: Vector2i = Vector2i(0b111, 0b11)
 const DAY_GOAL: int = 0b1100100
 const INIT_HAND_SIZE: int = 0b101
@@ -291,7 +282,7 @@ const UNCOMMON_POOL: Array[Array] = [
 		"Gamble",
 		2,
 		"Trash a card
-		Gain a random card at least as rare",
+		Gain a random Uncommon or Rare card",
 		false,
 	],
 
