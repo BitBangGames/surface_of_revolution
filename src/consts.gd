@@ -282,7 +282,7 @@ const UNCOMMON_POOL: Array[Array] = [
 		"Gamble",
 		2,
 		"Trash a card
-		Gain a random Uncommon or Rare card",
+		Gain a random card",
 		false,
 	],
 

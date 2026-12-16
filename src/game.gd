@@ -349,8 +349,6 @@ func play_card(idx: int) -> void:
 				await card_trashed
 
 				var card: CardData = get_random_card()
-				while (card.get_rarity() < Consts.UNCOMMON):
-					card = get_random_card()
 				gain_card(card.get_rarity(), card.get_id())
 
 			return
