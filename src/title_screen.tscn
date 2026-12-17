@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dbtdk87dr07s0" path="res://src/text_box.tscn" id="1_mx57q"]
 [ext_resource type="Script" uid="uid://6em3i7khumuc" path="res://src/title_screen.gd" id="1_vayli"]
 [ext_resource type="Texture2D" uid="uid://rqhgoigxuoea" path="res://spr/spr_outline.png" id="2_vayli"]
+[ext_resource type="Texture2D" uid="uid://81y042533lhc" path="res://spr/spr_conway.png" id="4_616sk"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mwymj"]
 texture = ExtResource("2_vayli")
@@ -70,7 +71,7 @@ mouse_filter = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_mwymj")
 text = "Exit"
 
-[node name="TextBox" parent="." unique_id=1660502791 instance=ExtResource("1_mx57q")]
+[node name="LogoBox" parent="." unique_id=1660502791 instance=ExtResource("1_mx57q")]
 anchors_preset = 12
 anchor_top = 1.0
 offset_top = -19.0
@@ -93,17 +94,30 @@ horizontal_alignment = 0
 vertical_alignment = 0
 
 [node name="VersionBox" parent="." unique_id=1680715445 instance=ExtResource("1_mx57q")]
-anchors_preset = 0
-anchor_right = 0.0
+anchors_preset = 1
+anchor_left = 1.0
 anchor_bottom = 0.0
-offset_left = 150.0
-offset_right = 320.0
+offset_left = -170.0
 offset_bottom = 30.0
-grow_horizontal = 1
+grow_horizontal = 0
 grow_vertical = 1
 text = "vx.x"
 horizontal_alignment = 2
 vertical_alignment = 0
+
+[node name="Conway" type="Control" parent="." unique_id=1928600038]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="Conway" unique_id=951598147]
+position = Vector2(-72, -4)
+texture = ExtResource("4_616sk")
 
 [connection signal="gui_input" from="PlayBox" to="." method="_on_play_box_gui_input"]
 [connection signal="gui_input" from="ExitBox" to="." method="_on_exit_box_gui_input"]
