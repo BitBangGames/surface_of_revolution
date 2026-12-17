@@ -382,12 +382,22 @@ func play_card(idx: int) -> void:
 			)
 
 		[Consts.RARE, Consts.THIRD_EYE]:
+			var __third_eye_cards: Array[CardData] = __draw_pile.slice(0, 0b10)
+			if (__third_eye_cards.size() > 0):
+				__tooltip.set_text(Main.arr_to_str(__third_eye_cards))
+				__tooltip.set_visible(true)
 			var hand_size: int = __hand.size()
 
 			for i: int in 0b10:
 				draw(1)
 				if (__hand.size() > hand_size):
 					trash(__hand.size() - 1)
+
+			discard(idx)
+			await get_tree().create_timer(1.0).timeout
+			if (__tooltip.get_text() == Main.arr_to_str(__third_eye_cards)):
+				__tooltip.set_visible(false)
+			return
 
 		[Consts.RARE, Consts.COLLECT]:
 			trash(idx)
@@ -602,12 +612,6 @@ func remove_card_at(idx: int) -> void:
 		else:
 			node.set_position(node.get_position() + Vector2(-Consts.CARD_HAND_OFFSET, 0))
 			node.update_idx()
-
-func get_tooltip() -> Label:
-	return __tooltip
-
-func third_eye_cards() -> Array[CardData]:
-	return __draw_pile.slice(0, 0b10)
 
 func _on_end_turn_button_gui_input(event: InputEvent) -> void:
 	if (event.is_action_pressed("confirm")):
