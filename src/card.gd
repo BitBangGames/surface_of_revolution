@@ -31,7 +31,10 @@ func _on_mouse_entered() -> void:
 		set_z_index(1)
 		set_position(get_position() + Vector2(0, -80))
 
-		if (__card_data.get_rarity() == Consts.RARE and __card_data.get_id() == Consts.THIRD_EYE):
+		if (
+			__card_data.get_rarity() == Consts.RARE
+			and __card_data.get_id() == Consts.THIRD_EYE
+			and Game.get_singleton().third_eye_cards().size() > 0):
 			Game.get_singleton().get_tooltip().set_text(
 				Main.arr_to_str(Game.get_singleton().third_eye_cards())
 			)
