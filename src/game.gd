@@ -19,6 +19,7 @@ var __collect: bool = false
 
 @onready var __planet_sprite: Sprite2D = get_node("Planet/Sprite2D")
 @onready var __hand_display: Control = get_node("HandDisplay")
+@onready var __tooltip: Label = get_node("Tooltip")
 
 var __trash_prompt: bool = false
 
@@ -245,7 +246,7 @@ func play_card(idx: int) -> void:
 		Main.play_sound(Consts.SFX_BONK)
 		return
 
-	__cards_played = __cards_played + 1
+	__cards_played += 1
 	set_heat(__heat - __hand[idx].get_cost())
 
 	if (__hand[idx].get_cost() == 0):
@@ -269,9 +270,6 @@ func play_card(idx: int) -> void:
 	Main.play_sound(Consts.SFX_PLAY)
 
 	match [__hand[idx].get_rarity(), __hand[idx].get_id()]:
-		[Consts.BASIC, Consts.COLLAPSE]:
-			pass
-			
 		[Consts.BASIC, Consts.VILLAGE]:
 			update_population(Consts.CITIZEN, 1)
 
@@ -442,7 +440,7 @@ func count_passive(rarity: int, id: int) -> int:
 	).size()
 
 func add_days(amount: int) -> void:
-	__day = __day + amount
+	__day += amount
 
 	if (__night_phase):
 		(get_node("DaysBox") as Label).set_text(
@@ -476,12 +474,13 @@ func update_population(type: int, amount: int) -> void:
 				person.set_type(type)
 
 	else:
-		var idx: int = __population.find(type)
-		__population.remove_at(idx)
-		
-		var person: Person = __planet_sprite.get_child(idx)
-		__planet_sprite.remove_child(person)
-		person.queue_free()
+		for i: int in abs(amount):
+			var idx: int = __population.find(type)
+			__population.remove_at(idx)
+			
+			var person: Person = __planet_sprite.get_child(idx)
+			__planet_sprite.remove_child(person)
+			person.queue_free()
 
 	(get_node("TypesBox") as Label).set_text(
 		"Slaves
@@ -611,3 +610,19 @@ func _on_end_turn_button_gui_input(event: InputEvent) -> void:
 func _on_skip_reward_gui_input(event: InputEvent) -> void:
 	if (event.is_action_pressed("confirm")):
 		reproduce()
+
+func _on_passives_box_mouse_entered() -> void:
+	if (__passives.size() > 0):
+		__tooltip.set_text(Main.arr_to_str(__passives))
+		__tooltip.set_visible(true)
+
+func _on_passives_box_mouse_exited() -> void:
+	__tooltip.set_visible(false)
+
+func _on_discard_pile_box_mouse_entered() -> void:
+	if (__discard_pile.size() > 0):
+		__tooltip.set_text(Main.arr_to_str(__discard_pile))
+		__tooltip.set_visible(true)
+
+func _on_discard_pile_box_mouse_exited() -> void:
+	__tooltip.set_visible(false)

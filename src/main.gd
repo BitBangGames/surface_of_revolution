@@ -68,6 +68,16 @@ func init_scene(scene: String) -> void:
 	if (err):
 		exit(err)
 
+func arr_to_str(arr: Array[CardData]) -> String:
+	var string: String = ""
+	for i: int in arr.size():
+		string += arr[i]._to_string()
+
+		if (i < arr.size() - 1):
+			string = string + "\n"
+
+	return string
+
 func exit(err: Error = OK) -> void:
 	for node: Node in get_tree().root.get_children():
 		node.queue_free()
