@@ -603,6 +603,12 @@ func remove_card_at(idx: int) -> void:
 			node.set_position(node.get_position() + Vector2(-Consts.CARD_HAND_OFFSET, 0))
 			node.update_idx()
 
+func get_tooltip() -> Label:
+	return __tooltip
+
+func third_eye_cards() -> Array[CardData]:
+	return __draw_pile.slice(0, 0b10)
+
 func _on_end_turn_button_gui_input(event: InputEvent) -> void:
 	if (event.is_action_pressed("confirm")):
 		end_turn()
@@ -617,7 +623,8 @@ func _on_passives_box_mouse_entered() -> void:
 		__tooltip.set_visible(true)
 
 func _on_passives_box_mouse_exited() -> void:
-	__tooltip.set_visible(false)
+	if (__tooltip):
+		__tooltip.set_visible(false)
 
 func _on_discard_pile_box_mouse_entered() -> void:
 	if (__discard_pile.size() > 0):
@@ -625,4 +632,5 @@ func _on_discard_pile_box_mouse_entered() -> void:
 		__tooltip.set_visible(true)
 
 func _on_discard_pile_box_mouse_exited() -> void:
-	__tooltip.set_visible(false)
+	if (__tooltip):
+		__tooltip.set_visible(false)
