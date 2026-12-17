@@ -3,7 +3,7 @@ extends Node
 
 static var __singleton: Game = null
 
-var __population: PackedByteArray = Consts.INIT_POPULATION
+var __population: PackedByteArray
 var __day: int = 0
 var __heat: int = Consts.INIT_HEAT
 var __night_phase: bool = false
@@ -17,7 +17,7 @@ var __passives: Array[CardData]
 var __recycle: bool = false
 var __collect: bool = false
 
-#@onready var __planet: Control = get_node("Planet")
+@onready var __planet_sprite: Sprite2D = get_node("Planet/Sprite2D")
 @onready var __hand_display: Control = get_node("HandDisplay")
 
 var __trash_prompt: bool = false
@@ -62,7 +62,9 @@ func init_game(set_seed: int = 0) -> int:
 		
 	seed(set_seed)
 
-	update_population(Consts.CITIZEN, 0)
+	for i: int in Consts.INIT_POPULATION.size():
+		update_population(Consts.INIT_POPULATION[i], 1)
+
 	add_days(0)
 	set_heat(Consts.INIT_HEAT)
 
@@ -461,9 +463,25 @@ func update_population(type: int, amount: int) -> void:
 		for i: int in amount:
 			if (__population.push_back(type)):
 				Main.play_sound(Consts.SFX_BONK)
+			else:
+				var person: Person = preload("res://src/person.tscn").instantiate()
+
+				(person.get_child(0) as Sprite2D).set_flip_h(randi() & 1)
+				__planet_sprite.add_child(person)
+				person.set_position(person.get_position() + Vector2(
+					randf_range(-Consts.PLANET_RADIUS, Consts.PLANET_RADIUS),
+					randf_range(-Consts.PLANET_RADIUS, Consts.PLANET_RADIUS)
+				))
+
+				person.set_type(type)
 
 	else:
-		__population.remove_at(__population.find(type))
+		var idx: int = __population.find(type)
+		__population.remove_at(idx)
+		
+		var person: Person = __planet_sprite.get_child(idx)
+		__planet_sprite.remove_child(person)
+		person.queue_free()
 
 	(get_node("TypesBox") as Label).set_text(
 		"Slaves

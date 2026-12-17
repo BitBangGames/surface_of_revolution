@@ -1,7 +1,136 @@
 [gd_scene format=3 uid="uid://clypsxvtkr2ub"]
 
+[ext_resource type="Texture2D" uid="uid://bok4r2v02cout" path="res://spr/spr_person.png" id="1_mjd6f"]
+[ext_resource type="Script" uid="uid://dj57s6m84hh7p" path="res://src/person.gd" id="1_swtl0"]
+
+[sub_resource type="Animation" id="Animation_swtl0"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_mjd6f"]
+resource_name = "citizen"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_k8oeq"]
+resource_name = "citizen_dead"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+
+[sub_resource type="Animation" id="Animation_i4ytk"]
+resource_name = "emperor"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [3, 4]
+}
+
+[sub_resource type="Animation" id="Animation_niy7o"]
+resource_name = "emperor_dead"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+
+[sub_resource type="Animation" id="Animation_16ij4"]
+resource_name = "slave"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [6, 7]
+}
+
+[sub_resource type="Animation" id="Animation_afw4p"]
+resource_name = "slave_dead"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_swtl0"]
+_data = {
+&"RESET": SubResource("Animation_swtl0"),
+&"citizen": SubResource("Animation_mjd6f"),
+&"citizen_dead": SubResource("Animation_k8oeq"),
+&"emperor": SubResource("Animation_i4ytk"),
+&"emperor_dead": SubResource("Animation_niy7o"),
+&"slave": SubResource("Animation_16ij4"),
+&"slave_dead": SubResource("Animation_afw4p")
+}
+
 [node name="Person" type="Control" unique_id=115298714]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_swtl0")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1360363039]
+texture = ExtResource("1_mjd6f")
+hframes = 3
+vframes = 3
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprite2D" unique_id=39642677]
+libraries/ = SubResource("AnimationLibrary_swtl0")

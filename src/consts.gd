@@ -105,6 +105,8 @@ const INIT_POPULATION: Array[int] = [
 	EMPEROR,
 ]
 
+const PLANET_RADIUS: float = 48.0
+
 const RARITY_DIST: PackedByteArray = [
 	COMMON,
 	COMMON,

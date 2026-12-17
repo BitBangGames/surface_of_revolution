@@ -9,9 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://rqhgoigxuoea" path="res://spr/spr_outline.png" id="5_wqvko"]
 [ext_resource type="PackedScene" uid="uid://bcrii471hngpp" path="res://src/card.tscn" id="8_cdx1q"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_7uq6d"]
-radius = 64.0
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pk08u"]
 texture = ExtResource("5_wqvko")
 texture_margin_left = 8.0
@@ -51,13 +48,8 @@ anchor_left = 0.5
 anchor_right = 0.5
 grow_horizontal = 2
 
-[node name="Area2D" type="Area2D" parent="Planet" unique_id=1957075936]
+[node name="Sprite2D" type="Sprite2D" parent="Planet" unique_id=775876581]
 position = Vector2(0, 64)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/Area2D" unique_id=1435316579]
-shape = SubResource("CircleShape2D_7uq6d")
-
-[node name="Sprite2D" type="Sprite2D" parent="Planet/Area2D" unique_id=775876581]
 texture = ExtResource("3_cdx1q")
 
 [node name="HandDisplay" type="Control" parent="." unique_id=197617682]
@@ -85,13 +77,26 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
 text = "Day
 0/100"
 
-[node name="DiscardPileBox" parent="." unique_id=575981591 instance=ExtResource("3_xq6wo")]
+[node name="PassivesBox" parent="." unique_id=895150645 instance=ExtResource("3_xq6wo")]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_bottom = 0.0
 offset_left = -88.0
 offset_top = 20.0
 offset_bottom = 55.0
+grow_horizontal = 0
+grow_vertical = 1
+theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
+text = "Passives
+0"
+
+[node name="DiscardPileBox" parent="." unique_id=575981591 instance=ExtResource("3_xq6wo")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_bottom = 0.0
+offset_left = -88.0
+offset_top = 51.0
+offset_bottom = 86.0
 grow_horizontal = 0
 grow_vertical = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
@@ -103,25 +108,12 @@ anchors_preset = 1
 anchor_left = 1.0
 anchor_bottom = 0.0
 offset_left = -88.0
-offset_top = 51.0
-offset_bottom = 86.0
-grow_horizontal = 0
-grow_vertical = 1
-theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
-text = "Draw Pile
-0"
-
-[node name="PassivesBox" parent="." unique_id=895150645 instance=ExtResource("3_xq6wo")]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_bottom = 0.0
-offset_left = -88.0
 offset_top = 82.0
 offset_bottom = 117.0
 grow_horizontal = 0
 grow_vertical = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_pk08u")
-text = "Passives
+text = "Draw Pile
 0"
 
 [node name="TypesBox" parent="." unique_id=722369546 instance=ExtResource("3_xq6wo")]
@@ -145,7 +137,7 @@ Emperors
 anchors_preset = 1
 anchor_left = 1.0
 anchor_bottom = 0.0
-offset_left = -80.0
+offset_left = -88.0
 offset_bottom = 24.0
 grow_horizontal = 0
 grow_vertical = 1
