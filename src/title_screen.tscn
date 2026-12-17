@@ -22,9 +22,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -64.0
-offset_top = -12.0
+offset_top = 16.0
 offset_right = 64.0
-offset_bottom = 12.0
+offset_bottom = 40.0
 mouse_filter = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_mwymj")
 text = "Play"
@@ -36,9 +36,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -64.0
-offset_top = 8.0
+offset_top = 36.0
 offset_right = 64.0
-offset_bottom = 32.0
+offset_bottom = 60.0
 mouse_filter = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_mwymj")
 text = "How to Play"
@@ -50,9 +50,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -64.0
-offset_top = 28.0
+offset_top = 56.0
 offset_right = 64.0
-offset_bottom = 52.0
+offset_bottom = 80.0
 mouse_filter = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_mwymj")
 text = "Settings"
@@ -64,23 +64,14 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -64.0
-offset_top = 48.0
+offset_top = 76.0
 offset_right = 64.0
-offset_bottom = 72.0
+offset_bottom = 100.0
 mouse_filter = 0
 theme_override_styles/normal = SubResource("StyleBoxTexture_mwymj")
 text = "Exit"
 
-[node name="LogoBox" parent="." unique_id=1660502791 instance=ExtResource("1_mx57q")]
-anchors_preset = 12
-anchor_top = 1.0
-offset_top = -19.0
-grow_vertical = 0
-text = "Godot Wild Jam #100
-2026 Bit Bang Games"
-vertical_alignment = 2
-
-[node name="FOSSBox" parent="." unique_id=368601880 instance=ExtResource("1_mx57q")]
+[node name="LogoBox" parent="." unique_id=368601880 instance=ExtResource("1_mx57q")]
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
@@ -88,8 +79,8 @@ offset_right = 170.0
 offset_bottom = 30.0
 grow_horizontal = 1
 grow_vertical = 1
-text = "Code: GPLv3
-Assets: CC BY-SA 4.0"
+text = "2026 Bit Bang Games
+Godot Wild Jam #100"
 horizontal_alignment = 0
 vertical_alignment = 0
 
@@ -101,22 +92,23 @@ offset_left = -170.0
 offset_bottom = 30.0
 grow_horizontal = 0
 grow_vertical = 1
-text = "vx.x"
+text = "vx.x
+GPLv3
+CC BY-SA 4.0"
 horizontal_alignment = 2
 vertical_alignment = 0
 
 [node name="Conway" type="Control" parent="." unique_id=1928600038]
 layout_mode = 3
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 0
-grow_vertical = 0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_right = -160.0
+grow_horizontal = 2
 
 [node name="Sprite2D" type="Sprite2D" parent="Conway" unique_id=951598147]
-position = Vector2(-72, -4)
+position = Vector2(160, 4)
 texture = ExtResource("4_616sk")
 
 [connection signal="gui_input" from="PlayBox" to="." method="_on_play_box_gui_input"]
