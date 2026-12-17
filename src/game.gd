@@ -107,7 +107,7 @@ func gain_card(rarity: int, id: int) -> void:
 	if (count_passive(Consts.UNCOMMON, Consts.IMPATIENT) > 0):
 		__draw_pile.push_front(get_card(rarity, id))
 	else:
-		__discard_pile.push_back(get_card(rarity, id))
+		__discard_pile.push_front(get_card(rarity, id))
 	
 	update_piles()
 
@@ -178,7 +178,7 @@ func draw(amount: int) -> void:
 
 func discard(idx: int) -> void:
 	if (idx < __hand.size()):
-		__discard_pile.push_back(__hand[idx])
+		__discard_pile.push_front(__hand[idx])
 		__hand.remove_at(idx)
 
 		remove_card_at(idx)
@@ -253,7 +253,7 @@ func play_card(idx: int) -> void:
 		add_days(count_passive(Consts.UNCOMMON, Consts.THIEF))
 
 	if (__hand[idx].is_passive()):
-		__passives.push_back(__hand[idx])
+		__passives.push_front(__hand[idx])
 		if (
 			__hand[idx].get_rarity() == Consts.RARE
 			and __hand[idx].get_id() == Consts.LARCENY
@@ -315,8 +315,8 @@ func play_card(idx: int) -> void:
 
 		[Consts.UNCOMMON, Consts.RUMMAGE]:
 			if not (__discard_pile.is_empty()):
-				__draw_pile.push_front(__discard_pile.back())
-				__discard_pile.pop_back()
+				__draw_pile.push_front(__discard_pile.front())
+				__discard_pile.pop_front()
 				draw(1)
 
 		[Consts.UNCOMMON, Consts.CLIMATE_CHANGE]:
