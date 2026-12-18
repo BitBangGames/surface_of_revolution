@@ -338,7 +338,7 @@ const RARE_POOL: Array[Array] = [
 		"Proton",
 		2,
 		"Gain a random Rare card
-		Tutn this into Electron",
+		Turn this into Electron",
 		false,
 	],
 

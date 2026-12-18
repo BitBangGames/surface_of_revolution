@@ -406,11 +406,16 @@ func play_card(idx: int) -> void:
 				card = get_random_card()
 			gain_card(card.get_rarity(), card.get_id())
 
-			trash(idx)
-			gain_card(Consts.RARE, Consts.ELECTRON)
+			discard(idx)
+			__discard_pile.pop_front()
+			__discard_pile.push_front(get_card(Consts.RARE, Consts.ELECTRON))
 			return
 
 		[Consts.RARE, Consts.ELECTRON]:
+			discard(idx)
+			__discard_pile.pop_front()
+			__discard_pile.push_front(get_card(Consts.RARE, Consts.PROTON))
+
 			while not (__hand.all(
 				func(x: CardData) -> bool: return (
 					x.get_rarity() == Consts.BASIC and x.get_id() == Consts.COLLAPSE
@@ -422,8 +427,6 @@ func play_card(idx: int) -> void:
 					trash(trash_idx)
 					trash_idx += 1
 
-
-			gain_card(Consts.RARE, Consts.PROTON)
 			return
 
 		[Consts.RARE, Consts.REVOLT]:
@@ -436,8 +439,9 @@ func play_card(idx: int) -> void:
 		[Consts.RARE, Consts.SUPERNOVA]:
 			add_days(0b11110)
 
-			trash(idx)
-			gain_card(Consts.BASIC, Consts.COLLAPSE)
+			discard(idx)
+			__discard_pile.pop_front()
+			__discard_pile.push_front(get_card(Consts.BASIC, Consts.COLLAPSE))
 			return
 
 		_:
