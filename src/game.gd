@@ -284,7 +284,6 @@ func play_card(idx: int) -> void:
 
 		[Consts.COMMON, Consts.CITY]:
 			update_population(Consts.CITIZEN, 0b10)
-			add_days(1)
 
 		[Consts.COMMON, Consts.SHRED]:
 			set_trash_prompt(true)
@@ -371,6 +370,7 @@ func play_card(idx: int) -> void:
 			return
 
 		[Consts.RARE, Consts.FIVE_STAR_MEAL]:
+			update_population(Consts.SLAVE, -1)
 			draw(0b10)
 
 		[Consts.RARE, Consts.TIME_STOP]:

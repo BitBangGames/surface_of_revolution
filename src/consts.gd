@@ -79,6 +79,10 @@ const INIT_POPULATION: Array[int] = [
 	SLAVE,
 	SLAVE,
 	SLAVE,
+	SLAVE,
+	SLAVE,
+	SLAVE,
+	SLAVE,
 	CITIZEN,
 	CITIZEN,
 	CITIZEN,
@@ -87,6 +91,18 @@ const INIT_POPULATION: Array[int] = [
 	CITIZEN,
 	CITIZEN,
 	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	CITIZEN,
+	EMPEROR,
+	EMPEROR,
+	EMPEROR,
+	EMPEROR,
 	EMPEROR,
 	EMPEROR,
 	EMPEROR,
@@ -143,8 +159,7 @@ const COMMON_POOL: Array[Array] = [
 	[
 		"City",
 		0,
-		"+2 Citizens
-		+1 Day",
+		"+2 Citizens",
 		false,
 	],
 
@@ -313,7 +328,8 @@ const RARE_POOL: Array[Array] = [
 	[
 		"5-Star Meal",
 		0,
-		"Draw 2 cards
+		"-1 Slave
+		Draw 2 cards
 		When trashed, +5 Slaves",
 		false,
 	],
