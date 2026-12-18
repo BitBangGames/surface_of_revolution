@@ -229,9 +229,11 @@ func trash(idx: int) -> void:
 		Main.play_sound(Consts.SFX_BONK)
 
 func transform_card(idx: int, rarity: int, id: int) -> void:
-	discard(idx)
-	__discard_pile.pop_front()
-	__discard_pile.push_front(get_card(rarity, id))
+	var discards_size: int = __discard_pile.size()
+	discard_wrt_larceny(idx)
+	if (__discard_pile.size() > discards_size):
+		__discard_pile.pop_front()
+		__discard_pile.push_front(get_card(rarity, id))
 
 func play_card(idx: int) -> void:
 	if (
@@ -240,10 +242,6 @@ func play_card(idx: int) -> void:
 		or (
 			__hand[idx].get_rarity() == Consts.BASIC
 			and __hand[idx].get_id() == Consts.COLLAPSE
-		)
-		or (
-			count_passive(Consts.RARE, Consts.LARCENY) > 0
-			and __cards_played > 0
 		)
 	):
 		Main.play_sound(Consts.SFX_BONK)
@@ -287,7 +285,7 @@ func play_card(idx: int) -> void:
 			update_population(Consts.CITIZEN, 0b10)
 
 		[Consts.COMMON, Consts.SHRED]:
-			discard(idx)
+			discard_wrt_larceny(idx)
 			set_trash_prompt(true)
 			return
 
@@ -306,7 +304,7 @@ func play_card(idx: int) -> void:
 			draw(1)
 
 		[Consts.COMMON, Consts.TIT_FOR_TAT]:
-			discard(idx)
+			discard_wrt_larceny(idx)
 			set_trash_prompt(true)
 
 			if (get_trash_prompt()):
@@ -340,7 +338,7 @@ func play_card(idx: int) -> void:
 			draw(0b10)
 
 		[Consts.UNCOMMON, Consts.RECYCLE]:
-			discard(idx)
+			discard_wrt_larceny(idx)
 			__recycle = true
 			set_trash_prompt(true)
 			return
@@ -351,7 +349,7 @@ func play_card(idx: int) -> void:
 			return
 
 		[Consts.UNCOMMON, Consts.GAMBLE]:
-			discard(idx)
+			discard_wrt_larceny(idx)
 			set_trash_prompt(true)
 
 			if (get_trash_prompt()):
@@ -372,6 +370,7 @@ func play_card(idx: int) -> void:
 			update_population(Consts.SLAVE, 0b10)
 
 		[Consts.RARE, Consts.ALL_IN]:
+			discard_wrt_larceny(idx)
 			while not (__hand.is_empty()):
 				discard(0)
 			draw(0b111)
@@ -398,7 +397,7 @@ func play_card(idx: int) -> void:
 				if (__hand.size() > hand_size):
 					trash(__hand.size() - 1)
 
-			discard(idx)
+			discard_wrt_larceny(idx)
 			await get_tree().create_timer(1.0).timeout
 			if (__tooltip.get_text() == Main.arr_to_str(__third_eye_cards)):
 				__tooltip.set_visible(false)
@@ -446,7 +445,7 @@ func play_card(idx: int) -> void:
 			trash(idx)
 			return
 
-	discard(idx)
+	discard_wrt_larceny(idx)
 
 func can_reproduce(type: int) -> bool:
 	var base_rate: int
@@ -644,6 +643,12 @@ func remove_card_at(idx: int) -> void:
 		else:
 			node.set_position(node.get_position() + Vector2(-Consts.CARD_HAND_OFFSET, 0))
 			node.update_idx()
+
+func discard_wrt_larceny(idx: int) -> void:
+	if (__hand[idx].get_cost() == 0 and count_passive(Consts.RARE, Consts.LARCENY) > 0):
+		trash(idx)
+	else:
+		discard(idx)
 
 func _on_end_turn_button_gui_input(event: InputEvent) -> void:
 	if (event.is_action_pressed("confirm")):

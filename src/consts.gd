@@ -56,8 +56,8 @@ enum {
 	PROTON,
 	ELECTRON,
 	MANIFESTO,
-	LARCENY,
 	COLLECT,
+	LARCENY,
 	SUPERNOVA,
 }
 
@@ -379,19 +379,18 @@ const RARE_POOL: Array[Array] = [
 		true,
 	],
 
-
 	[
-		"Larceny",
+		"Collect",
 		5,
-		"Cards cost 1 less
-		Play only 1 card per turn",
+		"Gain a copy of your first played card each turn",
 		true,
 	],
 
 	[
-		"Collect",
+		"Larceny",
 		7,
-		"Gain a copy of your first played card each turn",
+		"Cards cost 1 less
+		0-cost cards are trashed",
 		true,
 	],
 
