@@ -256,6 +256,7 @@ func play_card(idx: int) -> void:
 		)
 	):
 		Main.play_sound(Consts.SFX_BONK)
+		__played_card = null
 		return
 
 	__cards_played += 1

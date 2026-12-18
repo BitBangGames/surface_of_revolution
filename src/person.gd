@@ -3,24 +3,25 @@ extends Control
 
 var __type: int
 @onready var __anim_player: AnimationPlayer = get_child(0).get_child(0)
+@onready var __animation: StringName = "citizen"
 
 func _process(_delta: float) -> void:
 	if (randi() & 1):
 		if (__anim_player.is_playing()):
 			__anim_player.pause()
 		else:
-			__anim_player.play()
+			__anim_player.play(__animation)
 
 func set_type(type: int) -> void:
 	__type = type
 
 	match __type:
 		Consts.CITIZEN:
-			__anim_player.play("citizen")
+			__animation = "citizen"
 		Consts.EMPEROR:
-			__anim_player.play("emperor")
+			__animation = "emperor"
 		Consts.SLAVE:
-			__anim_player.play("slave")
+			__animation = "slave"
 
 func get_anim_player() -> AnimationPlayer:
 	return __anim_player
@@ -28,8 +29,8 @@ func get_anim_player() -> AnimationPlayer:
 func die() -> void:
 	match __type:
 		Consts.CITIZEN:
-			__anim_player.play("citizen_dead")
+			__animation = "citizen_dead"
 		Consts.EMPEROR:
-			__anim_player.play("emperor_dead")
+			__animation = "emperor_dead"
 		Consts.SLAVE:
-			__anim_player.play("slave_dead")
+			__animation = "slave_dead"
