@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dopikmm7ve64d" path="res://src/text_box_black.tscn" id="5_bs6l1"]
 [ext_resource type="Texture2D" uid="uid://rqhgoigxuoea" path="res://spr/spr_outline.png" id="5_wqvko"]
 [ext_resource type="PackedScene" uid="uid://bcrii471hngpp" path="res://src/card.tscn" id="8_cdx1q"]
+[ext_resource type="PackedScene" uid="uid://clypsxvtkr2ub" path="res://src/person.tscn" id="9_4bcji"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pk08u"]
 texture = ExtResource("5_wqvko")
@@ -24,6 +25,13 @@ texture_margin_right = 8.0
 texture_margin_bottom = 8.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cdx1q"]
+texture = ExtResource("5_wqvko")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2acha"]
 texture = ExtResource("5_wqvko")
 texture_margin_left = 8.0
 texture_margin_top = 8.0
@@ -227,6 +235,53 @@ grow_horizontal = 0
 grow_vertical = 1
 theme_override_styles/normal = SubResource("StyleBoxTexture_cdx1q")
 text = ""
+
+[node name="Encounter" type="Control" parent="." unique_id=1563252767]
+visible = false
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TextBox" parent="Encounter" unique_id=1400644606 instance=ExtResource("3_xq6wo")]
+layout_mode = 1
+offset_left = -300.0
+offset_top = -24.0
+offset_right = 300.0
+offset_bottom = -24.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_2acha")
+text = "0"
+
+[node name="PersonA" parent="Encounter/TextBox" unique_id=115298714 instance=ExtResource("9_4bcji")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_right = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PersonB" parent="Encounter/TextBox" unique_id=526311796 instance=ExtResource("9_4bcji")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 40.0
+offset_right = 40.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="mouse_entered" from="PassivesBox" to="." method="_on_passives_box_mouse_entered"]
 [connection signal="mouse_exited" from="PassivesBox" to="." method="_on_passives_box_mouse_exited"]

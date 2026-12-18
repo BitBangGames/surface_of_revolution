@@ -49,7 +49,7 @@ func _process(_delta: float) -> void:
 		Main.init_scene("res://src/end_screen.tscn")
 
 	if (Input.is_action_just_pressed("cancel")):
-		end_turn()
+		await end_turn()
 
 func _notification(what: int) -> void:
 	match what:
@@ -240,6 +240,10 @@ func play_card(idx: int) -> void:
 		or (
 			__hand[idx].get_rarity() == Consts.BASIC
 			and __hand[idx].get_id() == Consts.COLLAPSE
+		)
+		or (
+			count_passive(Consts.RARE, Consts.LARCENY) > 0
+			and __cards_played > 0
 		)
 	):
 		Main.play_sound(Consts.SFX_BONK)
@@ -531,14 +535,25 @@ func encounter() -> void:
 	while (__population[idx_a] == __population[idx_b]):
 		idx_b = randi_range(0, __population.size() - 1)
 
+	var person_a: Person = get_node("Encounter").get_child(0).get_child(0)
+	var person_b: Person = get_node("Encounter").get_child(0).get_child(1)
+	(person_b.get_child(0) as Sprite2D).set_flip_h(true)
+
+	person_a.set_type(__population[idx_a])
+	person_b.set_type(__population[idx_b])
+	await get_tree().create_timer(0.75).timeout
+
 	var result: int = (__population[idx_a] - __population[idx_b])
 	while (abs(result) > 1):
 		result = result - 0b11*(sign(result))
 
 	if (result > 0):
 		update_population(__population[idx_b], -1)
+		person_b.die()
 	elif (result < 0):
 		update_population(__population[idx_a], -1)
+		person_a.die()
+	await get_tree().create_timer(0.75).timeout
 
 func end_turn() -> void:
 	if (__night_phase or get_trash_prompt()):
@@ -549,8 +564,11 @@ func end_turn() -> void:
 			set_heat(__heat + 1)
 			discard(0)
 
+		(get_node("Encounter") as CanvasItem).set_visible(true)
 		for i: int in __heat:
-			encounter()
+			(get_node("Encounter").get_child(0) as Label).set_text("%d/%d" % [(i + 1), __heat])
+			await encounter()
+		(get_node("Encounter") as CanvasItem).set_visible(false)
 
 		__night_phase = true
 		add_days(1)
@@ -629,7 +647,7 @@ func remove_card_at(idx: int) -> void:
 
 func _on_end_turn_button_gui_input(event: InputEvent) -> void:
 	if (event.is_action_pressed("confirm")):
-		end_turn()
+		await end_turn()
 
 func _on_skip_reward_gui_input(event: InputEvent) -> void:
 	if (event.is_action_pressed("confirm")):

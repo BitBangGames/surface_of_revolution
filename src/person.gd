@@ -24,3 +24,12 @@ func set_type(type: int) -> void:
 
 func get_anim_player() -> AnimationPlayer:
 	return __anim_player
+
+func die() -> void:
+	match __type:
+		Consts.CITIZEN:
+			__anim_player.play("citizen_dead")
+		Consts.EMPEROR:
+			__anim_player.play("emperor_dead")
+		Consts.SLAVE:
+			__anim_player.play("slave_dead")

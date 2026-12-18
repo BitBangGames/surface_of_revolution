@@ -52,12 +52,12 @@ enum {
 	ALL_IN,
 	TIME_STOP,
 	THIRD_EYE,
-	PROTON,
-	ELECTRON,
 	MANIFESTO,
 	REVOLT,
-	COLLECT,
+	PROTON,
+	ELECTRON,
 	LARCENY,
+	COLLECT,
 	SUPERNOVA,
 }
 
@@ -350,22 +350,6 @@ const RARE_POOL: Array[Array] = [
 	],
 
 	[
-		"Proton",
-		2,
-		"Gain a random Rare card
-		Turn this into Electron",
-		false,
-	],
-
-	[
-		"Electron",
-		2,
-		"Trash your hand
-		Turn this into Proton",
-		false,
-	],
-
-	[
 		"Manifesto",
 		3,
 		"When you trash a card, +1 Slave",
@@ -381,16 +365,33 @@ const RARE_POOL: Array[Array] = [
 	],
 
 	[
-		"Collect",
-		5,
-		"Gain a copy of your first played card each turn",
-		true,
+		"Proton",
+		4,
+		"Gain a random Rare card
+		Turn this into Electron",
+		false,
+	],
+
+	[
+		"Electron",
+		4,
+		"Trash your hand
+		Turn this into Proton",
+		false,
 	],
 
 	[
 		"Larceny",
+		5,
+		"Cards cost 1 less
+		Play only 1 card per turn",
+		true,
+	],
+
+	[
+		"Collect",
 		7,
-		"All cards cost 1 less",
+		"Gain a copy of your first played card each turn",
 		true,
 	],
 
