@@ -413,7 +413,7 @@ const SFX_PATHS: PackedStringArray = [
 ]
 
 const HOW_TO_PLAY_TEXT: PackedStringArray = [
-	"On behalf of the Interdimensional God Association, we thank you for participating in the Fix-a-Planet program. As a rookie god, you've been assigned to a planet of simple-minded individuals arranged in a class hierarchy. Your goal is to manage the population and help each person survive and reproduce.
+	"On behalf of the Interdimensional God Association, we thank you for participating in the Fix-a-Planet program. As a rookie god, you've been assigned to a planet of simple-minded individuals arranged in a class hierarchy. Your goal is to manage the population and help each person survive and reproduce over the course of one 100-day year.
 	
-	(Disclaimer: The IGA is not responsible for any newfound class consciousness "
+	(Disclaimer: The IGA is not responsible for any newfound class consciousness or seizing of the means of production that may occur either dependently or independently on your actions.)",
 ]

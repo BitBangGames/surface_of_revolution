@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://y0awkway7r0v"]
+
+[ext_resource type="PackedScene" uid="uid://dbtdk87dr07s0" path="res://src/text_box.tscn" id="1_2acha"]
+
+[node name="HowToPlay" type="Node" unique_id=864719413]
+
+[node name="TextBox" parent="." unique_id=409349725 instance=ExtResource("1_2acha")]
+text = "On behalf of the Interdimensional God Association, we thank you for participating in the Fix-a-Planet program. As a rookie god, you've been assigned to a planet of simple-minded individuals arranged in a class hierarchy. Your goal is to manage the population and help each person survive and reproduce over the course of one 100-day year.
+	
+	(Disclaimer: The IGA is not responsible for any newfound class consciousness or seizing of the means of production that may occur either dependently or independently on your actions.)"
