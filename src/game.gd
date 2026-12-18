@@ -364,7 +364,6 @@ func play_card(idx: int) -> void:
 			update_population(Consts.SLAVE, 0b10)
 
 		[Consts.RARE, Consts.ALL_IN]:
-			trash(idx)
 			while not (__hand.is_empty()):
 				discard(0)
 			draw(0b111)

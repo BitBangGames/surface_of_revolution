@@ -305,8 +305,7 @@ const RARE_POOL: Array[Array] = [
 	[
 		"All In",
 		0,
-		"Trash this
-		Discard your hand
+		"Discard your hand
 		Draw 7 cards",
 		false,
 	],
