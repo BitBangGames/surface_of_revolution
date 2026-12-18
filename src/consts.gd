@@ -60,7 +60,9 @@ enum {
 }
 
 enum {
+	SFX_APPLAUSE,
 	SFX_BONK,
+	SFX_LOSE,
 	SFX_PASSIVE,
 	SFX_PLAY,
 	SFX_TRASH,
@@ -349,7 +351,7 @@ const RARE_POOL: Array[Array] = [
 	[
 		"Revolt",
 		3,
-		"+2 Slaves for each Emperor
+		"+1 Slave for each Emperor
 		Trash this",
 		false,
 	],
@@ -371,8 +373,16 @@ const RARE_POOL: Array[Array] = [
 ]
 
 const SFX_PATHS: PackedStringArray = [
+	"res://sfx/sfx_applause.wav",
 	"res://sfx/sfx_bonk.wav",
+	"res://sfx/sfx_lose.wav",
 	"res://sfx/sfx_passive.wav",
 	"res://sfx/sfx_play.wav",
 	"res://sfx/sfx_trash.wav",
+]
+
+const HOW_TO_PLAY_TEXT: PackedStringArray = [
+	"On behalf of the Interdimensional God Association, we thank you for participating in the Fix-a-Planet program. As a rookie god, you've been assigned to a planet of simple-minded individuals arranged in a class hierarchy. Your goal is to manage the population and help each person survive and reproduce.
+	
+	(Disclaimer: The IGA is not responsible for any newfound class consciousness "
 ]

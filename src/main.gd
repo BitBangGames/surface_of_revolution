@@ -17,13 +17,14 @@
 extends Node
 
 var __fullscreen: bool = false
+var __victory: bool = false
 
 var __sound_player: AudioStreamPlayer = AudioStreamPlayer.new()
-#var __music_player: AudioStreamPlayer = AudioStreamPlayer.new()
+var __music_player: AudioStreamPlayer = AudioStreamPlayer.new()
 
 func _init() -> void:
 	add_child(__sound_player)
-	#add_child(__music_player)
+	add_child(__music_player)
 
 	print("Surface of Revolution by Bit Bang Games")
 	print("Source code: https://github.com/BitBangGames/surface_of_revolution")
@@ -60,8 +61,8 @@ func play_sound(idx: int, speed: float = 1.0) -> void:
 	__sound_player.set_pitch_scale(speed)
 	__sound_player.play()
 
-#func stop_music() -> void:
-#	__music_player.set_stream_paused(true)
+func stop_music() -> void:
+	__music_player.set_stream_paused(true)
 
 func init_scene(scene: String) -> void:
 	var err: Error = get_tree().change_scene_to_file(scene)
@@ -77,6 +78,12 @@ func arr_to_str(arr: Array[CardData]) -> String:
 			string = string + "\n"
 
 	return string
+
+func get_victory() -> bool:
+	return __victory
+
+func set_victory(val: bool) -> void:
+	__victory = val
 
 func exit(err: Error = OK) -> void:
 	for node: Node in get_tree().root.get_children():

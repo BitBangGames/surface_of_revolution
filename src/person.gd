@@ -21,3 +21,6 @@ func set_type(type: int) -> void:
 			__anim_player.play("emperor")
 		Consts.SLAVE:
 			__anim_player.play("slave")
+
+func get_anim_player() -> AnimationPlayer:
+	return __anim_player

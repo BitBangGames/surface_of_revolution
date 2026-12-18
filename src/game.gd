@@ -38,14 +38,16 @@ func _init() -> void:
 	__singleton = self
 
 func _ready() -> void:
+	Main.set_victory(false)
 	print(init_game())
 
 func _process(_delta: float) -> void:
-	#if (get_type(Consts.SLAVE) <= 0):
-	#	(switch to "Game Over" scene)
+	if (get_type(Consts.SLAVE) <= 0):
+		Main.init_scene("res://src/end_screen.tscn")
 
-	#if (__day >= Consts.DAY_GOAL):
-	#	(switch to "You Win" scene)
+	elif (__day >= Consts.DAY_GOAL):
+		Main.set_victory(true)
+		Main.init_scene("res://src/end_screen.tscn")
 
 	if (Input.is_action_just_pressed("cancel")):
 		end_turn()
@@ -325,12 +327,7 @@ func play_card(idx: int) -> void:
 			return
 
 		[Consts.UNCOMMON, Consts.NEGOTIATE]:
-			update_population(
-				Consts.EMPEROR,
-				(__passives as Array).filter(
-					func(x: int) -> bool: return x > 0
-				).size()
-			)
+			update_population(Consts.EMPEROR, __passives.size())
 
 		[Consts.UNCOMMON, Consts.RECYCLE]:
 			__recycle = true
@@ -411,7 +408,7 @@ func play_card(idx: int) -> void:
 
 		[Consts.RARE, Consts.REVOLT]:
 			update_population(
-				Consts.SLAVE, get_type(Consts.EMPEROR) << 1
+				Consts.SLAVE, get_type(Consts.EMPEROR)
 			)
 			trash(idx)
 			return

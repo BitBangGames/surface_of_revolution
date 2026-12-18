@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://d4gp8rgl38g4u"]
+
+[ext_resource type="PackedScene" uid="uid://dbtdk87dr07s0" path="res://src/text_box.tscn" id="1_jxa1n"]
+[ext_resource type="Script" uid="uid://dqaft2o4b0xnm" path="res://src/end_screen.gd" id="1_otago"]
+[ext_resource type="PackedScene" uid="uid://clypsxvtkr2ub" path="res://src/person.tscn" id="2_otago"]
+
+[node name="EndScreen" type="Node" unique_id=379279058]
+script = ExtResource("1_otago")
+
+[node name="BigTextBox" parent="." unique_id=409349725 instance=ExtResource("1_jxa1n")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = -160.0
+offset_right = -80.0
+offset_bottom = 24.75
+grow_vertical = 1
+scale = Vector2(4, 4)
+text = "GAME OVER"
+
+[node name="SmallTextBox" parent="." unique_id=1790184491 instance=ExtResource("1_jxa1n")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_right = 160.0
+offset_bottom = 16.0
+text = "Maybe next year... or maybe not."
+
+[node name="Person" parent="." unique_id=115298714 instance=ExtResource("2_otago")]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -40.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
