@@ -15,7 +15,6 @@ var __discard_pile: Array[CardData]
 var __passives: Array[CardData]
 
 var __recycle: bool = false
-var __collect: bool = false
 
 @onready var __planet_sprite: Sprite2D = get_node("Planet/Sprite2D")
 @onready var __hand_display: Control = get_node("HandDisplay")
@@ -217,13 +216,6 @@ func trash(idx: int) -> void:
 		if (__recycle):
 			add_days(__hand[idx].get_cost() + 1)
 			__recycle = false
-
-		if (__collect):
-			for i: int in 0b11:
-				gain_card(
-					__hand[idx].get_rarity(), __hand[idx].get_id()
-			)
-			__collect = false
 
 		__hand.remove_at(idx)
 		remove_card_at(idx)
