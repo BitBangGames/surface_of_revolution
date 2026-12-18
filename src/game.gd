@@ -249,6 +249,10 @@ func play_card(idx: int) -> void:
 		return
 
 	__cards_played += 1
+	if (__cards_played == 1):
+		for i: int in count_passive(Consts.RARE, Consts.COLLECT):
+			gain_card(__hand[idx].get_rarity(), __hand[idx].get_id())
+
 	set_heat(__heat - __hand[idx].get_cost())
 
 	if (__hand[idx].get_cost() == 0):
@@ -396,14 +400,30 @@ func play_card(idx: int) -> void:
 				__tooltip.set_visible(false)
 			return
 
-		[Consts.RARE, Consts.COLLECT]:
+		[Consts.RARE, Consts.PROTON]:
+			var card: CardData = get_random_card()
+			while (card.get_rarity() < Consts.RARE):
+				card = get_random_card()
+			gain_card(card.get_rarity(), card.get_id())
+
 			trash(idx)
+			gain_card(Consts.RARE, Consts.ELECTRON)
+			return
 
-			set_trash_prompt(true)
-			if (get_trash_prompt()):
-				__collect = true
-				await card_trashed
+		[Consts.RARE, Consts.ELECTRON]:
+			while not (__hand.all(
+				func(x: CardData) -> bool: return (
+					x.get_rarity() == Consts.BASIC and x.get_id() == Consts.COLLAPSE
+				)
+			)):
+				var hand_size: int = __hand.size()
+				var trash_idx: int = 0
+				while (__hand.size() == hand_size):
+					trash(trash_idx)
+					trash_idx += 1
 
+
+			gain_card(Consts.RARE, Consts.PROTON)
 			return
 
 		[Consts.RARE, Consts.REVOLT]:

@@ -52,8 +52,10 @@ enum {
 	FIVE_STAR_MEAL,
 	TIME_STOP,
 	THIRD_EYE,
-	MANIFESTO,
+	PROTON,
+	ELECTRON,
 	COLLECT,
+	MANIFESTO,
 	REVOLT,
 	LARCENY,
 	SUPERNOVA,
@@ -333,19 +335,33 @@ const RARE_POOL: Array[Array] = [
 	],
 
 	[
-		"Manifesto",
+		"Proton",
 		2,
-		"When you trash a card, +1 Slave",
-		true,
+		"Gain a random Rare card
+		Tutn this into Electron",
+		false,
+	],
+
+	[
+		"Electron",
+		2,
+		"Trash your hand
+		Turn this into Proton",
+		false,
 	],
 
 	[
 		"Collect",
 		3,
-		"Trash this
-		Trash a card
-		Gain 3 copies of it",
-		false,
+		"Gain a copy of your first played card each turn",
+		true,
+	],
+
+	[
+		"Manifesto",
+		3,
+		"When you trash a card, +1 Slave",
+		true,
 	],
 
 	[
@@ -367,7 +383,7 @@ const RARE_POOL: Array[Array] = [
 		"Supernova",
 		7,
 		"+30 Days
-		Trash this and gain a Collapse",
+		Turn this into Collapse",
 		false,
 	],
 ]
