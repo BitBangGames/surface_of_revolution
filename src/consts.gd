@@ -52,10 +52,10 @@ enum {
 	ALL_IN,
 	TIME_STOP,
 	THIRD_EYE,
-	MANIFESTO,
 	REVOLT,
 	PROTON,
 	ELECTRON,
+	MANIFESTO,
 	LARCENY,
 	COLLECT,
 	SUPERNOVA,
@@ -348,14 +348,6 @@ const RARE_POOL: Array[Array] = [
 		"Trash the top 2 cards of your draw pile",
 		false,
 	],
-
-	[
-		"Manifesto",
-		3,
-		"When you trash a card, +1 Slave",
-		true,
-	],
-
 	[
 		"Revolt",
 		3,
@@ -366,7 +358,7 @@ const RARE_POOL: Array[Array] = [
 
 	[
 		"Proton",
-		4,
+		3,
 		"Gain a random Rare card
 		Turn this into Electron",
 		false,
@@ -374,11 +366,19 @@ const RARE_POOL: Array[Array] = [
 
 	[
 		"Electron",
-		4,
+		3,
 		"Trash your hand
 		Turn this into Proton",
 		false,
 	],
+
+	[
+		"Manifesto",
+		4,
+		"When you trash a card, +1 Slave",
+		true,
+	],
+
 
 	[
 		"Larceny",
