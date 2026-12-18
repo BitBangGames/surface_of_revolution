@@ -258,7 +258,7 @@ const UNCOMMON_POOL: Array[Array] = [
 	[
 		"Thief",
 		1,
-		"When you play a 0 cost card, +1 Day",
+		"When you play a card costing 2 or more, +1 Day",
 		true,
 	],
 

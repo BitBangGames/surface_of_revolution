@@ -255,7 +255,7 @@ func play_card(idx: int) -> void:
 
 	set_heat(__heat - __hand[idx].get_cost())
 
-	if (__hand[idx].get_cost() == 0):
+	if (__hand[idx].get_cost() > 1):
 		add_days(count_passive(Consts.UNCOMMON, Consts.THIEF))
 
 	if (__hand[idx].is_passive()):
