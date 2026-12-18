@@ -228,6 +228,11 @@ func trash(idx: int) -> void:
 	else:
 		Main.play_sound(Consts.SFX_BONK)
 
+func transform_card(idx: int, rarity: int, id: int) -> void:
+	discard(idx)
+	__discard_pile.pop_front()
+	__discard_pile.push_front(get_card(rarity, id))
+
 func play_card(idx: int) -> void:
 	if (
 		idx >= __hand.size()
@@ -278,7 +283,9 @@ func play_card(idx: int) -> void:
 			update_population(Consts.CITIZEN, 0b10)
 
 		[Consts.COMMON, Consts.SHRED]:
+			discard(idx)
 			set_trash_prompt(true)
+			return
 
 		[Consts.COMMON, Consts.PLAGUE]:
 			update_population(Consts.SLAVE, -1)
@@ -329,8 +336,10 @@ func play_card(idx: int) -> void:
 			draw(0b10)
 
 		[Consts.UNCOMMON, Consts.RECYCLE]:
+			discard(idx)
 			__recycle = true
 			set_trash_prompt(true)
+			return
 
 		[Consts.UNCOMMON, Consts.FEEDBACK]:
 			add_days(__cards_played << 1)
@@ -397,16 +406,12 @@ func play_card(idx: int) -> void:
 				card = get_random_card()
 			gain_card(card.get_rarity(), card.get_id())
 
-			discard(idx)
-			__discard_pile.pop_front()
-			__discard_pile.push_front(get_card(Consts.RARE, Consts.ELECTRON))
+			transform_card(idx, Consts.RARE, Consts.ELECTRON)
 			return
 
 		[Consts.RARE, Consts.ELECTRON]:
-			discard(idx)
-			__discard_pile.pop_front()
-			__discard_pile.push_front(get_card(Consts.RARE, Consts.PROTON))
-
+			transform_card(idx, Consts.RARE, Consts.PROTON)
+			
 			while not (__hand.all(
 				func(x: CardData) -> bool: return (
 					x.get_rarity() == Consts.BASIC and x.get_id() == Consts.COLLAPSE
@@ -429,10 +434,7 @@ func play_card(idx: int) -> void:
 
 		[Consts.RARE, Consts.SUPERNOVA]:
 			add_days(0b11110)
-
-			discard(idx)
-			__discard_pile.pop_front()
-			__discard_pile.push_front(get_card(Consts.BASIC, Consts.COLLAPSE))
+			transform_card(idx, Consts.BASIC, Consts.COLLAPSE)
 			return
 
 		_:
