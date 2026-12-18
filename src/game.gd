@@ -200,8 +200,8 @@ func trash(idx: int) -> void:
 			return
 
 		if (
-			__hand[idx].get_rarity() == Consts.RARE
-			and __hand[idx].get_id() == Consts.FIVE_STAR_MEAL
+			__hand[idx].get_rarity() == Consts.UNCOMMON
+			and __hand[idx].get_id() == Consts.SACRIFICE
 		):
 			update_population(Consts.SLAVE, 0b101)
 
@@ -332,6 +332,10 @@ func play_card(idx: int) -> void:
 		[Consts.UNCOMMON, Consts.NEGOTIATE]:
 			update_population(Consts.EMPEROR, __passives.size())
 
+		[Consts.UNCOMMON, Consts.SACRIFICE]:
+			update_population(Consts.SLAVE, -1)
+			draw(0b10)
+
 		[Consts.UNCOMMON, Consts.RECYCLE]:
 			__recycle = true
 			set_trash_prompt(true)
@@ -368,10 +372,6 @@ func play_card(idx: int) -> void:
 			draw(0b111)
 
 			return
-
-		[Consts.RARE, Consts.FIVE_STAR_MEAL]:
-			update_population(Consts.SLAVE, -1)
-			draw(0b10)
 
 		[Consts.RARE, Consts.TIME_STOP]:
 			add_days(__hand[idx].get_time_stop())

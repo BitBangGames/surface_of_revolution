@@ -36,6 +36,7 @@ enum {
 	RUMMAGE,
 	CLIMATE_CHANGE,
 	NEGOTIATE,
+	SACRIFICE,
 	THIEF,
 	FERTILITY,
 	RECYCLE,
@@ -49,7 +50,6 @@ enum {
 
 enum {
 	ALL_IN,
-	FIVE_STAR_MEAL,
 	TIME_STOP,
 	THIRD_EYE,
 	PROTON,
@@ -247,6 +247,15 @@ const UNCOMMON_POOL: Array[Array] = [
 	],
 
 	[
+		"Sacrifice",
+		0,
+		"-1 Slave
+		Draw 2 cards
+		When trashed, +5 Slaves",
+		false,
+	],
+
+	[
 		"Thief",
 		1,
 		"When you play a 0 cost card, +1 Day",
@@ -322,15 +331,6 @@ const RARE_POOL: Array[Array] = [
 		0,
 		"Discard your hand
 		Draw 7 cards",
-		false,
-	],
-
-	[
-		"5-Star Meal",
-		0,
-		"-1 Slave
-		Draw 2 cards
-		When trashed, +5 Slaves",
 		false,
 	],
 
