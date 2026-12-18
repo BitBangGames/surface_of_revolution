@@ -192,6 +192,12 @@ func discard(idx: int) -> void:
 
 func trash(idx: int) -> void:
 	if (idx < 0):
+		if (
+			__played_card.get_rarity() == Consts.UNCOMMON
+			and __played_card.get_id() == Consts.SACRIFICE
+		):
+			update_population(Consts.SLAVE, 0b101)
+
 		__played_card = null
 		Main.play_sound(Consts.SFX_TRASH)
 		
@@ -225,13 +231,10 @@ func trash(idx: int) -> void:
 		__hand.remove_at(idx)
 		remove_card_at(idx)
 
-		update_population(Consts.SLAVE, count_passive(Consts.RARE, Consts.MANIFESTO))
-
 		set_trash_prompt(false)
 		Main.play_sound(Consts.SFX_TRASH)
 
-	else:
-		Main.play_sound(Consts.SFX_BONK)
+	update_population(Consts.SLAVE, count_passive(Consts.RARE, Consts.MANIFESTO))
 
 func transform_card(rarity: int, id: int) -> void:
 	__played_card = get_card(rarity, id)
