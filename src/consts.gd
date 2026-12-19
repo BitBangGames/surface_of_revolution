@@ -37,13 +37,13 @@ enum {
 	CLIMATE_CHANGE,
 	NEGOTIATE,
 	SACRIFICE,
-	THIEF,
+	INBREED,
 	FERTILITY,
 	RECYCLE,
 	FEEDBACK,
 	FINESSE,
 	GAMBLE,
-	INBREED,
+	THIEF,
 	IMPATIENT,
 	TOURISM,
 }
@@ -256,10 +256,11 @@ const UNCOMMON_POOL: Array[Array] = [
 	],
 
 	[
-		"Thief",
+		"Inbreed",
 		1,
-		"When you play a card costing 2 or more, +1 Day",
-		true,
+		"Draw a card
+		+1 Emperor per card in hand",
+		false,
 	],
 
 	[
@@ -301,11 +302,10 @@ const UNCOMMON_POOL: Array[Array] = [
 	],
 
 	[
-		"Inbreed",
+		"Thief",
 		2,
-		"Draw a card
-		+1 Emperor per card in hand",
-		false,
+		"When you play a card costing 2 or more, +1 Day",
+		true,
 	],
 
 	[

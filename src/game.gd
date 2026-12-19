@@ -353,6 +353,10 @@ func play_card(idx: int) -> void:
 			update_population(Consts.SLAVE, -1)
 			draw(0b10)
 
+		[Consts.UNCOMMON, Consts.INBREED]:
+			draw(1)
+			update_population(Consts.EMPEROR, __hand.size())
+
 		[Consts.UNCOMMON, Consts.RECYCLE]:
 			discard_from_play()
 			__recycle = true
@@ -375,10 +379,6 @@ func play_card(idx: int) -> void:
 				gain_card(card.get_rarity(), card.get_id())
 
 			return
-
-		[Consts.UNCOMMON, Consts.INBREED]:
-			draw(1)
-			update_population(Consts.EMPEROR, __hand.size())
 
 		[Consts.UNCOMMON, Consts.TOURISM]:
 			update_population(Consts.EMPEROR, 0b10)
