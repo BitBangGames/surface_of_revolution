@@ -23,9 +23,6 @@ func set_type(type: int) -> void:
 		Consts.SLAVE:
 			__animation = "slave"
 
-func get_anim_player() -> AnimationPlayer:
-	return __anim_player
-
 func die() -> void:
 	match __type:
 		Consts.CITIZEN:
@@ -34,3 +31,7 @@ func die() -> void:
 			__animation = "emperor_dead"
 		Consts.SLAVE:
 			__animation = "slave_dead"
+
+func set_animation(animation: StringName) -> void:
+	__animation = animation
+	__anim_player.play(animation)
