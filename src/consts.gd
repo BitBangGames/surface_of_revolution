@@ -33,10 +33,10 @@ enum {
 
 enum {
 	
-	RUMMAGE,
 	CLIMATE_CHANGE,
 	NEGOTIATE,
 	SACRIFICE,
+	RUMMAGE,
 	INBREED,
 	FERTILITY,
 	RECYCLE,
@@ -225,13 +225,6 @@ const COMMON_POOL: Array[Array] = [
 
 const UNCOMMON_POOL: Array[Array] = [
 	[
-		"Rummage",
-		0,
-		"Put your last discard in your hand",
-		false,
-	],
-
-	[
 		"Climate Change",
 		0,
 		"+5 Heat
@@ -252,6 +245,13 @@ const UNCOMMON_POOL: Array[Array] = [
 		"-1 Slave
 		Draw 2 cards
 		When trashed, +5 Slaves",
+		false,
+	],
+
+	[
+		"Rummage",
+		1,
+		"Put your last discard in your hand",
 		false,
 	],
 

@@ -335,12 +335,6 @@ func play_card(idx: int) -> void:
 			add_days(get_type(Consts.SLAVE))
 			update_population(Consts.EMPEROR, get_type(Consts.SLAVE))
 
-		[Consts.UNCOMMON, Consts.RUMMAGE]:
-			if not (__discard_pile.is_empty()):
-				__draw_pile.push_front(__discard_pile.front())
-				__discard_pile.pop_front()
-				draw(1)
-
 		[Consts.UNCOMMON, Consts.CLIMATE_CHANGE]:
 			set_heat(__heat + 0b101)
 			trash(-1)
@@ -352,6 +346,12 @@ func play_card(idx: int) -> void:
 		[Consts.UNCOMMON, Consts.SACRIFICE]:
 			update_population(Consts.SLAVE, -1)
 			draw(0b10)
+
+		[Consts.UNCOMMON, Consts.RUMMAGE]:
+			if not (__discard_pile.is_empty()):
+				__draw_pile.push_front(__discard_pile.front())
+				__discard_pile.pop_front()
+				draw(1)
 
 		[Consts.UNCOMMON, Consts.INBREED]:
 			draw(1)
