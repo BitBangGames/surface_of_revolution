@@ -416,4 +416,26 @@ const HOW_TO_PLAY_TEXT: PackedStringArray = [
 	"On behalf of the Interdimensional God Association, we thank you for participating in the Fix-a-Planet program. As a rookie god, you've been assigned to a planet of simple-minded individuals ruled by an absolute dictatorship. Your goal is to manage the population and help each person survive and reproduce over the course of one 100-day year.
 	
 	(Disclaimer: The IGA is not responsible for any newfound class consciousness or seizing of the means of production that may occur either dependently or independently of your actions.)",
+
+	"There are 3 types of civilian that work in a triangular relationship:
+		
+	* Citizens: 1 in 2 reproduction chance; can kill Slaves
+	* Emperors: 1 in 4 reproduction chance; can kill Citizens
+	* Slaves: 1 in 16 reproduction chance; can kill Emperors
+	
+	Slaves are the backbone of the rebellion. If all your Slaves die, you lose. If you reach day 100 while keeping them alive, however, you win.",
+
+	"You'll be constructing a deck of cards to help you achieve your goal. Cards can be played from your hand by spending a resource called Heat. You can add to the population, trash other cards out of your deck, or even speed up time itself by adding more days.
+	
+	Cards come in different rarities: Basic (your starting deck), Common, Uncommon, and Rare. Some cards are Passives, which stay in play permanently.",
+
+	"In the day phase, draw 5 cards and play any number you can afford. When you end your turn, discard your hand and gain Heat equal to the number of cards discarded.
+	
+	You don't want to have too much Heat, as a number of fatal encounters will occur equal to your Heat. 2 random people fight, with one killing the other.",
+
+	"In the night phase, you may gain one of 3 random cards or choose not to. Gained cards are added to your discard pile. Each type may then reproduce to add 1 more to its population, depending on its rate.
+	
+	This is a roguelike, so no two runs are alike. You'll need both wits and luck to keep the revolution alive.
+	
+	Did you get all that? Good. You'll learn more about the game as you play it."
 ]

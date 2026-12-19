@@ -112,4 +112,5 @@ position = Vector2(160, 4)
 texture = ExtResource("4_616sk")
 
 [connection signal="gui_input" from="PlayBox" to="." method="_on_play_box_gui_input"]
+[connection signal="gui_input" from="HowToPlayBox" to="." method="_on_how_to_play_box_gui_input"]
 [connection signal="gui_input" from="ExitBox" to="." method="_on_exit_box_gui_input"]
