@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Surface of Revolution"
+config/version="1.0"
 run/main_scene="uid://da1hydw1p4add"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="surface_of_revolution"
