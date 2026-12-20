@@ -132,4 +132,5 @@ texture = ExtResource("5_gc8o6")
 
 [connection signal="gui_input" from="PlayBox" to="." method="_on_play_box_gui_input"]
 [connection signal="gui_input" from="HowToPlayBox" to="." method="_on_how_to_play_box_gui_input"]
+[connection signal="gui_input" from="SettingsBox" to="." method="_on_settings_box_gui_input"]
 [connection signal="gui_input" from="ExitBox" to="." method="_on_exit_box_gui_input"]

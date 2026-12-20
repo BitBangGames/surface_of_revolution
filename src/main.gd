@@ -16,6 +16,7 @@
 
 extends Node
 
+var __settings: ConfigFile = ConfigFile.new()
 var __fullscreen: bool = false
 var __victory: bool = false
 
@@ -26,13 +27,24 @@ func _init() -> void:
 	add_child(__sound_player)
 	add_child(__music_player)
 
+	var err: Error = __settings.load(Consts.SETTINGS_PATH)
+	if (err):
+		__settings.set_value("Settings", "music", 0.8)
+		__settings.set_value("Settings", "sfx", 1.0)
+		__settings.set_value("Settings", "fullscreen", false)
+		if (__settings.save(Consts.SETTINGS_PATH)):
+			play_sound(Consts.SFX_BONK)
+
+	var sfx_vol: float = __settings.get_value("Settings", "sfx")
+	set_sfx_vol(sfx_vol)
+	var music_vol: float = __settings.get_value("Settings", "music")
+	set_music_vol(music_vol)
+	var fullscreen: bool = __settings.get_value("Settings", "fullscreen")
+	set_fullscreen(fullscreen)
+
 	print("Surface of Revolution by Bit Bang Games")
 	print("Source code: https://github.com/BitBangGames/surface_of_revolution")
 	print("https://godotengine.org/license")
-
-func _process(_delta: float) -> void:
-	if (Input.is_action_just_pressed("fullscreen")):
-		set_fullscreen(not __fullscreen)
 
 func _notification(what: int) -> void:
 	match what:
@@ -48,12 +60,31 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif (event is InputEventKey or event is InputEventJoypadButton or event is InputEventJoypadMotion):
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
+func is_fullscreen() -> bool:
+	return __fullscreen
+
 func set_fullscreen(val: bool) -> void:
 	__fullscreen = val
+	__settings.set_value("Settings", "fullscreen", __fullscreen)
 	DisplayServer.window_set_mode(
 		DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN if (__fullscreen)
 		else DisplayServer.WINDOW_MODE_WINDOWED
 	)
+	__settings.set_value("Settings", "fullscreen", val)
+
+func get_sfx_vol() -> float:
+	return __sound_player.get_volume_linear()
+
+func get_music_vol() -> float:
+	return __music_player.get_volume_linear()
+
+func set_sfx_vol(val: float) -> void:
+	__sound_player.set_volume_linear(val)
+	__settings.set_value("Settings", "sfx", val)
+
+func set_music_vol(val: float) -> void:
+	__music_player.set_volume_linear(val)
+	__settings.set_value("Settings", "music", val)
 
 func play_sound(idx: int, speed: float = 1.0) -> void:
 	var stream: AudioStreamWAV = load(Consts.SFX_PATHS[idx])

@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://chphfq7brdiy6"]
+
+[ext_resource type="Script" uid="uid://d3nvq6gnov6o7" path="res://src/settings.gd" id="1_muwri"]
+[ext_resource type="PackedScene" uid="uid://dbtdk87dr07s0" path="res://src/text_box.tscn" id="1_pngfl"]
+[ext_resource type="Texture2D" uid="uid://rqhgoigxuoea" path="res://spr/spr_outline.png" id="3_hmsjl"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pngfl"]
+texture = ExtResource("3_hmsjl")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[node name="Settings" type="Node" unique_id=1515077563]
+script = ExtResource("1_muwri")
+
+[node name="SFXBox" parent="." unique_id=409349725 instance=ExtResource("1_pngfl")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.0
+offset_top = -42.0
+offset_right = 84.0
+offset_bottom = -18.0
+mouse_filter = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_pngfl")
+text = "Sound Effects: 100%"
+autowrap_mode = 0
+
+[node name="MusicBox" parent="." unique_id=16704431 instance=ExtResource("1_pngfl")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.0
+offset_top = -22.0
+offset_right = 84.0
+offset_bottom = 2.0
+mouse_filter = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_pngfl")
+text = "Music: 80%"
+autowrap_mode = 0
+
+[node name="FullscreenBox" parent="." unique_id=1531623164 instance=ExtResource("1_pngfl")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.0
+offset_top = -2.0
+offset_right = 84.0
+offset_bottom = 22.0
+mouse_filter = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_pngfl")
+text = "Fullscreen: Off"
+autowrap_mode = 0
+
+[node name="BackBox" parent="." unique_id=891878910 instance=ExtResource("1_pngfl")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -84.0
+offset_top = 18.0
+offset_right = 84.0
+offset_bottom = 42.0
+mouse_filter = 0
+theme_override_styles/normal = SubResource("StyleBoxTexture_pngfl")
+text = "Back"
+autowrap_mode = 0
+
+[connection signal="gui_input" from="SFXBox" to="." method="_on_sfx_box_gui_input"]
+[connection signal="gui_input" from="MusicBox" to="." method="_on_music_box_gui_input"]
+[connection signal="gui_input" from="FullscreenBox" to="." method="_on_fullscreen_box_gui_input"]
+[connection signal="gui_input" from="BackBox" to="." method="_on_back_box_gui_input"]

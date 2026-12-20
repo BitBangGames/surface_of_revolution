@@ -441,3 +441,5 @@ const HOW_TO_PLAY_TEXT: PackedStringArray = [
 	
 	Did you get all that? Good. You'll learn more about the game as you play it."
 ]
+
+const SETTINGS_PATH: String = "user://settings.conf"
