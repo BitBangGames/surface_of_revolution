@@ -64,6 +64,7 @@ enum {
 enum {
 	SFX_APPLAUSE,
 	SFX_BONK,
+	SFX_DEATH,
 	SFX_LOSE,
 	SFX_PASSIVE,
 	SFX_PLAY,
@@ -406,6 +407,7 @@ const RARE_POOL: Array[Array] = [
 const SFX_PATHS: PackedStringArray = [
 	"res://sfx/sfx_applause.wav",
 	"res://sfx/sfx_bonk.wav",
+	"res://sfx/sfx_death.wav",
 	"res://sfx/sfx_lose.wav",
 	"res://sfx/sfx_passive.wav",
 	"res://sfx/sfx_play.wav",

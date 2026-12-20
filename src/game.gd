@@ -515,6 +515,13 @@ func update_population(type: int, amount: int) -> void:
 	else:
 		for i: int in abs(amount):
 			var idx: int = __population.find(type)
+			match(__population[idx]):
+				Consts.CITIZEN:
+					Main.play_sound(Consts.SFX_DEATH)
+				Consts.EMPEROR:
+					Main.play_sound(Consts.SFX_DEATH, 0.75)
+				Consts.SLAVE:
+					Main.play_sound(Consts.SFX_DEATH, 1.5)
 			__population.remove_at(idx)
 			
 			var person: Person = __planet_sprite.get_child(idx)
