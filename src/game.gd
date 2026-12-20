@@ -391,11 +391,11 @@ func play_card(idx: int) -> void:
 			draw(0b111)
 
 		[Consts.RARE, Consts.TIME_STOP]:
-			add_days(__hand[idx].get_time_stop())
-			__hand[idx].set_time_stop()
-			__hand[idx].set_description(
+			add_days(__played_card.get_time_stop())
+			__played_card.set_time_stop()
+			__played_card.set_description(
 				"+%d Days
-				Increase this gain by 1" % __hand[idx].get_time_stop()
+				Increase this gain by 1" % __played_card.get_time_stop()
 			)
 
 		[Consts.RARE, Consts.THIRD_EYE]:

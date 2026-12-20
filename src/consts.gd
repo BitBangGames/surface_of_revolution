@@ -14,9 +14,9 @@ enum {
 }
 
 enum {
-	COLLAPSE,
 	VILLAGE,
 	REVOLVE,
+	COLLAPSE,
 }
 
 enum {
@@ -135,13 +135,6 @@ const CARD_HAND_OFFSET: float =  15.0
 
 const BASIC_POOL: Array[Array] = [
 	[
-		"Collapse",
-		-1,
-		"Can't be played or trashed",
-		false,
-	],
-
-	[
 		"Village",
 		1,
 		"+1 Citizen",
@@ -152,6 +145,13 @@ const BASIC_POOL: Array[Array] = [
 		"Revolve",
 		1,
 		"+1 Day",
+		false,
+	],
+
+	[
+		"Collapse",
+		255,
+		"Can't be played or trashed",
 		false,
 	],
 ]

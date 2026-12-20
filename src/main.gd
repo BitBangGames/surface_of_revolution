@@ -61,6 +61,15 @@ func play_sound(idx: int, speed: float = 1.0) -> void:
 	__sound_player.set_pitch_scale(speed)
 	__sound_player.play()
 
+func play_music(speed: float = 1.0) -> void:
+	if (__music_player.get_stream()):
+		__music_player.set_stream_paused(false)
+	else:
+		var stream: AudioStreamOggVorbis = preload("res://mus/mus_sor.ogg")
+		__music_player.set_stream(stream)
+		__music_player.set_pitch_scale(speed)
+		__music_player.play()
+
 func stop_music() -> void:
 	__music_player.set_stream_paused(true)
 

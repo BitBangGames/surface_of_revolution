@@ -3,9 +3,9 @@ extends Node
 
 func _ready() -> void:
 	if (Main.get_victory()):
+		(get_node("Person") as Person).set_animation("slave")
 		(get_node("BigTextBox") as Label).set_text("YOU WIN!")
 		(get_node("SmallTextBox") as Label).set_text("Freedom is having nothing left to lose.")
-		(get_node("Person") as Person).set_animation("slave")
 		Main.play_sound(Consts.SFX_APPLAUSE)
 
 	else:
