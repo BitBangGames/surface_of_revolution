@@ -577,6 +577,7 @@ func end_turn() -> void:
 	if (__night_phase or get_trash_prompt()):
 		Main.play_sound(Consts.SFX_BONK)
 	else:
+		(get_node("EndTurnButton") as Control).set_visible(false)
 		__cards_played = 0
 		while not (__hand.is_empty()):
 			set_heat(__heat + 1)
@@ -602,6 +603,7 @@ func reproduce() -> void:
 			update_population(person, 1)
 
 	__night_phase = false
+	(get_node("EndTurnButton") as Control).set_visible(true)
 	add_days(0)
 	init_draw()
 
